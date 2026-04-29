@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>English Course Platform | Units 4,5,6 - Ragab Ahmed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0e17;
+            --sidebar-bg: #0f1320;
+            --card-bg: #141a26;
+            --border: #252e3f;
+            --text: #f0f3f8;
+            --text-dim: #8e9aaf;
+            --accent: #f0b34b;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --accent-purple: #a855f7;
+            --accent-teal: #14b8a6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 290px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 50;
+        }
+
+        .sidebar-header {
+            padding: 28px 20px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #ffdd88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sidebar-header p {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 8px;
+        }
+
+        .nav-units {
+            padding: 20px 16px;
+        }
+
+        .unit-group {
+            margin-bottom: 28px;
+        }
+
+        .unit-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 12px;
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 12px 16px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lesson-btn i {
+            width: 24px;
+            font-size: 1rem;
+        }
+
+        .lesson-btn:hover {
+            background: rgba(240, 179, 75, 0.1);
+            color: var(--text);
+        }
+
+        .lesson-btn.active {
+            background: rgba(240, 179, 75, 0.2);
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 290px;
+            padding: 30px 35px;
+        }
+
+        /* Lesson Container */
+        .lesson-container {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .lesson-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin: 16px 0 12px;
+            color: var(--accent-blue);
+        }
+
+        .card p, .card li {
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .vocab-table th, .vocab-table td {
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        .vocab-table th {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: rgba(240, 179, 75, 0.1);
+            border-color: var(--accent);
+        }
+
+        .quiz-option.correct {
+            background: rgba(34, 197, 94, 0.15);
+            border-color: var(--accent-green);
+        }
+
+        .btn-check {
+            background: var(--accent);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .homework-box {
+            background: rgba(240, 179, 75, 0.08);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        /* Welcome */
+        .welcome-card {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        /* Mobile */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 100;
+            background: var(--accent);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 780px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+<div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1><i class="fas fa-graduation-cap"></i> English Hub</h1>
+            <p>Ragab Ahmed | Under supervision of Ms. Amina Mabrouk</p>
+        </div>
+        <div class="nav-units">
+            <!-- Unit 4 -->
+            <div class="unit-group">
+                <div class="unit-title"><i class="fas fa-users"></i> UNIT 4: Group Work</div>
+                <button class="lesson-btn" data-lesson="u4l1"><i class="fas fa-book-open"></i> Lesson 1: Group Hate & Reading</button>
+                <button class="lesson-btn" data-lesson="u4l2"><i class="fas fa-chart-line"></i> Lesson 2: Advantages of Groups</button>
+                <button class="lesson-btn" data-lesson="u4l3"><i class="fas fa-exclamation-triangle"></i> Lesson 3: Disadvantages & Solutions</button>
+                <button class="lesson-btn" data-lesson="u4l4"><i class="fas fa-comments"></i> Lesson 4: Group Pressure</button>
+            </div>
+            <!-- Unit 5 -->
+            <div class="unit-group">
+                <div class="unit-title"><i class="fas fa-leaf"></i> UNIT 5: Bioenergy</div>
+                <button class="lesson-btn" data-lesson="u5l2"><i class="fas fa-solar-panel"></i> Lesson 2: Bioenergy Power</button>
+                <button class="lesson-btn" data-lesson="u5l3"><i class="fas fa-tree"></i> Lesson 3: Traditional Biomass</button>
+            </div>
+            <!-- Unit 6 -->
+            <div class="unit-group">
+                <div class="unit-title"><i class="fas fa-hard-hat"></i> UNIT 6: Workplace Hazards</div>
+                <button class="lesson-btn" data-lesson="u6l1"><i class="fas fa-shield-alt"></i> Lesson 1: Hazards & PPE</button>
+                <button class="lesson-btn" data-lesson="u6l2"><i class="fas fa-ear-deaf"></i> Lesson 2: Physical & Psychosocial</button>
+                <button class="lesson-btn" data-lesson="u6l3"><i class="fas fa-biohazard"></i> Lesson 3: Biological Hazards</button>
+                <button class="lesson-btn" data-lesson="u6l4"><i class="fas fa-flask"></i> Lesson 4: Chemical Hazards</button>
+            </div>
+            <!-- Material -->
+            <div class="unit-group">
+                <div class="unit-title"><i class="fas fa-table-list"></i> Resources</div>
+                <button class="lesson-btn" data-lesson="overview"><i class="fas fa-layer-group"></i> Course Overview</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div id="welcomeScreen" class="card welcome-card">
+            <i class="fas fa-arrow-right" style="font-size: 55px; color: var(--accent); margin-bottom: 20px;"></i>
+            <h2 style="font-size: 2rem;">Welcome to English Course</h2>
+            <p style="color: var(--text-dim); max-width: 500px; margin: 16px auto;">Select a lesson from the sidebar to view complete materials: reading passages, vocabulary, grammar, exercises, quizzes, and homework.</p>
+        </div>
+        <div id="dynamicLessons"></div>
+    </main>
+</div>
+
+<script>
+    // ======================== LESSON DATA ========================
+    const lessons = {};
+
+    // ---------- UNIT 4 ----------
+    lessons.u4l1 = `
+        <div class="card"><h2>📖 Lesson 1: Group Hate & Reading</h2><p>Many people cringe and groan when told they will work in a group. This phenomenon is called <strong>"group hate"</strong> — the dread and repulsion many feel about teamwork. However, proper instruction reduces these feelings. Realistic expectations help groups capitalize on advantages and minimize obstacles.</p><p><strong>Key Vocabulary:</strong> cringe (ينكمش), groan (يتذمر), phenomenon (ظاهرة), group hate (كره العمل الجماعي), diminish (تتضاءل), obstacles (عقبات).</p><h3>📘 Grammar: Present Perfect Tense</h3><p>Form: have/has + past participle. Use: life experience, past with present consequence. Examples: <em>I have worked in groups before. She has never experienced group hate.</em></p><h3>✍️ Exercise</h3><p>1. Your father / pay the bill? → <strong>Has your father paid the bill?</strong><br>2. Peter / lose keys? → <strong>Has Peter lost his keys?</strong></p><div class="homework-box"><strong>🏠 Homework:</strong> Write a paragraph (minimum 50 words) about whether you prefer studying alone or in a group, and explain why.</div></div>
+        <div class="card"><h2>📚 Vocabulary Table</h2><table class="vocab-table"><tr><th>Word</th><th>Arabic</th></tr><tr><td>cringe</td><td>ينكمش</td></tr><tr><td>dread</td><td>خوف شديد</td></tr><tr><td>repulsion</td><td>نفور</td></tr><tr><td>advantages</td><td>مزايا</td></tr><tr><td>disadvantages</td><td>عيوب</td></tr></table></div>`;
+
+    lessons.u4l2 = `
+        <div class="card"><h2>⭐ Advantages of Group Work</h2><p><strong>1. More information:</strong> Groups have diverse backgrounds and experiences.<br><strong>2. Stimulate creativity:</strong> "Two heads are better than one."<br><strong>3. Better retention:</strong> People remember group discussions longer.<br><strong>4. Greater satisfaction:</strong> Students involved in decisions are more committed.<br><strong>5. Self-understanding:</strong> Group work reveals how others see you.<br><strong>6. Valued by employers:</strong> Teamwork is a top-10 skill for graduates.</p><h3>🔑 Present Perfect Keywords</h3><p>ever / never, since / for, yet, already, just, so far, till now.<br><em>Examples: She has never worked in a team before. We have already finished the project.</em></p><div class="homework-box"><strong>🏠 Homework:</strong> Write 5 sentences using present perfect to describe advantages of teamwork.</div></div>`;
+
+    lessons.u4l3 = `
+        <div class="card"><h2>⚠️ Disadvantages of Group Work</h2><p><strong>1. Conformity pressure:</strong> Individuals may agree to bad solutions just to avoid conflict.<br><strong>2. Dominant members:</strong> One person may control discussion, reducing satisfaction.<br><strong>3. Social loafing:</strong> Some members rely on others to do the work.<br><strong>4. Time-consuming:</strong> Groups take longer to complete tasks, though solutions are often better.</p><p><strong>Solutions:</strong> Assign specific tasks, clarify goals, make each member aware of responsibilities.</p><h3>📖 Vocabulary</h3><p>pressure (ضغط), conform (يمتثل), majority (الأغلبية), dominate (يسيطر), satisfaction (الرضا), goals (الأهداف).</p><div class="homework-box"><strong>🏠 Homework:</strong> Write a paragraph explaining both advantages AND disadvantages of group work. Use at least 5 vocabulary words.</div></div>`;
+
+    lessons.u4l4 = `
+        <div class="card"><h2>👥 Group Pressure & Majority Influence</h2><p>There is often pressure to conform to the majority opinion. By readily acquiescing (submitting) to the majority, an individual may support a poor solution just to avoid conflict. One member may dominate the discussion, causing dissatisfaction among others. Effective groups need active participation from all members.</p><p><strong>Key Terms:</strong> acquiescing (الإذعان), avoid conflict (تجنب الصراع), dominate (يسيطر), majority (الأغلبية).</p><div class="homework-box"><strong>🏠 Homework:</strong> Write a paragraph about how to overcome group pressure and ensure fair participation.</div></div>`;
+
+    // ---------- UNIT 5 ----------
+    lessons.u5l2 = `
+        <div class="card"><h2>🌱 Bioenergy: Powering Our Future</h2><p><strong>Bioenergy</strong> is renewable energy made from organic materials called <strong>biomass</strong> (wood, crops, manure). Developed countries use bioenergy to replace gasoline (bioethanol, biodiesel) and for residential heating. Developing countries use biomass for economic growth, industrial development, and energy independence.</p><p><strong>Key Sources:</strong> sugarcane, corn, soybeans, palm oil, animal fats.<br><strong>Process:</strong> Fermentation of sugars → bioethanol. Transesterification of oils → biodiesel.</p><h3>📊 Comparison</h3><p><strong>Developed:</strong> transportation fuels, CHP plants, sustainability goals.<br><strong>Developing:</strong> job creation, local resources, reduced fuel imports.</p><div class="homework-box"><strong>🏠 Homework:</strong> Research online and write a paragraph (100+ words) about advantages and disadvantages of bioenergy.</div></div>
+        <div class="card"><h2>📚 Vocabulary</h2><table class="vocab-table"><tr><th>English</th><th>Arabic</th></tr><tr><td>biomass</td><td>الكتلة الحيوية</td></tr><tr><td>bioethanol</td><td>الإيثانول الحيوي</td></tr><tr><td>biodiesel</td><td>الديزل الحيوي</td></tr><tr><td>sustainable</td><td>مستدام</td></tr><tr><td>developed countries</td><td>الدول المتقدمة</td></tr><tr><td>developing countries</td><td>النامية</td></tr></table></div>`;
+
+    lessons.u5l3 = `
+        <div class="card"><h2>🪵 Traditional Biomass & Biofuels</h2><p>In least developed countries, traditional biomass is the <strong>dominant domestic fuel</strong>, especially in rural areas without electricity. Conventional biofuel materials include: sugarcane, sugar beet, corn, wheat, soybeans, palm oil. These are fermented to produce ethanol or processed into biodiesel from leftover vegetable oils and animal fats.</p><p><strong>Production Steps:</strong> 1. Raw materials harvested → 2. Fermentation/processing → 3. Ethanol/Biodiesel → 4. Transportation fuel.</p><h3>🗣️ Speaking Practice</h3><p>Describe your school day: "My school day starts at 7:30. First we attend morning assembly, then we salute the flag. We are dismissed to classes..."</p><div class="homework-box"><strong>🏠 Homework:</strong> Write a detailed paragraph (120 words) about the advantages and disadvantages of traditional biomass energy.</div></div>`;
+
+    // ---------- UNIT 6 ----------
+    lessons.u6l1 = `
+        <div class="card"><h2>⚠️ Workplace Hazards - Lesson 1</h2><p>A <strong>workplace hazard</strong> is any unsafe condition that risks employee health and safety. OSHA's General Duty Clause requires employers to provide a hazard-free workplace. Hazard categories:<br>• <strong>Chemical & Biological:</strong> toxins, viruses, bacteria<br>• <strong>Physical factors:</strong> noise, radiation, extreme temperatures<br>• <strong>Ergonomic risks:</strong> repetitive motion, poor posture, heavy lifting<br>• <strong>Psychosocial risks:</strong> stress, harassment, work-life imbalance</p><h3>🛡️ Personal Protective Equipment (PPE)</h3><p>PPE is the <strong>last line of defense</strong> (after elimination, substitution, engineering, administrative controls). Examples: goggles, respirators, gloves, steel-toed boots, earplugs. Must be properly fitted and maintained.</p><h3>✅ Quick Quiz</h3><p><strong>Which is an ergonomic hazard?</strong><br>A) Carbon monoxide exposure → Chemical<br>B) Frequent heavy lifting → ✅ Ergonomic<br>C) Jet engine noise → Physical<br>D) Slippery floor → Safety risk</p><div class="homework-box"><strong>🏠 Homework:</strong> Write a paragraph (90+ words) about a risk you faced in a workshop or workplace, using vocabulary from this lesson.</div></div>
+        <div class="card"><h2>📚 Key Terms</h2><table class="vocab-table"><tr><th>Term</th><th>Arabic</th></tr><tr><td>hazard</td><td>خطر</td></tr><tr><td>ergonomic</td><td>مريحي / بيئة عمل</td></tr><tr><td>PPE</td><td>معدات الوقاية الشخصية</td></tr><tr><td>psychosocial</td><td>نفسي اجتماعي</td></tr></table></div>`;
+
+    lessons.u6l2 = `
+        <div class="card"><h2>🔊 Physical & Psychosocial Hazards</h2><p><strong>Occupational Hearing Loss:</strong> Most common work-related injury in USA. 22 million workers exposed to hazardous noise. $242 million spent annually on compensation. Preventable with earplugs, engineering controls.</p><p><strong>Falls:</strong> Leading cause of fatalities, especially in construction, healthcare, maintenance. Falls from elevation cause traumatic injuries.</p><p><strong>Machine Hazards:</strong> Moving parts, sharp edges, hot surfaces can crush, burn, cut, shear, stab workers. Machine guarding and lock-out/tag-out (LOTO) are essential.</p><p><strong>🧠 Psychosocial Hazards:</strong> Job insecurity, long work hours, poor work-life balance. Clinical interventions for depressed workers reduce lost work days and sick leave.</p><h3>📝 Past Perfect Tense</h3><p>Structure: <strong>had + past participle (V3)</strong><br>Example: Mary <em>had given</em> me the address before she left.<br>Exercise: When the boys arrived, the film <em>had already started</em>.</p><div class="homework-box"><strong>🏠 Homework:</strong> Complete the past perfect exercises and write a paragraph about a physical hazard you've observed.</div></div>`;
+
+    lessons.u6l3 = `
+        <div class="card"><h2>🦠 Biological Hazards (Biohazards)</h2><p><strong>Definition:</strong> Infectious microorganisms including viruses, bacteria, fungi, and toxins. Affects: farmers (animal bites, Lyme disease), healthcare workers (blood-borne pathogens: HIV, Hepatitis), veterinarians, and outdoor workers (poisonous plants, stings).</p><p><strong>Emerging diseases:</strong> COVID-19, MERS, new viral strains. Needle sticks can be life-threatening. Prevention: PPE (gloves, masks), vaccinations (tetanus, hepatitis B), proper wound care.</p><div class="homework-box"><strong>🏠 Homework Example (96 words):</strong><br><em>"During my technology workshop, I cut my palm on a rusted metal sheet covered with bird droppings. My teacher warned me about tetanus and blood-borne pathogens. I washed the wound and applied antiseptic, then received a tetanus booster. Now I always wear heavy-duty gloves."</em><br><br><strong>Your task:</strong> Write your own paragraph (90+ words) about a biological risk you faced or could face in a workshop/lab.</div></div>
+        <div class="card"><h2>📖 Vocabulary</h2><p>biohazards (مخاطر حيوية), blood-borne pathogens (مسببات الأمراض المنقولة بالدم), infectious (مُعدية), emerging diseases (أمراض ناشئة), Lyme disease (مرض لايم).</p></div>`;
+
+    lessons.u6l4 = `
+        <div class="card"><h2>🧪 Chemical Hazards - Lesson 4</h2><p><strong>Dangerous chemicals</strong> pose chemical hazards in the workplace. Classifications include: neurotoxins, carcinogens, reproductive toxins, systemic toxins, sensitizers, dermatologic agents, pneumoconiosis agents.</p><p><strong>Regulatory authorities</strong> (OSHA, EPA) set Occupational Exposure Limits (OELs) to mitigate risks. International efforts study chemical mixtures — mixtures can be more dangerous than individual chemicals, especially for cancer risk.</p><h3>✅ Comprehension Check</h3><p>1. What can dangerous chemicals cause? → <strong>Chemical hazard</strong><br>2. Which is a classification? → <strong>Carcinogens</strong><br>3. Who sets exposure limits? → <strong>Regulatory agencies</strong></p><div class="homework-box"><strong>🏠 Homework Example (102 words):</strong><br><em>"Last month in automotive workshop, I spilled degreaser on my bare arm. Within minutes my skin became red and started burning. The liquid contained carcinogens and neurotoxins. I washed my arm for ten minutes and reported the accident. Quick action saved me from serious damage. Now I never touch chemicals without gloves and goggles."</em><br><br><strong>Your task:</strong> Write a paragraph (90+ words) about a chemical risk you experienced or observed, including safety actions taken.</div></div>
+        <div class="card"><h2>📘 Vocabulary</h2><table class="vocab-table"><tr><th>English</th><th>Arabic</th></tr><tr><td>carcinogens</td><td>مواد مسرطنة</td></tr><tr><td>neurotoxins</td><td>سموم عصبية</td></tr><tr><td>occupational exposure limits</td><td>حدود التعرض المهني</td></tr><tr><td>regulatory agencies</td><td>هيئات تنظيمية</td></tr><tr><td>sensitizers</td><td>مواد محسسة</td></tr></table></div>`;
+
+    // Overview
+    lessons.overview = `
+        <div class="card"><h2><i class="fas fa-layer-group"></i> Course Overview</h2><p><strong>Unit 4: Group Work</strong> — Group hate, advantages/disadvantages, present perfect tense, teamwork vocabulary.</p><p><strong>Unit 5: Bioenergy</strong> — Renewable energy from biomass, bioethanol, biodiesel, global comparisons (developed vs developing), sustainable energy.</p><p><strong>Unit 6: Workplace Hazards</strong> — Physical, chemical, biological, ergonomic, psychosocial risks, PPE, OSHA regulations, hazard prevention.</p><hr style="border-color: var(--border); margin: 20px 0;"><p>Designed by <strong>Ragab Ahmed</strong> | Under supervision of Ms. Amina Mabrouk</p></div>`;
+
+    // ======================== APP LOGIC ========================
+    let activeLesson = null;
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    const dynamicContainer = document.getElementById('dynamicLessons');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+
+    function loadLesson(lessonId) {
+        if (!lessons[lessonId]) return;
+        
+        // Hide welcome
+        if (welcomeScreen) welcomeScreen.style.display = 'none';
+        
+        // Remove existing lesson containers
+        const existing = document.querySelectorAll('.lesson-container');
+        existing.forEach(el => el.remove());
+        
+        // Create new container
+        const container = document.createElement('div');
+        container.className = 'lesson-container active';
+        container.id = `lesson-${lessonId}`;
+        container.innerHTML = lessons[lessonId];
+        dynamicContainer.appendChild(container);
+        
+        activeLesson = lessonId;
+        
+        // Update active button
+        document.querySelectorAll('.lesson-btn').forEach(btn => {
+            if (btn.getAttribute('data-lesson') === lessonId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        
+        // Close sidebar on mobile
+        if (window.innerWidth <= 780) {
+            sidebar.classList.remove('open');
+        }
+    }
+
+    // Event binding
+    function bindButtons() {
+        document.querySelectorAll('.lesson-btn').forEach(btn => {
+            btn.removeEventListener('click', handler);
+            btn.addEventListener('click', handler);
+        });
+    }
+    
+    function handler(e) {
+        const lessonId = this.getAttribute('data-lesson');
+        loadLesson(lessonId);
+    }
+    
+    // Mobile toggle
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    }
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 780) {
+            const isSidebar = sidebar.contains(e.target);
+            const isToggle = menuToggle && menuToggle.contains(e.target);
+            if (!isSidebar && !isToggle && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        }
+    });
+    
+    bindButtons();
+</script>
+</body>
+</html>

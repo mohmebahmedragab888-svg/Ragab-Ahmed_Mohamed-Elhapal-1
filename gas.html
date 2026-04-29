@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الغاز الطبيعي | التركيبات الخارجية - جميع الدروس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0b1120 100%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .bg-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 140, 0, 0.08), transparent 70%);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ff9f00, #ff6a00);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1));
+            border-bottom: 1px solid #ff9f00;
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd966, #ff9f00, #ff6a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            color: #b0bedb;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px 40px;
+        }
+        
+        .unit {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 140, 0, 0.4);
+            overflow: hidden;
+        }
+        
+        .unit-header {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.15), rgba(0, 0, 0, 0.2));
+            padding: 18px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .unit-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .unit-title i {
+            color: #ff9f00;
+        }
+        
+        .unit-badge {
+            background: #ff9f00cc;
+            color: #0a0f1e;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .unit-lessons {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+        
+        .unit-lessons.show {
+            max-height: 8000px;
+        }
+        
+        .lessons-grid {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        
+        .lesson-card {
+            background: #0f172acc;
+            border-radius: 20px;
+            padding: 16px;
+            border-right: 4px solid #ff9f00;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        
+        .lesson-card:hover {
+            background: #1e2a44cc;
+            transform: translateX(-5px);
+        }
+        
+        .lesson-number {
+            background: #ff9f0022;
+            color: #ffb347;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .lesson-desc {
+            font-size: 0.75rem;
+            color: #b0bedb;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.97);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #1a1628, #0f0c1c);
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 40px;
+            border: 1px solid #ff9f00;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            background: #2a2442;
+            padding: 18px 25px;
+            border-bottom: 1px solid #ff9f00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 40px 40px 0 0;
+            position: sticky;
+            top: 0;
+        }
+        
+        .modal-header h2 {
+            color: #ff9f00;
+            font-size: 1.2rem;
+        }
+        
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #ff9f00;
+        }
+        
+        .modal-body {
+            padding: 30px;
+            line-height: 1.9;
+        }
+        
+        .modal-body p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1rem;
+        }
+        
+        .modal-body h3 {
+            color: #ff9f00;
+            margin: 25px 0 12px;
+            font-size: 1.2rem;
+        }
+        
+        .modal-body ul,
+        .modal-body ol {
+            margin-right: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-body li {
+            margin: 8px 0;
+        }
+        
+        .info-box {
+            background: rgba(255, 140, 0, 0.1);
+            border-right: 4px solid #ff9f00;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .formula {
+            background: #1e2a3e;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 15px 0;
+            direction: ltr;
+        }
+        
+        .quiz-box {
+            background: #0a0f1e;
+            border-radius: 25px;
+            padding: 25px;
+            margin-top: 35px;
+            border: 1px solid #ff9f00;
+        }
+        
+        .q {
+            background: #1a2740;
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .show-ans {
+            background: #ff9f00;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 30px;
+            color: #0a0f1e;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .ans {
+            display: none;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 15px;
+            margin-top: 10px;
+            border-right: 3px solid #22c55e;
+            font-size: 0.95rem;
+        }
+        
+        .ans.show {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(255, 140, 0, 0.2);
+            font-size: 0.8rem;
+            color: #7c8db0;
+        }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.3rem;
+            }
+            .unit-title {
+                font-size: 1rem;
+            }
+            .modal-body {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-effect"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero">
+        <h1>🔥 الغاز الطبيعي | التركيبات الخارجية (جميع الدروس)</h1>
+        <p>أخلاقيات العمل - المواصفات القياسية - B.S 1387 - B.S 21 - التركيبات - السقالات - الدهانات - اختبارات</p>
+    </div>
+
+    <div class="container" id="gasContainer"></div>
+
+    <footer>جميع دروس الغاز الطبيعي - إعداد: Ragab Ahmed | تحت إشراف المهندس ممدوح الشعراوي - المهندس طه محمود</footer>
+
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-book"></i> عنوان الدرس</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // جميع دروس الغاز الطبيعي (10 دروس)
+        // ============================================================
+        const gasData = [{
+            unit: "أخلاقيات العمل والتعامل مع الآخرين",
+            badge: "الدرس الأول",
+            icon: "fa-handshake",
+            lessons: [{
+                number: 1,
+                title: "أخلاقيات العمل",
+                desc: "نبذة عن مواصفات التركيبات الخارجية - كيفية التعامل مع العميل - مع الرؤساء - مع المساعدين",
+                content: `
+                    <h3>📌 نبذة عن مواصفات التركيبات الخارجية</h3>
+                    <ul>
+                        <li>الالتزام الكامل بقواعد السلامة أثناء العمل.</li>
+                        <li>تنفيذ التركيبات طبقًا للمواصفات القياسية.</li>
+                        <li>الحفاظ على ممتلكات العميل أثناء التنفيذ.</li>
+                    </ul>
+                    
+                    <h3>🤝 كيفية التعامل مع العميل</h3>
+                    <ul>
+                        <li>🚭 التدخين داخل شقة العميل <strong>محظور نهائيًا</strong>.</li>
+                        <li>💰 عدم أخذ أي نقود أو بقشيش مقابل العمل.</li>
+                        <li>👔 الاهتمام بالنظافة الشخصية والمظهر العام.</li>
+                        <li>🦺 ارتداء أفرول نظيف وغير مقطوع.</li>
+                        <li>👀 النظر فقط إلى مكان العمل (العداد والتركيبات).</li>
+                        <li>⚡ عدم توصيل التيار الكهربي إلا بعد استئذان العميل.</li>
+                        <li>🔌 عدم نزع أي فيشة كهرباء قبل استشارة العميل.</li>
+                        <li>🛠️ التنبيه قبل تشغيل الهيلتي لتجنب الأتربة.</li>
+                        <li>💎 إبلاغ العميل فورًا عند العثور على أشياء ثمينة.</li>
+                        <li>❌ عدم خلق علاقات شخصية خارج نطاق العمل.</li>
+                        <li>🧰 منع استخدام معدات الشركة خارج العمل.</li>
+                        <li>⏱️ تنفيذ العمل بسرعة دون الجلوس داخل الشقة.</li>
+                        <li>🥤 عدم تناول طعام أو مشروبات داخل الشقة.</li>
+                        <li>🚷 عدم التواجد منفردًا داخل شقة العميل.</li>
+                    </ul>
+                    
+                    <h3>👷 كيفية تعامل الفني مع رؤسائه</h3>
+                    <ul>
+                        <li>احترام الرئيس والتحدث بطريقة لائقة.</li>
+                        <li>الرجوع للرئيس المباشر عند وجود مشكلة فنية.</li>
+                        <li>إبلاغ الفورمان عند اختلاف المسار مع العميل.</li>
+                        <li>عدم الجدال أمام العميل.</li>
+                        <li>الالتزام بمواعيد العمل الرسمية.</li>
+                        <li>تقدير مسئولية الفورمان وعدم إهدار وقته.</li>
+                    </ul>
+                    
+                    <h3>🧑‍🔧 تعامل المساعد مع الفني</h3>
+                    <ul>
+                        <li>احترام الفني للاستفادة منه.</li>
+                        <li>عدم الذهاب للصلاة أو الطعام دون إبلاغه.</li>
+                        <li>تجهيز جميع أدوات العمل المطلوبة.</li>
+                        <li>العمل بسرعة عند طلب أي شيء.</li>
+                        <li>سؤال الفني عند عدم فهم أي نقطة.</li>
+                        <li>الشكوى للفورمان عند الشعور بالظلم.</li>
+                    </ul>
+                    
+                    <h3>⚙️ تعامل الفني مع المساعد</h3>
+                    <ul>
+                        <li>معاملته معاملة حسنة.</li>
+                        <li>إعطاؤه النصح والتوجيه الصحيح.</li>
+                        <li>تعليمه دون التأثير على الإنتاج.</li>
+                        <li>إبلاغ الفورمان عند تجاوز حدود اللياقة.</li>
+                    </ul>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هو الممنوع عند التعامل مع العميل؟</p><button class="show-ans" data-ans="التدخين داخل الشقة، أخذ نقود، إزالة فيش الكهرباء دون استئذان.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> كيف يتعامل المساعد مع الفني؟</p><button class="show-ans" data-ans="باحترام، تجهيز الأدوات، إبلاغه عند الذهاب للطعام أو الصلاة.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "المواصفات القياسية الحاكمة لمكونات الغاز الطبيعي",
+            badge: "الدرس الثاني",
+            icon: "fa-tasks",
+            lessons: [{
+                number: 2,
+                title: "المواصفات القياسية",
+                desc: "مفهوم الجودة - الهيئات المختصة - الخلفية التاريخية",
+                content: `
+                    <h3>✨ مفهوم الجودة</h3>
+                    <ul>
+                        <li>قال رسول الله ﷺ: "إن الله يحب إذا عمل أحدكم عملاً أن يتقنه"</li>
+                        <li>الجودة هي درجة تحقيق مجموعة الخصائص الأساسية.</li>
+                        <li>تلبية متطلبات عملية أو خدمة أو مادة معينة.</li>
+                        <li>استخدام المواصفات القياسية لضمان أفضل أداء.</li>
+                    </ul>
+                    
+                    <h3>🏢 الهيئات المختصة بالمواصفات</h3>
+                    <ul>
+                        <li>🌍 ISO (International Standard Organization) - الهيئة العالمية للمواصفات</li>
+                        <li>🇬🇧 BS (British Standards) - المعهد البريطاني للمواصفات الإنجليزية</li>
+                        <li>🇪🇬 EOS (Egyptian Standards) - الهيئة المصرية العامة للمواصفات والجودة</li>
+                        <li>🛡 OSHA (Occupational Safety & Health Administration) - إدارة السلامة والصحة المهنية</li>
+                    </ul>
+                    
+                    <h3>📚 خلفية تاريخية</h3>
+                    <ul>
+                        <li>في عام 1978 بدأ مشروع تركيب الغاز الطبيعي في مصر.</li>
+                        <li>كانت الشبكة إنجليزية بإشراف شركة بريطانية.</li>
+                        <li>لذلك استخدم النظام الإنجليزي (البوصة – القدم – وحدة الحرارة البريطانية).</li>
+                        <li>جميع الخامات كانت تخضع للمواصفات البريطانية.</li>
+                        <li>أهم المواصفات المستخدمة: <strong>B.S 21</strong> (مواصفة القلاووظ) و <strong>B.S 1387</strong> (مواصفة المواسير).</li>
+                    </ul>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما معنى ISO؟</p><button class="show-ans" data-ans="الهيئة العالمية للمواصفات (International Standard Organization).">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> في أي عام بدأ مشروع تركيب الغاز الطبيعي في مصر؟</p><button class="show-ans" data-ans="عام 1978.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "المواصفة البريطانية B.S 1387",
+            badge: "الدرس الثالث",
+            icon: "fa-microchip",
+            lessons: [{
+                number: 3,
+                title: "B.S 1387",
+                desc: "التركيب الكيميائي - المواصفات الميكانيكية - المعالجة الحرارية - الاختبارات",
+                content: `
+                    <h3>📌 تركز المواصفة على</h3>
+                    <ul>
+                        <li>🧪 شرح التركيب الكيميائي للخامة والإضافات.</li>
+                        <li>🏭 طريقة تصنيع المواسير.</li>
+                        <li>🔥 المعالجة الحرارية للمواسير.</li>
+                        <li>🧰 الاختبارات التي تُجرى عليها (شد – ثني – تفلطح – خدش).</li>
+                        <li>📜 شهادة المنشأ.</li>
+                    </ul>
+                    
+                    <h3>🧪 التركيب الكيميائي للمواسير</h3>
+                    <ul>
+                        <li>🟡 الكبريت ≤ 0.045%</li>
+                        <li>🟡 الفوسفور ≤ 0.045%</li>
+                        <li>🟢 المنجنيز من 1% إلى 2%</li>
+                        <li>⚫ الكربون ≤ 0.20%</li>
+                    </ul>
+                    
+                    <h3>💪 المواصفات الميكانيكية</h3>
+                    <ul>
+                        <li>إجهاد الشد: من 320 إلى 460 نيوتن/مم²</li>
+                        <li>إجهاد الخضوع: 195 نيوتن/مم²</li>
+                        <li>الاستطالة: 20%</li>
+                    </ul>
+                    
+                    <h3>🔥 المعالجة الحرارية</h3>
+                    <ul>
+                        <li>تتم لإزالة الإجهادات الناتجة عن عمليات اللحام.</li>
+                        <li>تحسين خواص المواسير.</li>
+                        <li>لتلائم عمليات الثني والتشكيل.</li>
+                    </ul>
+                    
+                    <h3>🧪 الاختبارات الميكانيكية</h3>
+                    <ul>
+                        <li><strong>الفحص الظاهري:</strong> قياس القطر الخارجي، السمك، الطول.</li>
+                        <li><strong>اختبار الشد</strong></li>
+                        <li><strong>اختبار الثني</strong></li>
+                        <li><strong>اختبار التفلطح</strong> (للمواسير أكبر من DN 50)</li>
+                    </ul>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هي نسبة الكربون في المواسير حسب B.S 1387؟</p><button class="show-ans" data-ans="أقل من أو يساوي 0.20%.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> اذكر الاختبارات الميكانيكية التي تُجرى على المواسير.</p><button class="show-ans" data-ans="اختبار الشد، الثني، التفلطح، الخدش.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "المواصفة البريطانية B.S 21 (القلاووظ)",
+            badge: "الدرس الرابع",
+            icon: "fa-cog",
+            lessons: [{
+                number: 4,
+                title: "B.S 21 - القلاووظ",
+                desc: "أجزاء القلاووظ - الأبعاد - أنواع القلاووظ",
+                content: `
+                    <h3>📌 تركز المواصفة على</h3>
+                    <ul>
+                        <li>🔩 أجزاء ومسميات القلاووظ.</li>
+                        <li>📐 أبعاد السنة الكاملة.</li>
+                        <li>📏 علاقة الخطوة بجميع الأجزاء.</li>
+                        <li>🛠 أنواع القلاووظ المستخدم لمواسير الغاز.</li>
+                    </ul>
+                    
+                    <h3>🧩 أجزاء القلاووظ</h3>
+                    <ul>
+                        <li>1️⃣ قلاووظ كامل</li>
+                        <li>2️⃣ قلاووظ غير كامل</li>
+                        <li>3️⃣ بداية سن القلاووظ</li>
+                        <li>4️⃣ الخطوة (المسافة بين قمتين)</li>
+                        <li>5️⃣ القاع أو الجذر</li>
+                        <li>6️⃣ القمة</li>
+                        <li>7️⃣ ارتفاع السنة</li>
+                        <li>8️⃣ زاوية السن = 55°</li>
+                    </ul>
+                    
+                    <h3>📐 الأبعاد المرتبطة بالسنة</h3>
+                    <div class="formula">
+                        H = 0.960237 P<br>
+                        h = 0.640327 P<br>
+                        r = 0.13727 P
+                    </div>
+                    <ul>
+                        <li>P = الخطوة (المسافة بين قمتين أو جذرين).</li>
+                        <li>H = ارتفاع المثلث المماسي.</li>
+                        <li>h = ارتفاع السنة.</li>
+                        <li>r = نصف قطر دوران نهاية السنة.</li>
+                        <li>زاوية الرأس = 55°</li>
+                    </ul>
+                    
+                    <h3>⚙ أنواع القلاووظ</h3>
+                    <ul>
+                        <li>🔺 القلاووظ المسلوب → المستخدم في مواسير الغاز الطبيعي.</li>
+                        <li>🔸 القلاووظ المتوازي → يستخدم في المياه وأحيانًا الغاز.</li>
+                    </ul>
+                    <div class="info-box">✅ أفضل تجميع للغاز: مسلوب مع مسلوب لأن جميع الأسنان تتعشق بالكامل ويمنع التسريب.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هي زاوية السن في القلاووظ حسب B.S 21؟</p><button class="show-ans" data-ans="55 درجة.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> ما هو أفضل تجميع للغاز؟</p><button class="show-ans" data-ans="مسلوب مع مسلوب.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "التركيبات الخارجية",
+            badge: "الدرس الخامس",
+            icon: "fa-building",
+            lessons: [{
+                number: 5,
+                title: "التركيبات الخارجية",
+                desc: "تعريف - مكونات - كلبسات - طرق التجميع - العدد والآلات",
+                content: `
+                    <h3>📌 تعريف التركيبات الخارجية</h3>
+                    <div class="info-box">هي المواسير المستخدمة لتوصيل الغاز الطبيعي للعقار أو المنشأة من الشبكة (شاكوش الشبكة PET) حتى محبس العميل داخل الشقة.</div>
+                    
+                    <h3>⚙️ مكونات التركيبات الخارجية</h3>
+                    <ul>
+                        <li>1️⃣ خط الخدمة</li>
+                        <li>2️⃣ اللاترال</li>
+                        <li>3️⃣ الرايزر (المداد الرأسي)</li>
+                        <li>4️⃣ البراكت (حامل الرايزر)</li>
+                        <li>5️⃣ الوصلات المرنة</li>
+                        <li>6️⃣ محبس الشقة</li>
+                        <li>7️⃣ دخلة الشقة</li>
+                    </ul>
+                    
+                    <h3>📏 الكلبسات (طريقة التثبيت)</h3>
+                    <ul>
+                        <li>أول كلبس يكون على بعد 6 سم.</li>
+                        <li>المسافة بين كل كلبسين من 3 إلى 5 متر.</li>
+                        <li>يتم تثبيت الكلبسات في الخرسانة.</li>
+                        <li>يتم التأكد من تثبيت الماسورة جيدًا لمنع الاهتزاز.</li>
+                    </ul>
+                    
+                    <h3>🛠 طرق تجميع المواسير</h3>
+                    <ul>
+                        <li>🔩 من ½ بوصة حتى 2 بوصة → يتم التجميع بالقلاووظ.</li>
+                        <li>🔥 أكبر من 2 بوصة → يتم التجميع باللحام (للعملاء الكبار والصناعي).</li>
+                    </ul>
+                    <div class="info-box">✅ أفضل تجميع للغاز = مسلوب على مسلوب لضمان عدم حدوث تسريب.</div>
+                    
+                    <h3>🧰 العدد والآلات المستخدمة</h3>
+                    <ul>
+                        <li>⚙️ ماكينة القلاووظ</li>
+                        <li>🔧 مطربيطة القلاووظ</li>
+                        <li>🌀 ماكينة ثني المواسير</li>
+                        <li>🔨 شنيور – هيلتي – لفاف – دقاق</li>
+                        <li>🧴 وسائل عزل مثل السيليف</li>
+                        <li>🔵 جروميت داخلي وخارجي</li>
+                    </ul>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هي مكونات التركيبات الخارجية؟</p><button class="show-ans" data-ans="خط الخدمة، اللاترال، الرايزر، البراكت، الوصلات المرنة، محبس الشقة، دخلة الشقة.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> ما هي المسافة بين الكلبسين؟</p><button class="show-ans" data-ans="من 3 إلى 5 أمتار.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "مراجعة الوحدة الرابعة",
+            badge: "الدرس السادس - اختبارات",
+            icon: "fa-question-circle",
+            lessons: [{
+                number: 6,
+                title: "أسئلة مراجعة شاملة",
+                desc: "اختبار على مواصفات الغاز الطبيعي والتركيبات",
+                content: `
+                    <div class="quiz-box"><h4>📝 أسئلة المراجعة</h4>
+                        <div class="q"><p><strong>س1:</strong> المواصفات المستخدمة في الغاز الطبيعي في المنازل والتطبيقات الصناعية؟</p><button class="show-ans" data-ans="الإنجليزية (British Standards).">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> المواصفات المستخدمة في تحويل السيارات؟</p><button class="show-ans" data-ans="الإيطالية.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س3:</strong> المواصفة الإنجليزية رقم B.S.21 تخص؟</p><button class="show-ans" data-ans="القلاووظ.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س4:</strong> المواصفة الإنجليزية رقم B.S 1387 تخص؟</p><button class="show-ans" data-ans="المواسير.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س5:</strong> عدد مناطق القلاووظ؟</p><button class="show-ans" data-ans="3 مناطق.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س6:</strong> أحسن وضع لتجميع المواسير مع الوصلات؟</p><button class="show-ans" data-ans="متوازي + مسلوب.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س7:</strong> الطول المستفاد من القلاووظ؟</p><button class="show-ans" data-ans="قالووظ غير كامل + قالووظ كامل.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س8:</strong> من الاختبارات الأساسية للمواسير؟</p><button class="show-ans" data-ans="اختبار الثني.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س9:</strong> من مكونات التركيبات الخارجية؟</p><button class="show-ans" data-ans="العداد.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س10:</strong> يسمى المداد الراسي من مواسير الغاز؟</p><button class="show-ans" data-ans="رايزر.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س11:</strong> تسمى الماسورة الأفقية التي تغذي شقة العميل؟</p><button class="show-ans" data-ans="الترال.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س12:</strong> الجزء الحامل للرايزر يسمى؟</p><button class="show-ans" data-ans="قاعدة رايزر.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س13:</strong> من العوامل المؤثرة على تمدد المواسير؟</p><button class="show-ans" data-ans="درجة الحرارة.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س14:</strong> في نفس المستوى يتم تجميع الماسورتين بواسطة؟</p><button class="show-ans" data-ans="جلبة.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س15:</strong> أفضل تجميع للتركيبات هو؟</p><button class="show-ans" data-ans="مسلوب مع عدل.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س16:</strong> فائدة الجاك في السقالة؟</p><button class="show-ans" data-ans="ضبط الارتفاع.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س17:</strong> فائدة الزرجينة أو الرباط للسقالة؟</p><button class="show-ans" data-ans="ربط السقالة بالمبنى.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س18:</strong> دور المباني يعادل كم دور سقالة؟</p><button class="show-ans" data-ans="2.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "الجداول المستخدمة في التركيبات الخارجية",
+            badge: "الدرس السابع",
+            icon: "fa-table",
+            lessons: [{
+                number: 7,
+                title: "الجداول المستخدمة",
+                desc: "تركيبات - طرق تجميع المواسير - العدد والآلات",
+                content: `
+                    <h3>📊 الجداول المستخدمة في التركيبات الخارجية</h3>
+                    <p>لتحديد ملائمة التصميم المناسب للتركال للمكان ودرجات الحرارة المعرضة لها.</p>
+                    <p><strong>Flexible Connections</strong> – مع تحديد التركيبات الحاجة لتركيب وصلة مرنة.</p>
+                    
+                    <h3>🛠 طرق تجميع المواسير والوصلات</h3>
+                    <ul>
+                        <li>قالووظ – التجميع يتم حسب القطر والصناعي والعمالة.</li>
+                        <li>العدد والآلات المستخدمة في تنفيذ التركيبات.</li>
+                        <li>المعدات الخاصة بالتركيب مثل ماكينة القالووظ، واللفافات، والشنيور.</li>
+                        <li>وسائل عزل المواسير مثل السيليكون.</li>
+                        <li>تشويهات أو ثقوب لدخول المواسير دون تشكيل.</li>
+                        <li>الخامات المستخدمة في التجميع.</li>
+                        <li>جلبة لتجميع المواسير.</li>
+                    </ul>
+                    <div class="info-box">💡 يجب اتباع كل خطوات التجميع بعناية لضمان السلامة والكفاءة.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هي الوصلة المرنة (Flexible Connection)؟</p><button class="show-ans" data-ans="وصلة تستخدم لتعويض التمدد والاهتزازات في المواسير.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> ما هي المعدات المستخدمة في تركيب المواسير؟</p><button class="show-ans" data-ans="ماكينة القالووظ، اللفافات، الشنيور.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "السقالات المستخدمة في تنفيذ التركيبات",
+            badge: "الدرس الثامن",
+            icon: "fa-charging-station",
+            lessons: [{
+                number: 8,
+                title: "السقالات",
+                desc: "أنواع السقالات - أجزاؤها - استخداماتها",
+                content: `
+                    <h3>🛠️ التعريف بالسقالات</h3>
+                    <p>السقالات لها أشكال عديدة منها:</p>
+                    <ul>
+                        <li>🟦 السقالات المعدنية: عبارة عن سقالة حديدية يتم جمعها بواسطة فنيين متدربين.</li>
+                        <li>🔄 سقالات متحركة / مثبتة حسب الحاجة.</li>
+                        <li>🏗️ سقالات برج.</li>
+                        <li>➡️ سقالات أفقية حسب طول المبنى، مثل المستخدمة في الكباري.</li>
+                        <li>📏 أبعاد وأحجام مختلفة حسب متطلبات العمل والشركة.</li>
+                        <li>🏢 أمثلة على السقالات الواردة من شركات مثل إكرو مصر.</li>
+                    </ul>
+                    
+                    <h3>⚙️ أجزاء السقالة المعدنية</h3>
+                    <ul>
+                        <li>🧱 أجزاء السقالة المعدنية تختلف حسب التصميم والاستخدام.</li>
+                        <li>🔒 السقالات متينة وآمنة إذا تم تركيبها بشكل صحيح.</li>
+                        <li>🛡️ تتضمن الأعمدة، الأطر الأفقية، والدعامات.</li>
+                        <li>🛠️ تستخدم أدوات مختلفة لتثبيتها وضمان ثباتها.</li>
+                        <li>📐 أبعاد مثل 150سم × 50سم أو 240سم حسب نوع السقالة.</li>
+                    </ul>
+                    <div class="info-box">💡 يجب الالتزام بالمعايير عند تركيب السقالات لضمان سلامة العاملين وكفاءة التنفيذ.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هي أنواع السقالات؟</p><button class="show-ans" data-ans="سقالات معدنية، متحركة، مثبتة، برج، أفقية.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> ما هي أبعاد السقالات حسب نوعها؟</p><button class="show-ans" data-ans="150×50 سم أو 240 سم حسب النوع.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }, {
+            unit: "الدهانات المستخدمة في التركيبات",
+            badge: "الدرس العاشر",
+            icon: "fa-paint-brush",
+            lessons: [{
+                number: 10,
+                title: "الدهانات",
+                desc: "طبقة البرايمر - اللاكيه الأبيض - سمك الدهان",
+                content: `
+                    <h3>🧱 طبقة البرايمر</h3>
+                    <p>يتم دهان المواسير بطبقة أولى من <strong>البرايمر</strong> لحماية السطح وتحسين التصاق الدهان النهائي.</p>
+                    
+                    <h3>⚪ طبقة اللاكيه الأبيض</h3>
+                    <p>يتم دهان المواسير بطبقة من <strong>اللاكيه الأبيض</strong> قبل تسليم المجموعة.</p>
+                    
+                    <h3>🧪 الدهان بعد الاختبارات</h3>
+                    <p>لا يتم دهان الطبقة الأخيرة إلا بعد نجاح الاختبارات وعمل تشطيب الأسمنت وسد الثقوب.</p>
+                    
+                    <h3>📏 سمك الدهان النهائي</h3>
+                    <p>يكون سمك الدهان النهائي من <strong>20 : 200 ميكرون</strong> لضمان الجودة والحماية الكاملة.</p>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س1:</strong> ما هي وظيفة طبقة البرايمر؟</p><button class="show-ans" data-ans="حماية السطح وتحسين التصاق الدهان النهائي.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س2:</strong> ما هو سمك الدهان النهائي؟</p><button class="show-ans" data-ans="20 إلى 200 ميكرون.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+            }]
+        }];
+
+        function renderSubject(containerId, data) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let html = '';
+            data.forEach(unit => {
+                html += `
+                <div class="unit">
+                    <div class="unit-header" onclick="toggleUnit(this)">
+                        <div class="unit-title"><i class="fas ${unit.icon}"></i> ${unit.unit}</div>
+                        <div class="unit-badge">${unit.badge}</div>
+                    </div>
+                    <div class="unit-lessons">
+                        <div class="lessons-grid">
+            `;
+                unit.lessons.forEach(lesson => {
+                    html += `
+                    <div class="lesson-card" data-lesson='${JSON.stringify(lesson)}'>
+                        <div class="lesson-number">الدرس ${lesson.number}</div>
+                        <div class="lesson-title">📖 ${lesson.title}</div>
+                        <div class="lesson-desc">${lesson.desc}</div>
+                    </div>
+                `;
+                });
+                html += `</div></div></div>`;
+            });
+            container.innerHTML = html;
+
+            document.querySelectorAll(`#${containerId} .lesson-card`).forEach(card => {
+                card.addEventListener('click', () => {
+                    const lesson = JSON.parse(card.getAttribute('data-lesson'));
+                    openModal(lesson);
+                });
+            });
+        }
+
+        function toggleUnit(header) {
+            const lessons = header.nextElementSibling;
+            lessons.classList.toggle('show');
+        }
+
+        function openModal(lesson) {
+            modalTitle.innerHTML = `<i class="fas fa-book"></i> ${lesson.title}`;
+            modalBody.innerHTML = lesson.content;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            const answerBtns = modalBody.querySelectorAll('.show-ans');
+            answerBtns.forEach(btn => {
+                btn.onclick = function() {
+                    const answerDiv = this.nextElementSibling;
+                    answerDiv.classList.toggle('show');
+                    const ansText = this.getAttribute('data-ans');
+                    if (ansText) answerDiv.innerHTML = ansText;
+                    this.textContent = answerDiv.classList.contains('show') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+                };
+            });
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.width = (Math.random() * 6 + 2) + 'px';
+                p.style.height = p.style.width;
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = Math.random() * 15 + 8 + 's';
+                p.style.animationDelay = Math.random() * 12 + 's';
+                container.appendChild(p);
+            }
+        }
+
+        const modal = document.getElementById('lessonModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeModalBtn = document.getElementById('closeModal');
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        renderSubject('gasContainer', gasData);
+        createParticles();
+
+        setTimeout(() => {
+            document.querySelectorAll('.unit-lessons').forEach(el => el.classList.add('show'));
+        }, 300);
+    </script>
+</body>
+
+</html>

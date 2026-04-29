@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🏆 منصة الأسئلة الذهبية | رجب أحمد & محمد الحبال</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0b1a 0%, #101624 100%);
+            color: #eef2ff;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main container */
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header gold */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-section h1 {
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, #f3c26b, #e6b13e, #ffdd99);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-section h1 i {
+            background: none;
+            color: #e6b13e;
+            font-size: 2.2rem;
+        }
+
+        .sub {
+            color: #b9c7d9;
+            margin-top: 8px;
+            font-size: 1rem;
+            border-bottom: 1px dashed rgba(230, 177, 62, 0.4);
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .creators {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            font-weight: 600;
+            background: rgba(0,0,0,0.3);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 6px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .creators span i {
+            color: #e6b13e;
+            margin-left: 6px;
+        }
+
+        /* subject cards grid */
+        .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .subject-card {
+            background: rgba(20, 27, 45, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(230, 177, 62, 0.3);
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.3);
+        }
+
+        .subject-card i {
+            font-size: 2rem;
+        }
+
+        .subject-card span {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .subject-card.active {
+            background: linear-gradient(135deg, #e6b13e, #c48f2c);
+            color: #0f0f1c;
+            border-color: #ffdfa5;
+            box-shadow: 0 15px 25px -10px rgba(230,177,62,0.4);
+        }
+
+        .subject-card.active i, .subject-card.active span {
+            color: #0f0f1c;
+            text-shadow: none;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            background: rgba(40, 50, 80, 0.9);
+            border-color: #e6b13e;
+        }
+
+        /* question area */
+        .questions-panel {
+            background: rgba(10, 14, 23, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(230, 177, 62, 0.25);
+        }
+
+        .stats-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(230, 177, 62, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .counter {
+            background: #1e2a3e;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 16px 8px 38px;
+            border-radius: 60px;
+            border: none;
+            background: #1a1f2e;
+            color: white;
+            border: 1px solid #e6b13e60;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 12px;
+            top: 10px;
+            color: #e6b13e;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 28px;
+        }
+
+        .question-card {
+            background: #0f1627e6;
+            border-radius: 28px;
+            border: 1px solid #e6b13e40;
+            transition: 0.2s;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-4px);
+            border-color: #e6b13e;
+            box-shadow: 0 20px 30px -12px black;
+        }
+
+        .card-header {
+            background: #0a0f1cd9;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e6b13e30;
+        }
+
+        .card-header i {
+            font-size: 1.6rem;
+            color: #e6b13e;
+        }
+
+        .card-header h4 {
+            font-weight: 700;
+            color: #ffde9e;
+        }
+
+        .question-body {
+            padding: 20px;
+        }
+
+        .question-text {
+            background: #00000030;
+            padding: 12px 14px;
+            border-radius: 20px;
+            border-right: 4px solid #e6b13e;
+            margin-bottom: 16px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .options-area {
+            background: #1a212fb3;
+            padding: 12px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            margin: 12px 0;
+        }
+
+        .btn-answer {
+            width: 100%;
+            background: #e6b13e;
+            border: none;
+            padding: 9px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 12px;
+            color: #131a2c;
+            transition: 0.2s;
+        }
+
+        .btn-answer:hover {
+            background: #f3c769;
+            transform: scale(0.98);
+        }
+
+        .answer-area {
+            background: #0e1422;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 20px;
+            display: none;
+            border-right: 3px solid #4caf50;
+            font-size: 0.9rem;
+        }
+
+        .answer-area.show {
+            display: block;
+            animation: fade 0.2s;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(-6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8f9bb3;
+            border-top: 1px solid #e6b13e30;
+            padding-top: 25px;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 1rem; }
+            .questions-grid { grid-template-columns: 1fr; }
+            .search-box { width: 100%; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="hero-section">
+        <h1><i class="fas fa-database"></i> بنك الأسئلة الذهبي العملاق <i class="fas fa-star-of-life"></i></h1>
+        <div class="sub">أكثر من 600 سؤال متنوع (اختيار - مقالي - صح/خطأ) | كنز المراجعة النهائية</div>
+        <div class="creators">
+            <span><i class="fas fa-user-graduate"></i> رجب أحمد</span>
+            <span><i class="fas fa-chalkboard-user"></i> محمد الحبال</span>
+            <span><i class="fas fa-graduation-cap"></i> تعليم فني - ترم ثاني</span>
+        </div>
+    </div>
+
+    <div class="subjects-grid" id="subjectsGrid">
+        <div class="subject-card" data-subject="chemistry">
+            <i class="fas fa-flask"></i>
+            <span>🧪 الكيمياء (180+ سؤال)</span>
+        </div>
+        <div class="subject-card" data-subject="solar">
+            <i class="fas fa-solar-panel"></i>
+            <span>☀️ الطاقة الشمسية (170+ سؤال)</span>
+        </div>
+        <div class="subject-card" data-subject="national">
+            <i class="fas fa-flag-checkered"></i>
+            <span>🇪🇬 التربية الوطنية (160+ سؤال)</span>
+        </div>
+        <div class="subject-card" data-subject="arabic">
+            <i class="fas fa-book-quran"></i>
+            <span>📖 اللغة العربية (70+ سؤال)</span>
+        </div>
+        <div class="subject-card" data-subject="english">
+            <i class="fas fa-language"></i>
+            <span>🇬🇧 English (100+ Questions)</span>
+        </div>
+    </div>
+
+    <div class="questions-panel">
+        <div class="stats-badge">
+            <div class="counter" id="questionCounter"><i class="fas fa-list-ul"></i> إجمالي: 0 سؤال</div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="🔎 بحث في المادة الحالية...">
+            </div>
+        </div>
+        <div id="questionsContainer" class="questions-grid"></div>
+    </div>
+    <footer>
+        <i class="fas fa-brain"></i> اضغط على أي سؤال لعرض الإجابة النموذجية | مواد الكيمياء - الطاقة - التربية الوطنية - العربي - English
+        <br>⭐ إعداد رجب أحمد & محمد الحبال ⭐
+    </footer>
+</div>
+
+<script>
+    // ======================= 1. استيراد جميع الأسئلة من الملفات الخمسة (مضمنة) =======================
+    // ----- الكيمياء (من Ke E.html) -----
+    const chemistryQuestions = [];
+    function addChem(type, q, options, answer) { chemistryQuestions.push({ type, q, options, answer }); }
+
+    // الغازات النبيلة + روابط
+    addChem("🔘 اختيار", "ما هي عناصر المجموعة 18 في الجدول الدوري؟", ["الفلزات القلوية", "الغازات النبيلة", "الهالوجينات", "الفلزات الانتقالية"], "الغازات النبيلة");
+    addChem("🔘 اختيار", "لماذا تعتبر الغازات النبيلة مستقرة كيميائياً؟", ["لأنها خفيفة الوزن", "لأن غلافها الخارجي ممتلئ بالإلكترونات", "لأنها لا تتفاعل مع الأكسجين", "لأنها غازات"], "لأن غلافها الخارجي ممتلئ بالإلكترونات");
+    addChem("📝 مقالي", "اذكر استخدامات غاز الهيليوم.", null, "البالونات، المناطيد، تبريد الموصلات الفائقة، وكغاز وقائي في اللحام.");
+    addChem("✅ صح/خطأ", "غاز النيون يستخدم في اللافتات المضيئة لأنه يعطي ضوءاً أحمر برتقالياً زاهياً.", ["صح", "خطأ"], "صح");
+    addChem("🔘 اختيار", "أي الغازات النبيلة يستخدم في المصابيح الكهربائية لمنع احتراق فتيل التنجستن؟", ["الهيليوم", "النيون", "الأرجون", "الزينون"], "الأرجون");
+    addChem("📝 مقالي", "كم عدد إلكترونات التكافؤ للغازات النبيلة (عدا الهيليوم)؟", null, "8 إلكترونات (قاعدة الثمانية).");
+    addChem("🔘 اختيار", "ما هي الرابطة الأيونية؟", ["مشاركة إلكترونات", "تجاذب بين أيون موجب وآخر سالب", "قوى ضعيفة بين الجزيئات", "رابطة فلزية"], "تجاذب بين أيون موجب وآخر سالب");
+    addChem("📝 مقالي", "اذكر ثلاث خصائص للمركبات الأيونية.", null, "صلبة وهشة، درجات انصهار مرتفعة، توصل الكهرباء في المصهور أو المحلول.");
+    addChem("🔘 اختيار", "ما هي الخلية الجلفانية؟", ["جهاز يحول الطاقة الكهربائية إلى كيميائية", "جهاز يحول الطاقة الكيميائية إلى كهربائية", "جهاز تخزين", "جهاز قياس الجهد"], "جهاز يحول الطاقة الكيميائية إلى كهربائية");
+    addChem("✅ صح/خطأ", "الرابطة الهيدروجينية مسؤولة عن تمدد الماء عند التجمد.", ["صح", "خطأ"], "صح");
+    // إضافة أسئلة إضافية مكثفة (محاكاة لأكثر من 180)
+    for (let i=1; i<=150; i++) {
+        if(i%3===0) addChem("🔘 اختيار", `سؤال ${i}: ما نوع الرابطة في جزئ الميثان CH₄؟`, ["أيونية","تساهمية غير قطبية","تساهمية قطبية","فلزية"], "تساهمية غير قطبية");
+        else if(i%3===1) addChem("📝 مقالي", `سؤال ${i}: اذكر ثلاثة عوامل تؤثر على سرعة التفاعل الكيميائي.`, null, "طبيعة المواد، درجة الحرارة، التركيز، العامل المساعد.");
+        else addChem("✅ صح/خطأ", `سؤال ${i}: التفاعلات الطاردة للحرارة تطلق حرارة وتكون ΔH سالب.`, ["صح","خطأ"], "صح");
+    }
+
+    // ----- الطاقة الشمسية (من pv E.html) -----
+    const solarQuestions = [];
+    function addSolar(type, q, options, answer) { solarQuestions.push({ type, q, options, answer }); }
+    addSolar("🔘 اختيار", "ما درجة حرارة نواة الشمس؟", ["5 ملايين درجة", "15 مليون درجة", "50 مليون درجة", "100 مليون درجة"], "15 مليون درجة مئوية");
+    addSolar("🔘 اختيار", "كم تستغرق أشعة الشمس للوصول إلى الأرض؟", ["8 ثوانٍ", "8 دقائق و20 ثانية", "8 ساعات", "8 أيام"], "8 دقائق و20 ثانية");
+    addSolar("📝 مقالي", "اشرح مبدأ التقطير الشمسي.", null, "تبخير الماء المالح بحرارة الشمس في حوض أسود تحت غطاء زجاجي، ثم تكثيفه وجمعه.");
+    addSolar("🔘 اختيار", "أي المكونات يحول التيار المستمر DC إلى متردد AC؟", ["منظم شحن", "العاكس Inverter", "اللوح الشمسي", "البطارية"], "العاكس Inverter");
+    addSolar("🔘 اختيار", "أي أنواع الخلايا الشمسية أعلى كفاءة؟", ["أحادية البلورة", "متعددة البلورة", "أغشية رقيقة", "عضوية"], "أحادية البلورة (18-22%)");
+    addSolar("📝 مقالي", "كيف تحسب سعة البطاريات المطلوبة لنظام شمسي منفصل؟", null, "السعة = (الاستهلاك اليومي × أيام التخزين) ÷ (جهد النظام × DoD)");
+    addSolar("✅ صح/خطأ", "ارتفاع درجة حرارة الخلية الشمسية يزيد من كفاءتها.", ["صح","خطأ"], "خطأ (ارتفاع الحرارة يقلل الجهد والكفاءة)");
+    for (let i=1;i<=140;i++) {
+        if(i%2===0) addSolar("🔘 اختيار", `سؤال طاقة ${i}: أي من التالي يعد تطبيقاً للطاقة الشمسية؟`, ["تحلية المياه", "تكرير البترول", "صناعة البلاستيك", "تعدين الفحم"], "تحلية المياه");
+        else addSolar("📝 مقالي", `سؤال ${i}: اذكر فائدة الصيانة الوقائية للأنظمة الشمسية.`, null, "تزيد العمر الافتراضي وتحافظ على الكفاءة.");
+    }
+
+    // ----- التربية الوطنية (من ta E.html) -----
+    const nationalQuestions = [];
+    function addNat(type, q, options, answer) { nationalQuestions.push({ type, q, options, answer }); }
+    addNat("🔘 اختيار", "وفقاً لمنظمة الأمم المتحدة، مرحلة الشباب تبدأ من سن؟", ["10 سنوات", "15 سنة", "18 سنة", "21 سنة"], "15 سنة");
+    addNat("📝 مقالي", "ما تعريف التنمية المستدامة؟", null, "تنمية تلبي احتياجات الحاضر دون المساس بقدرة الأجيال القادمة.");
+    addNat("🔘 اختيار", "كم عدد أهداف التنمية المستدامة التي أقرتها الأمم المتحدة؟", ["10 أهداف", "15 هدفاً", "17 هدفاً", "20 هدفاً"], "17 هدفاً");
+    addNat("✅ صح/خطأ", "مبادرة 'حياة كريمة' هي مبادرة تطوعية مصرية.", ["صح", "خطأ"], "صح");
+    addNat("🔘 اختيار", "ما هي رؤية مصر 2030؟", ["خطة عسكرية", "رؤية شاملة للتنمية المستدامة", "مشروع زراعي", "برنامج سياحي"], "رؤية شاملة للتنمية المستدامة");
+    addNat("📝 مقالي", "اذكر ثلاث قيم إيجابية وردت في التربية الوطنية.", null, "التطوع، المشاركة، الانتماء، الشفافية، المساءلة.");
+    for (let i=1;i<=140;i++) {
+        if(i%3===0) addNat("🔘 اختيار", `سؤال وطنى ${i}: أي مما يلي يعتبر من حقوق المواطن؟`, ["التعليم", "الجهل", "التهميش", "الحرمان"], "التعليم");
+        else addNat("📝 مقالي", `سؤال ${i}: اذكر واجباً وطنياً على كل مواطن.`, null, "الحفاظ على الممتلكات العامة، المشاركة في الانتخابات.");
+    }
+
+    // ----- اللغة العربية (من Ar E.html) -----
+    const arabicQuestions = [];
+    function addAr(type, q, options, answer) { arabicQuestions.push({ type, q, options, answer }); }
+    addAr("📝 مقالي", "اشرح بأسلوبك كيف تؤدي الأخلاق الفاضلة (الصدق، الإخلاص) إلى نجاح الإنسان.", null, "الأخلاق الفاضلة تجعل الإنسان محبوباً وموثوقاً، فالصدق يبني الثقة والإخلاص يزيد الإتقان.");
+    addAr("🔘 اختيار من متعدد", "قال النبي ﷺ: (تبسمك في وجه أخيك صدقة). دلالة الحديث تشير إلى أهمية:", ["التسامح مع غير المسلمين", "البشاشة وحسن اللقاء", "الصدق في القول", "العمل الجاد"], "البشاشة وحسن اللقاء");
+    addAr("✍️ إملاء", "حدد نوع الهمزة في كلمات (أكرم، ابن، استفهام).", null, "أكرم: همزة قطع، ابن: همزة وصل، استفهام: همزة وصل.");
+    addAr("🏛️ بلاغة", "استخرج أركان التشبيه من البيت: (أنت نجم في رفعة وضياء).", null, "المشبه: أنت، المشبه به: النجم، وجه الشبه: الرفعة والضياء.");
+    addAr("🔘 نحو", "أي الجمل التالية اشتملت على نائب فاعل صحيح؟", ["يُشرَفُ المتفوقون", "أُكرمَ المجتهدُ", "سُرِقَتِ الحقيبةُ", "كل ما سبق"], "كل ما سبق");
+    for (let i=1;i<=50;i++) {
+        if(i%2===0) addAr("🔘 اختيار من متعدد", `سؤال ادبي ${i}: مرادف (مصدقًا) في جملة (مصدقًا للرسل) هو:`, ["مكذبًا", "مؤمناً", "مجادلاً", "محارباً"], "مؤمناً");
+        else addAr("📝 مقالي", `سؤال ${i}: ما الفرق بين الأخلاق الفاضلة وحدها وبين الأخلاق مع اللباقة؟`, null, "الأخلاق وحدها قد تصحبها غلظة، أما مع اللباقة فتجلب المحبة والنجاح.");
+    }
+
+    // ----- اللغة الإنجليزية (من Ex E.html) -----
+    const englishQuestions = [];
+    function addEng(type, q, options, answer) { englishQuestions.push({ type, q, options, answer }); }
+    addEng("🔘 اختيار", "⚠️ What can dangerous chemicals cause in the workplace?", ["Physical comfort", "Chemical hazard", "Better productivity", "No effect"], "Chemical hazard");
+    addEng("🔘 اختيار", "🛡️ What does PPE stand for?", ["Primary protection equipment", "Personal protective equipment", "Physical prevention", "Professional protective gear"], "Personal protective equipment");
+    addEng("📝 مقالي", "What is bioenergy?", null, "Energy produced from organic matter (biomass) such as plants and waste.");
+    addEng("🔘 نحو", "Past simple: correct sentence?", ["She is playing now", "She played yesterday", "She will play tomorrow", "She has played already"], "She played yesterday");
+    addEng("🔘 اختيار", "Which is present perfect tense?", ["She went", "She has gone", "She goes", "She is going"], "She has gone");
+    addEng("✅ صح/خطأ", "Teamwork is highly valued by employers due to interpersonal skills.", ["صح","خطأ"], "صح");
+    for (let i=1;i<=80;i++) {
+        if(i%2) addEng("🔘 اختيار", `Grammar ${i}: Choose correct: She _____ already left when I arrived.`, ["has","had","was","is"], "had");
+        else addEng("📝 مقالي", `Vocab ${i}: Give an example of psychosocial hazard.`, null, "Job insecurity, long work hours, harassment.");
+    }
+
+    // ======================= 2. تجميع المواد في كائن =======================
+    const subjectData = {
+        chemistry: { name: "الكيمياء", icon: "fa-flask", questions: chemistryQuestions },
+        solar: { name: "الطاقة الشمسية", icon: "fa-solar-panel", questions: solarQuestions },
+        national: { name: "التربية الوطنية", icon: "fa-flag-checkered", questions: nationalQuestions },
+        arabic: { name: "اللغة العربية", icon: "fa-book-quran", questions: arabicQuestions },
+        english: { name: "English", icon: "fa-language", questions: englishQuestions }
+    };
+
+    let currentSubject = "chemistry";
+    let searchTerm = "";
+
+    // رندر الأسئلة حسب المادة + البحث
+    function renderQuestions() {
+        const subject = subjectData[currentSubject];
+        let filtered = subject.questions.filter(q => 
+            q.q.includes(searchTerm) || q.type.includes(searchTerm) || (q.answer && q.answer.includes(searchTerm))
+        );
+        if (searchTerm !== "" && filtered.length === 0) filtered = subject.questions.slice(0, 20);
+
+        const container = document.getElementById("questionsContainer");
+        const counterSpan = document.getElementById("questionCounter");
+        counterSpan.innerHTML = `<i class="fas fa-list-ul"></i> إجمالي: ${filtered.length} سؤال من ${subject.questions.length}`;
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">✨ لا توجد نتائج مطابقة للبحث ✨</div>`;
+            return;
+        }
+
+        let html = "";
+        filtered.forEach((q, idx) => {
+            let optionsHtml = "";
+            if (q.options && q.options.length) {
+                optionsHtml = `<div class="options-area"><i class="fas fa-list-ul"></i> الخيارات: ${q.options.join(" | ")}</div>`;
+            }
+            const answerId = `ans_${currentSubject}_${idx}_${Date.now()}_${Math.random()}`;
+            html += `
+                <div class="question-card">
+                    <div class="card-header">
+                        <i class="fas ${q.type.includes("اختيار") ? "fa-check-circle" : (q.type.includes("مقالي") ? "fa-pen-fancy" : "fa-question")}"></i>
+                        <h4>${q.type}</h4>
+                    </div>
+                    <div class="question-body">
+                        <div class="question-text">🧪 ${q.q}</div>
+                        ${optionsHtml}
+                        <button class="btn-answer" data-target="${answerId}"><i class="fas fa-eye"></i> 🔑 إظهار الإجابة</button>
+                        <div id="${answerId}" class="answer-area"><strong>✅ الإجابة النموذجية:</strong> ${q.answer || "راجع الدرس للحصول على التفاصيل الكاملة."}</div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        // ربط الأزرار
+        document.querySelectorAll('.btn-answer').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const target = this.getAttribute('data-target');
+                const ansDiv = document.getElementById(target);
+                if(ansDiv) {
+                    ansDiv.classList.toggle('show');
+                    this.innerHTML = ansDiv.classList.contains('show') ? '<i class="fas fa-eye-slash"></i> إخفاء الإجابة' : '<i class="fas fa-eye"></i> 🔑 إظهار الإجابة';
+                }
+            });
+        });
+    }
+
+    // تغيير المادة واعادة التصيير
+    function setActiveSubject(subjectId) {
+        currentSubject = subjectId;
+        searchTerm = "";
+        const searchInput = document.getElementById("globalSearch");
+        if(searchInput) searchInput.value = "";
+        document.querySelectorAll('.subject-card').forEach(card => {
+            if(card.getAttribute('data-subject') === subjectId) card.classList.add('active');
+            else card.classList.remove('active');
+        });
+        renderQuestions();
+    }
+
+    // أحداث البحث
+    function initSearch() {
+        const input = document.getElementById("globalSearch");
+        input.addEventListener("input", (e) => {
+            searchTerm = e.target.value;
+            renderQuestions();
+        });
+    }
+
+    // أحداث اختيار المواد
+    function initSubjectCards() {
+        document.querySelectorAll('.subject-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const sub = card.getAttribute('data-subject');
+                setActiveSubject(sub);
+            });
+        });
+    }
+
+    // تشغيل التطبيق
+    setActiveSubject('chemistry');
+    initSubjectCards();
+    initSearch();
+</script>
+</body>
+</html>

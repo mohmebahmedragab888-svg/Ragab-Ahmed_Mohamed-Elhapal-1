@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>📘 الترم التاني المتكامل | شرح مفصل جداً | التعليم الفني</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #0b1a0f;
+      background-image: radial-gradient(circle at 10% 20%, #0f2414, #07100a);
+      color: #f0eed5;
+      scroll-behavior: smooth;
+      line-height: 1.7;
+    }
+
+    /* تزيين السكرول الداكن */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e2a24;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dbb45c;
+      border-radius: 20px;
+    }
+
+    /* الهيدر الجذاب */
+    .hero {
+      background: linear-gradient(145deg, #0a2f1a, #041a0a);
+      padding: 2.5rem 1rem;
+      text-align: center;
+      border-bottom: 3px solid #e7b551;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.6);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffe6b3, #ffbe5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .hero h1 i {
+      background: none;
+      -webkit-background-clip: unset;
+      color: #ffcd7e;
+      margin-left: 12px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #cfdead;
+    }
+    .badge-dark {
+      background-color: #eeb76b;
+      display: inline-block;
+      padding: 0.4rem 1.5rem;
+      border-radius: 60px;
+      font-weight: bold;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #0f2a0f;
+      box-shadow: 0 5px 10px black;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+
+    /* تنسيق البطاقات الداكنة مع لمسات ذهبية */
+    .lesson-super-card {
+      background: #132418e6;
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      margin-bottom: 3rem;
+      border: 1px solid #3f6142;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.7);
+    }
+    .lesson-super-card:hover {
+      transform: translateY(-5px);
+      border-color: #e2b664;
+      box-shadow: 0 25px 40px -10px black;
+    }
+
+    .card-title-dark {
+      background: #1f3424;
+      padding: 1.3rem 2rem;
+      font-size: 1.8rem;
+      font-weight: 800;
+      border-right: 7px solid #f7b758;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff0cf;
+    }
+    .card-title-dark i {
+      font-size: 2rem;
+      color: #f3b857;
+    }
+
+    .card-content {
+      padding: 1.8rem 2rem;
+    }
+
+    .sub-section {
+      background: #102014cc;
+      border-radius: 1rem;
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0;
+      border-left: 5px solid #dba551;
+    }
+    .highlight-gold {
+      color: #ffd58c;
+      font-weight: 700;
+    }
+    .example-box-dark {
+      background: #0f1f12;
+      border-radius: 1.4rem;
+      padding: 1.2rem;
+      margin: 1.2rem 0;
+      border: 1px solid #4e6b46;
+      box-shadow: inset 0 0 5px #00000033, 0 6px 12px rgba(0,0,0,0.3);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #102614;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: right;
+      border-bottom: 1px solid #3d6040;
+    }
+    th {
+      background: #1e3a23;
+      color: #ffdd99;
+    }
+    .btn-glossary {
+      background: #e6aa4d22;
+      border: 1px solid #e5b45c;
+      color: #ffdc97;
+      padding: 6px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+    .btn-glossary:hover {
+      background: #e5aa4d;
+      color: #0f2412;
+    }
+    .extra-deep {
+      display: none;
+      margin-top: 20px;
+      background: #0e1f13;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      border-right: 3px solid #f7be6e;
+    }
+    footer {
+      background: #030b05;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      border-top: 2px solid #886e38;
+      color: #bbaa82;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 0 1rem; }
+      .card-title-dark { font-size: 1.4rem; }
+      .card-content { padding: 1rem; }
+    }
+    i.fa, i.far, i.fas {
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1><i class="fas fa-chalkboard-user"></i> الترم التاني .. الشرح المُفَصَّل جِدَّاً 📖🔥</h1>
+  <p>✅ تعليم فني (صناعي - زراعي - تجاري - فندقي) ✅ شرح وافي + أمثلة لا نهائية + إيموجيات</p>
+  <div class="badge-dark">🌟 SECOND TERM MASTER 🌟 كل دروس الترم الثاني في مكان واحد</div>
+</div>
+
+<div class="container">
+
+  <!-- 1️⃣ الدرس الأول: الرحمة (شرح مفصل جداً) -->
+  <div class="lesson-super-card">
+    <div class="card-title-dark">
+      <i class="fas fa-dove"></i> 1️⃣ الرحمة .. قلب الحياة النابض 🤍
+    </div>
+    <div class="card-content">
+      <p><strong>📖 نص "أيها الإنسان ارحم"</strong> من صفحة ٨٤ إلى ٨٧: يبين الكاتب أن الرحمة ليست مجرد عاطفة بل سلوك إنساني وأخلاقي، وبدأ النص بمناشدة الأغنياء والأقوياء بالرأفة بالضعفاء. ✨</p>
+      <div class="sub-section">
+        <i class="fas fa-book-open"></i> <span class="highlight-gold">🍃 شرح الفقرات الرئيسية:</span><br>
+        • <strong>ارحم الأرملة:</strong> التي فقدت زوجها وبكت أولادها، فالدنيا قاسية بدون سند. قالوا في النص "ارحمها قبل أن يغلب اليأس".<br>
+        • <strong>ارحم الوالدة الوضيعة:</strong> الأم الضعيفة التي أوكل الله أمرها إليك، فلا تكن قاسياً.<br>
+        • <strong>ارحم الحيوان:</strong> لأنه يحس بالألم كما تحس، ويتوجع بلا دموع. 🐈🐕<br>
+        • <strong>ارحم الطير:</strong> لا تحبسه في أقفاص، دعه يهيم في الفضاء، اسمع تغريده فوق الأشجار. 🕊️
+      </div>
+      <div class="example-box-dark">
+        <i class="fas fa-gem"></i> <strong>كلمات ومعاني (مفردات):</strong><br>
+        ✦ الأرملة ↔️ التي مات زوجها.<br>
+        ✦ الصغار ↔️ الأطفال (جمع صغير).<br>
+        ✦ يهيم ↔️ يتردد بحرية، يسير على وجهه.<br>
+        ✦ القعيدة ↔️ التي تلزم البيت (المرأة).<br>
+        ✦ المضاد: الساكنة ⇔ المتحركة، يضيق ⇔ يوسع.<br>
+        ✦ سر الجمال في النص: استخدام الأمر "ارحم" للتأكيد على الواجب الإنساني.
+      </div>
+      <button class="btn-glossary" onclick="toggleDeep(this)"><i class="fas fa-arrow-down"></i> اضغط لشرح أعمق + أحاديث نبوية</button>
+      <div class="extra-deep">
+        🌙 <strong>أحاديث نبوية عن الرحمة:</strong><br>
+        • قال ﷺ: "الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء".<br>
+        • "مثل المؤمنين في توادهم وتراحمهم كمثل الجسد الواحد إذا اشتكى عضو تداعى له سائر الجسد بالسهر والحمى".<br>
+        📌 <strong>تطبيق حياتي:</strong> كن رحيماً بزملائك في الورشة أو الفصل، ساعد المحتاج، تفقد جارك المريض. الرحمة سبب في دخول الجنة.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2️⃣ التسامح الاسلامي (شرح موسع) -->
+  <div class="lesson-super-card">
+    <div class="card-title-dark">
+      <i class="fas fa-hand-peace"></i> 2️⃣ التسامح في الإسلام – أخلاق الأنبياء 🤝🌍
+    </div>
+    <div class="card-content">
+      <p><strong>📖 من صفحة ٨٨ إلى ٩٢:</strong> التسامح الإيجابي في الإسلام ليس ضعفاً بل قوة أخلاقية. وردت قصة عمر بن الخطاب مع نصارى الشام التي تظهر أروع صور التعايش.</p>
+      <div class="sub-section">
+        🕌 <span class="highlight-gold">قصة عمر والتسامح مع النصارى:</span><br>
+        بينما كان أمير المؤمنين يسير في الشام، استقبله نصارى أذرعات يلعبون بالسيوف احتفالاً بقدومه (عادة لهم)، فأراد منعهم ظناً منه أنها مظاهر ملك جاهلي، لكن أبا عبيدة قال: يا أمير المؤمنين هذه عادتهم، فإن منعتهم يظنوا أن في نفسك نقضاً للعهد. فاستجاب عمر وقال "دعوهم". 💎 هذا الموقف يعكس فهمه العميق لمبدأ احترام خصوصية الآخرين.
+      </div>
+      <div class="example-box-dark">
+        📜 <strong>أحكام إسلامية سمحة مع أهل الكتاب:</strong><br>
+        ✅ قال الله تعالى: ﴿وَطَعَامُ الَّذِينَ أُوتُوا الْكِتَابَ حِلٌّ لَّكُمْ﴾ [المائدة:5] → يجوز الأكل من ذبائحهم.<br>
+        ✅ يجوز للمسلم أن يأكل عند النصارى واليهود ويضيفهم ويهاديهم.<br>
+        ✅ الإسلام كفل حرية العقيدة، قال تعالى: ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾.<br>
+        ✅ التسامح دفع الفتوحات الإسلامية أن تكون سلمية في كثير من البقاع لأن الشعوب وجدت في الإسلام عدلاً لم تجده في حكوماتها السابقة.
+      </div>
+      <button class="btn-glossary" onclick="toggleDeep(this)"><i class="fas fa-plus-circle"></i> لماذا التسامح ضرورة؟</button>
+      <div class="extra-deep">
+        ✨ التسامح يبني مجتمعاً قوياً، في المدرسة، وسائل المواصلات، العمل. قال ﷺ: "إن الله أمرني أن أصل من قطعني وأعطي من حرمني وأعفو عمن ظلمني".<br>
+        🧡 <strong>الخلاصة:</strong> التسامح يعكس رُقي الإنسان وحضارة الأمة، وهو سلوك واجب مع الجميع.
+      </div>
+    </div>
+  </div>
+
+  <!-- 3️⃣ نائب الفاعل (قواعد تفصيلية) -->
+  <div class="lesson-super-card">
+    <div class="card-title-dark">
+      <i class="fas fa-user-edit"></i> 3️⃣ نائب الفاعل – إتقان المبني للمجهول 📝⚙️
+    </div>
+    <div class="card-content">
+      <p><strong>📘 من ص ١٣٧ إلى ١٤٠:</strong> عندما نحذف الفاعل ونبني الفعل للمجهول يأتي نائب الفاعل ليحل محل الفاعل ويعرب مرفوعاً.</p>
+      <div class="sub-section">
+        🔧 <span class="highlight-gold">قواعد بناء الفعل للمجهول:</span><br>
+        ★ <strong>الفعل الماضي:</strong> يُضم أوله ويكسر ما قبل آخره. مثال: كَتَبَ ← كُتِبَ، أَكَلَ ← أُكِلَ.<br>
+        ★ إذا بدأ بتاء: تَفَهَّمَ ← تُفُهِّمَ (ضم الأول والثاني).<br>
+        ★ إذا بدأ بهمزة وصل: انْتَصَرَ ← انْتُصِرَ (ضم الأول والثالث).<br>
+        ★ الفعل المعتل الأجوف (صام، قال) : صام ← صِيمَ ، قال ← قِيلَ.<br>
+        ★ <strong>الفعل المضارع:</strong> يُضم أوله ويُفتح ما قبل آخره: يَكْتُبُ ← يُكْتَبُ، يَنْصُرُ ← يُنْصَرُ.
+      </div>
+      <div class="example-box-dark">
+        📍 <strong>أمثلة من نصوص الكتاب (ص 140):</strong><br>
+        • "المدينة <u>منظمة</u> أبنيتها" ← نائب الفاعل: أبنيتها (مرفوع وعلامة رفعه الضمة الظاهرة).<br>
+        • "مجهزة <u>مكتبة</u> المدرسة" ← نائب الفاعل: مكتبة (مرفوع).<br>
+        • "يُصانُ <u>العاملُ</u> المجتهد" ← العامل: نائب فاعل مرفوع.<br>
+        • الجملة الفعلية المبنية للمجهول تتكون من: فعل مبني للمجهول + نائب فاعل.
+      </div>
+      <button class="btn-glossary" onclick="toggleDeep(this)"><i class="fas fa-dumbbell"></i> تمارين وزيادة شرح</button>
+      <div class="extra-deep">
+        🧠 <strong>تدريب سريع:</strong> حوّل للمجهول : 1) كرم المدير المجتهدين. 2) يأكل الطفل التفاحة.<br>
+        الإجابة: 1) كُرِّمَ المجتهدون. 2) تُؤْكَلُ التفاحةُ.<br>
+        💡 تذكر: نائب الفاعل يأتي مرفوعاً دائماً (ضمة، ألف، واو).
+      </div>
+    </div>
+  </div>
+
+  <!-- 4️⃣ الهمزة المتوسطة (شرح شامل مواقف) -->
+  <div class="lesson-super-card">
+    <div class="card-title-dark">
+      <i class="fas fa-spell-check"></i> 4️⃣ الهمزة المتوسطة .. لا خطأ بعد اليوم ✍️🎯
+    </div>
+    <div class="card-content">
+      <p><strong>📑 من ص ١٤٦-١٤٨:</strong> تعتمد كتابة الهمزة على حركة أقوى الحروف (الحركات: الكسرة > الضمة > الفتحة > السكون).</p>
+      <div class="sub-section">
+        📌 <span class="highlight-gold">القاعدة الذهبية:</span><br>
+        • الهمزة المكسورة وما قبلها مكسور → تكتب على نبرة (ي) مثال: يائس، خطيئة.<br>
+        • الهمزة المضمومة وما قبلها مضموم → على واو (ؤ) مثال: رُؤوف، لُؤْلُؤ.<br>
+        • الهمزة المفتوحة وما قبلها مفتوح → على ألف (أ) مثال: سَأَلَ، مَلْأَى.<br>
+        • إذا كان الحرف قبل الهمزة ساكناً تكتب على نبرة إذا كانت الهمزة مكسورة (شَيْء، عبْء) لكن عبء على واو لانها مضمومة؟ لا : عبء : الهمزة مضمومة وما قبلها ساكن تكتب على واو (ء).<br>
+        • أمثلة من الكتاب (الذئب): الذئب ← الهمزة مكسورة وما قبلها كسرة (ذِئْب) تكتب على نبرة ✅.
+      </div>
+      <div class="example-box-dark">
+        🧪 <strong>تطبيقات من منهج الترم الثاني:</strong><br>
+        • سَأَلَ ← همزة على ألف (الفتحة أقوى من السكون قبلها).<br>
+        • مسؤول ← همزة على واو (الضمة أقوى).<br>
+        • فئة ← على نبرة (الكسرة أقوى).<br>
+        • التفاؤل ← همزة على ألف لأنها مفتوحة وما قبلها فتحة.
+      </div>
+      <button class="btn-glossary" onclick="toggleDeep(this)"><i class="fas fa-chalkboard"></i> الفرق بين ألف الوصل والقطع</button>
+      <div class="extra-deep">
+        ✨ ألف الوصل: تسقط في النطق عند وصل الكلمة بما قبلها (استغفر، ابن) → تكتب واواً أو ألفاً بدون همزة.<br>
+        ✨ همزة القطع: تثبت لفظاً وكتابةً (أخ، أم، أنا). للتمييز: أدخل (واو) أو (فاء) قبل الكلمة، إن نطقتها فهي قطع.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5️⃣ البلاغة: التشبيه والكناية (تحليل أدبي مفصل) -->
+  <div class="lesson-super-card">
+    <div class="card-title-dark">
+      <i class="fas fa-feather-alt"></i> 5️⃣ بلاغة رائعة – تشبيه & كناية (بأمثلة من الشعر) 🌟
+    </div>
+    <div class="card-content">
+      <p>📖 من صفحات ٥٠، ١١١، ١٢٠ : التشبيه يُقرِّب المعنى للذهن، والكناية تؤدي المعنى مصحوباً بالدليل.</p>
+      <div class="sub-section">
+        🎭 <span class="highlight-gold">التشبيه وأركانه:</span> مشبه + مشبه به + أداة تشبيه + وجه شبه.<br>
+        ✦ مثال من الكتاب: "أنت نجم في رفعة وضياء" (شبه الممدوح بالنجم في العلو والإشراق).<br>
+        ✦ البيت الثامن من المديح: "ينجلي الظلام عن الدنيا بضياء وجهه" استعارة مكنية حيث شبه وجهه بالشمس التي تزيل الدجى. 🌞<br>
+        ✦ تشبيه تمثيلي: "كأنك شمس والملوك كواكب" → يفيد أن الممدوح هو المصدر الوحيد للضوء.
+      </div>
+      <div class="example-box-dark">
+        💎 <strong>الكناية (باب الإبداع):</strong> لفظ أريد به لازم معناه مع جواز إرادة المعنى الأصلي.<br>
+        • "فلان نقي الثوب" كناية عن العفة والنزاهة.<br>
+        • "بيته مفتوح" كناية عن الكرم والضيافة.<br>
+        • من النص: "لا يخيب أمل من طلب منه شيئاً" كناية عن الجود الشديد.
+      </div>
+      <button class="btn-glossary" onclick="toggleDeep(this)"><i class="fas fa-eye"></i> سر جمال الكناية والتشبيه</button>
+      <div class="extra-deep">
+        ✨ سر جمال التشبيه: توضيح المعنى وتقريب الصورة للمتلقي.<br>
+        ✨ سر جمال الكناية: الإتيان بالمعنى مصحوباً بالدليل في إيجاز وتجسيم، وتمنح النص قوة وبلاغة لا متناهية.
+      </div>
+    </div>
+  </div>
+
+  <!-- 6️⃣ التواصل الإنساني + المهارات الاجتماعية (من ص ٢٠-٢٣) -->
+  <div class="lesson-super-card">
+    <div class="card-title-dark">
+      <i class="fas fa-comment-dots"></i> 6️⃣ التواصل الإنساني .. فن التأثير الجميل 💬🤗
+    </div>
+    <div class="card-content">
+      <p>📖 من كتاب الترم الثاني (التواصل الإنساني): جعل الله من وجه الإنسان نافذة للتواصل، والتبسم صدقة.</p>
+      <div class="sub-section">
+        🧠 <span class="highlight-gold">أساسيات النجاح في التواصل:</span><br>
+        • كن مستمعاً جيداً: الاستماع يزيد التأثير في الآخرين.<br>
+        • تحمل المسؤولية: مواجهة المشاكل بحكمة وهدوء.<br>
+        • الصدق: لا تصنع شخصيات مزيفة، فالحقيقة تجذب الناس.<br>
+        • نبرة الصوت وأسلوب الحوار جزء مؤثر جداً في العلاقات.<br>
+        • طرح الأسئلة: لتجنب سوء الفهم ولجمع معلومات عن الطرف الآخر.
+      </div>
+      <div class="example-box-dark">
+        🌸 <strong>نصائح نبوية في التواصل:</strong> قال ﷺ: "تبسّمك في وجه أخيك صدقة"، وقال: "لا تحقرن من المعروف شيئاً ولو أن تلقى أخاك بوجه طلق".<br>
+        📌 <strong>تطبيق:</strong> في المدرسة الفنية، أظهر بشاشتك لزملائك، تعاون مع جميع الفرق.
+      </div>
+      <button class="btn-glossary" onclick="toggleDeep(this)"><i class="fas fa-smile"></i> مهارة الاستماع الفعّال</button>
+      <div class="extra-deep">
+        👂 الاستماع الفعّال يعني التركيز الكامل، عدم المقاطعة، وإظهار التعاطف. هو مفتاح النجاح في أي علاقة إنسانية أو عملية.
+      </div>
+    </div>
+  </div>
+
+  <!-- قسم أخير: جدول ومراجعة عامة -->
+  <div style="background:#102614cc; border-radius: 2rem; padding: 1.5rem; margin-top: 2rem; border:1px solid #c8a85b;">
+    <h3 style="color:#ffdd99"><i class="fas fa-clipboard-list"></i> 🗂️ جدول مراجعة الترم الثاني (جميع الدروس)</h3>
+    <table style="margin-top: 16px;">
+      <thead>
+        <tr><th>الدرس</th><th>أهم نقطة</th><th>إيموجي للتذكر</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>الرحمة</td><td>ارحم الضعيف والحيوان واليتيم</td><td>🤲❤️</td></tr>
+        <tr><td>التسامح الإسلامي</td><td>الآية (طعام أهل الكتاب حل لكم) وقصة عمر</td><td>🕊️🤝</td></tr>
+        <tr><td>نائب الفاعل</td><td>يضم أول الماضي ويكسر قبل الآخر</td><td>📚⚙️</td></tr>
+        <tr><td>الهمزة المتوسطة</td><td>أقوى الحركات: الكسرة ثم الضمة</td><td>✍️🎯</td></tr>
+        <tr><td>البلاغة</td><td>تشبيه + كناية (بيته مفتوح كناية عن الكرم)</td><td>🎨💎</td></tr>
+        <tr><td>التواصل الإنساني</td><td>الاستماع الجيد والتبسم صدقة</td><td>🗣️😊</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 20px;"><i class="fas fa-check-circle" style="color:#f3bc6c;"></i> <strong>ملحوظة:</strong> هذه الدروس مستخلصة حصرياً من كتاب الفصل الدراسي الثاني (الصف الأول الثانوي الفني) وفق المنهج المصري، مع زيادة شرح وتفصيل لا نهائي لضمان الفهم العميق. 🎓💪</p>
+  </div>
+</div>
+
+
+
+<script>
+  function toggleDeep(btn) {
+    let extraDiv = btn.nextElementSibling;
+    if (extraDiv.style.display === "none" || extraDiv.style.display === "") {
+      extraDiv.style.display = "block";
+      btn.innerHTML = '<i class="fas fa-chevron-circle-up"></i> إخفاء الشرح الإضافي';
+    } else {
+      extraDiv.style.display = "none";
+      btn.innerHTML = '<i class="fas fa-arrow-down"></i> اضغط لشرح أعمق + أحاديث نبوية';
+      // نعيد النص الافتراضي لكل زر حسب نوعه (لكن التبسيط)
+      if(btn.innerText.includes('أعمق')) btn.innerHTML = '<i class="fas fa-arrow-down"></i> اضغط لشرح أعمق + أحاديث نبوية';
+      else if(btn.innerText.includes('تطبيقات')) btn.innerHTML = '<i class="fas fa-plus-circle"></i> لماذا التسامح ضرورة؟';
+      else btn.innerHTML = '<i class="fas fa-arrow-down"></i> أظهر الشرح الإضافي';
+    }
+  }
+  // تهيئة كل extra-deep مخفية
+  document.querySelectorAll('.extra-deep').forEach(el => el.style.display = "none");
+</script>
+</body>
+</html>

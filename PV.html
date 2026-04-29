@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الطاقة الشمسية | شرح تفصيلي جداً للوحدات 4-5-6</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0b1120 100%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        
+        .solar-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 40%, rgba(255, 140, 0, 0.1), transparent 70%);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ffb347, #ff8c00);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 50px 20px 70px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+            border-bottom: 1px solid rgba(255, 140, 0, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd966, #ff9f00, #ff6a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 100, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #b9c3d4;
+            max-width: 750px;
+            margin: 15px auto 0;
+        }
+        
+        .sun-icon {
+            font-size: 4rem;
+            animation: spinSlow 25s linear infinite;
+            filter: drop-shadow(0 0 12px #ff9900);
+        }
+        
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .search-bar {
+            max-width: 500px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            background: rgba(20, 30, 55, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 1rem;
+            padding-right: 50px;
+            border: 1px solid rgba(255, 140, 0, 0.4);
+            transition: 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: #ff9f00;
+            box-shadow: 0 0 12px rgba(255, 140, 0, 0.3);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            color: #ff9f00;
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px 40px;
+        }
+        
+        .unit {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            transition: 0.3s;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px black;
+        }
+        
+        .unit:hover {
+            border-color: #ff9f00;
+            transform: translateY(-4px);
+        }
+        
+        .unit-header {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.12), rgba(0, 0, 0, 0.2));
+            padding: 22px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+        }
+        
+        .unit-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .unit-title i {
+            color: #ff9f00;
+        }
+        
+        .unit-badge {
+            background: #ff8c00cc;
+            color: #0a0f1e;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: inline-block;
+        }
+        
+        .toggle-icon {
+            font-size: 1.6rem;
+            transition: 0.3s;
+            color: #ff9f00;
+        }
+        
+        .unit-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        
+        .unit-content.active {
+            max-height: 6000px;
+        }
+        
+        .lessons-grid {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 22px;
+        }
+        
+        .lesson-card {
+            background: #0f172acc;
+            border-radius: 20px;
+            padding: 20px;
+            border-right: 5px solid #ff9f00;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+        
+        .lesson-card:hover {
+            background: #1e2a44cc;
+            transform: translateX(-6px);
+        }
+        
+        .lesson-number {
+            background: #ff9f0022;
+            color: #ffb347;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        
+        .lesson-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .lesson-desc {
+            font-size: 0.85rem;
+            color: #b0bedb;
+            line-height: 1.45;
+        }
+        
+        .lesson-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 12px;
+            background: #03071280;
+            border-radius: 16px;
+        }
+        
+        .lesson-details.show {
+            max-height: 3000px;
+            padding: 18px;
+        }
+        
+        .lesson-details p,
+        .lesson-details li {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #d1d9f0;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        .lesson-details strong {
+            color: #ffb347;
+        }
+        
+        .quiz-section {
+            background: #0a0f1e;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid #ff9f00;
+        }
+        
+        .quiz-section h4 {
+            color: #ffb347;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-question {
+            background: #1a2740;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-question p {
+            margin-bottom: 10px;
+        }
+        
+        .show-answer {
+            background: #ff9f00;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: #0a0f1e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        
+        .show-answer:hover {
+            background: #ffb347;
+        }
+        
+        .answer {
+            display: none;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 12px;
+            border-right: 3px solid #22c55e;
+        }
+        
+        .answer.show {
+            display: block;
+        }
+        
+        .formula {
+            background: #1e2a3e;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1rem;
+            text-align: center;
+            margin: 15px 0;
+            direction: ltr;
+        }
+        
+        .tips {
+            background: #ff9f0010;
+            border-right: 4px solid #ff9f00;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 12px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(255, 140, 0, 0.2);
+            font-size: 0.8rem;
+            color: #7c8db0;
+        }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .unit-title {
+                font-size: 1.2rem;
+            }
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="solar-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero">
+        <div class="sun-icon"><i class="fas fa-sun"></i></div>
+        <h1>☀️ الطاقة الشمسية | شرح تفصيلي جداً</h1>
+        <p> Ragab Ahmed_Mohamed Elhapal✌</p>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="🔎 ابحث عن درس...">
+        </div>
+    </div>
+
+    <div class="container" id="app"></div>
+
+    <footer>
+        <i class="fas fa-solar-panel"></i> ✌ Ragab Ahmed_Mohamed Elhapal✌
+    </footer>
+
+    <script>
+        // ==============================================
+        // بيانات موسعة جداً (شرح طويل لكل درس) مع أسئلة
+        // ==============================================
+        const curriculum = [{
+            id: 4,
+            title: "الوحدة الرابعة: الطاقة الشمسية وتطبيقاتها",
+            badge: "7 دروس",
+            icon: "fas fa-sun",
+            lessons: [{
+                number: 1,
+                title: "الشمس وخصائصها",
+                desc: "تركيب الشمس، الاندماج النووي، وصول الطاقة.",
+                content: `
+                    <strong>🌞 1. مقدمة عن الشمس:</strong><br>
+                    الشمس هي نجم قزم أصفر يقع في مركز المجموعة الشمسية، تبعد عن الأرض حوالي 149.6 مليون كيلومتر. كتلتها 333 ألف مرة كتلة الأرض، وحجمها 1.3 مليون مرة حجم الأرض. تتكون من 74% هيدروجين و 24% هيليوم و 2% عناصر أثقل.<br><br>
+                    <strong>🔥 2. نواة الشمس والاندماج النووي:</strong><br>
+                    النواة تمتد حتى 25% من نصف القطر، درجة حرارتها 15 مليون درجة مئوية، والضغط 250 مليار ضعف الضغط الجوي. يحدث فيها اندماج نووي من نوع بروتون-بروتون: 4 ذرات هيدروجين تندمج لتكوين ذرة هيليوم واحدة + طاقة هائلة (26.7 مليون إلكترون فولت) + نيترينوات. في الثانية الواحدة، تُحوِّل الشمس 600 مليون طن من الهيدروجين إلى هيليوم.<br>
+                    <div class="formula">E = m × c²</div>
+                    <strong>📡 3. انتقال الطاقة إلى الأرض:</strong><br>
+                    تنتقل الطاقة عبر الإشعاع الكهرومغناطيسي بسرعة 300 ألف كم/ث، وتستغرق 8 دقائق و20 ثانية. يصل إلى سطح الأرض حوالي 1000 واط/م² في الظهيرة المشمسة.<br>
+                    <strong>🌡️ 4. درجات الحرارة:</strong><br>
+                    - النواة: 15 مليون درجة مئوية<br>
+                    - السطح (الغلاف الضوئي): 5500 درجة مئوية<br>
+                    - الهالة: 1-2 مليون درجة مئوية<br>
+                    <div class="tips"><i class="fas fa-lightbulb"></i> معلومة: الطاقة الشمسية الساقطة على الأرض في ساعة واحدة تكفي العالم لمدة عام كامل.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي درجة حرارة نواة الشمس؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 15 مليون درجة مئوية.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هو الاندماج النووي الذي يحدث في الشمس؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> اتحاد 4 ذرات هيدروجين لتكوين ذرة هيليوم مع إطلاق طاقة هائلة.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> كم تستغرق أشعة الشمس للوصول إلى الأرض؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 8 دقائق و 20 ثانية.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> كم تبلغ كتلة الشمس مقارنة بكتلة الأرض؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 333 ألف مرة كتلة الأرض.</div></div>
+                        <div class="quiz-question"><p><strong>س5:</strong> ما هي معادلة أينشتاين التي تفسر مصدر طاقة الشمس؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> E = mc²</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "الطاقة الشمسية",
+                desc: "مفهومها، أهميتها، تطبيقاتها.",
+                content: `
+                    <strong>🌍 تعريف الطاقة الشمسية:</strong><br>
+                    هي الطاقة المنبعثة من أشعة الشمس، ويمكن تحويلها مباشرة إلى كهرباء (كهروضوئية) أو حرارة (حرارية). تعد أنظف وأكثر مصادر الطاقة المتجددة وفرة.<br><br>
+                    <strong>✅ أهميتها:</strong><br>
+                    1- متجددة ولا تنضب (عمر الشمس 5 مليارات سنة أخرى).<br>
+                    2- لا تلوث بيئي أثناء التشغيل.<br>
+                    3- تقلل الاعتماد على الوقود الأحفوري.<br>
+                    4- أسعارها في انخفاض مستمر (انخفضت تكلفة الألواح 90% منذ 2010).<br><br>
+                    <strong>📌 التطبيقات العملية:</strong><br>
+                    - توليد الكهرباء للمنازل والشركات (PV).<br>
+                    - تسخين المياه (السخانات الشمسية).<br>
+                    - تحلية المياه المالحة.<br>
+                    - تجفيف المحاصيل الزراعية.<br>
+                    - إنارة الشوارع والملاعب.<br>
+                    - شحن السيارات الكهربائية.<br>
+                    - تشغيل مضخات الري في الصحراء.<br>
+                    <div class="tips">🌱 الطاقة الشمسية هي مستقبل الطاقة النظيفة عالمياً.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الطاقة الشمسية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الطاقة المنبعثة من أشعة الشمس ويمكن تحويلها إلى كهرباء أو حرارة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> عدد ثلاثة تطبيقات للطاقة الشمسية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> توليد الكهرباء، تسخين المياه، تحلية المياه، تجفيف المحاصيل.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> لماذا تعتبر الطاقة الشمسية مصدراً متجددة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> لأن الشمس ستستمر في الإشعاع لمليارات السنين.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> كم انخفضت تكلفة الألواح الشمسية منذ عام 2010؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> حوالي 90%.</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "الإشعاع الشمسي القادم إلى الأرض",
+                desc: "أنواع الإشعاع والعوامل المؤثرة.",
+                content: `
+                    <strong>☀️ تعريف الإشعاع الشمسي:</strong><br>
+                    هو الموجات الكهرومغناطيسية المنبعثة من الشمس، ويشمل الأشعة تحت الحمراء والضوء المرئي والأشعة فوق البنفسجية.<br><br>
+                    <strong>📊 أنواع الإشعاع عند وصوله:</strong><br>
+                    1- مباشر: أشعة تصل دون تشتت.<br>
+                    2- منتشر: أشعة تشتت بواسطة الغلاف الجوي.<br>
+                    3- كلي: مجموع المباشر والمنتشر.<br><br>
+                    <strong>🌡️ العوامل المؤثرة:</strong><br>
+                    - خط العرض (المناطق الاستوائية أعلى).<br>
+                    - الوقت من اليوم (الظهيرة أعلى).<br>
+                    - الموسم (الصيف أعلى).<br>
+                    - الارتفاع عن سطح البحر.<br>
+                    - الغطاء السحابي والغبار والرطوبة.<br><br>
+                    <div class="formula">متوسط الإشعاع خارج الغلاف الجوي: 1361 W/m²</div>
+                    <div class="tips">💡 في يوم مشمس صافٍ، يصل إلى سطح الأرض حوالي 1000 W/m².</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي أنواع الإشعاع الشمسي عند وصوله إلى الأرض؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> مباشر، منتشر، كلي.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هو متوسط الإشعاع خارج الغلاف الجوي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 1361 واط/م².</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> كم تصل شدة الإشعاع إلى سطح الأرض في يوم مشمس صافٍ؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> حوالي 1000 واط/م².</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "خريطة الإشعاع الشمسي",
+                desc: "توزيع الإشعاع حول العالم.",
+                content: `
+                    <strong>🗺️ تعريف خريطة الإشعاع الشمسي:</strong><br>
+                    هي خرائط توضح كمية الإشعاع الشمسي السنوي الساقطة على منطقة معينة بوحدة kWh/m²/سنة. تستخدم لتحديد المواقع المناسبة للمشاريع الشمسية.<br><br>
+                    <strong>🌍 أعلى مناطق العالم إشعاعاً:</strong><br>
+                    - الصحراء الكبرى (إفريقيا) : 2500 kWh/m²/سنة.<br>
+                    - شبه الجزيرة العربية.<br>
+                    - صحراء أتاكاما (تشيلي).<br>
+                    - أستراليا.<br>
+                    - جنوب غرب الولايات المتحدة.<br><br>
+                    <strong>📈 كيفية استخدام الخريطة:</strong><br>
+                    الإنتاج المتوقع = قدرة الألواح × الإشعاع السنوي × كفاءة النظام.<br>
+                    مثال: لوح 1 كيلوواط في منطقة إشعاع 2000 kWh/m²/سنة بكفاءة 80% ينتج 1600 كيلوواط ساعة سنوياً.<br>
+                    <div class="tips">📌 الوطن العربي من أغنى مناطق العالم بالطاقة الشمسية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي خريطة الإشعاع الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> خرائط توضح كمية الإشعاع الشمسي السنوي في المناطق المختلفة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر منطقتين من أعلى مناطق العالم إشعاعاً شمسياً.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الصحراء الكبرى، شبه الجزيرة العربية.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> كيف تحسب الإنتاج المتوقع لنظام شمسي في منطقة معينة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> قدرة الألواح × الإشعاع السنوي × كفاءة النظام.</div></div>
+                    </div>
+                `
+            }, {
+                number: 5,
+                title: "طرق قياس الإشعاع الشمسي",
+                desc: "أجهزة البيرانومتر والبيرهليومتر.",
+                content: `
+                    <strong>📏 البيرانومتر (Pyranometer):</strong><br>
+                    يقيس الإشعاع الكلي (المباشر + المنتشر) على سطح أفقي. يستخدم سطح أسود حساس للحرارة أو خلية ضوئية. الوحدة: W/m².<br><br>
+                    <strong>🎯 البيرهليومتر (Pyrheliometer):</strong><br>
+                    يقيس الإشعاع المباشر فقط، ويتطلب جهاز تتبع الشمس. يوضع في أنبوب ضيق.<br><br>
+                    <strong>🛰️ القياس عبر الأقمار الصناعية:</strong><br>
+                    مثل Meteosat و GOES، توفر خرائط إشعاع بدقة مقبولة دون الحاجة لمحطات أرضية كثيرة.<br><br>
+                    <strong>📊 أجهزة أخرى:</strong><br>
+                    - سولاريميتر: نسخة مبسطة.<br>
+                    - كامبل ستوكس: يقيس مدة سطوع الشمس.<br>
+                    <div class="tips">✅ محطات الأرصاد الجوية تعتمد على هذه الأجهزة لرصد الإشعاع.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما وظيفة البيرانومتر؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> قياس الإشعاع الشمسي الكلي (المباشر + المنتشر).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما الفرق بين البيرانومتر والبيرهليومتر؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> البيرانومتر يقيس الإشعاع الكلي، والبيرهليومتر يقيس الإشعاع المباشر فقط.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما هي وحدة قياس الإشعاع الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> واط/متر مربع (W/m²).</div></div>
+                    </div>
+                `
+            }, {
+                number: 6,
+                title: "تجفيف المحاصيل بالطاقة الشمسية",
+                desc: "مجففات شمسية للمنتجات الزراعية.",
+                content: `
+                    <strong>🌾 مشكلة التجفيف التقليدي:</strong><br>
+                    يحتاج طاقة كهربائية أو وقود، مكلف، وقد يتلف المحاصيل بسبب الحرارة الزائدة.<br><br>
+                    <strong>💡 فكرة المجفف الشمسي:</strong><br>
+                    يستخدم الهواء الساخن الناتج عن مجمع شمسي (لوح أسود تحت زجاج) لتجفيف المحاصيل ببطء وبجودة عالية.<br><br>
+                    <strong>📦 أنواع المجففات:</strong><br>
+                    1- مباشر: المحصول تحت الغطاء الزجاجي مباشرة.<br>
+                    2- غير مباشر: يسخن الهواء في مجمع منفصل ثم يوجه لغرفة التجفيف.<br>
+                    3- مختلط: يجمع بين المباشر وغير المباشر.<br><br>
+                    <strong>🍇 المحاصيل المناسبة:</strong><br>
+                    التمر، العنب، التين، المشمش، الطماطم، البصل، الفلفل، النعناع، الزعتر.<br><br>
+                    <strong>📊 المميزات:</strong><br>
+                    - يوفر طاقة بنسبة 100%.<br>
+                    - يحسن جودة المنتج ولونه.<br>
+                    - يطيل فترة التخزين لأشهر.<br>
+                    - يقلل الفاقد بعد الحصاد (الذي يصل لـ30% في بعض الدول).<br>
+                    <div class="tips">🌞 يمكن تصنيعه محلياً بتكاليف بسيطة جداً.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي فكرة المجفف الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> استخدام الهواء الساخن الناتج من طاقة الشمس لتجفيف المحاصيل.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر نوعين من المجففات الشمسية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> مباشر، غير مباشر، مختلط.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما هي مميزات المجفف الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> يوفر الطاقة، يحسن الجودة، يطيل التخزين، يقلل الفاقد.</div></div>
+                    </div>
+                `
+            }, {
+                number: 7,
+                title: "تحلية المياه بالتقطير الشمسي",
+                desc: "إنتاج مياه عذبة من المالحة.",
+                content: `
+                    <strong>💧 أزمة المياه العذبة:</strong><br>
+                    97% من مياه الأرض مالحة، والتحلية بالطاقة التقليدية مكلفة وتستهلك وقوداً.<br><br>
+                    <strong>⚙️ مبدأ التقطير الشمسي:</strong><br>
+                    يحاكي الدورة الطبيعية: يتبخر الماء المالح في حوض أسود تحت غطاء زجاجي، ثم يتكثف على السطح البارد ويُجمع.<br><br>
+                    <strong>🧰 مكونات جهاز التقطير البسيط:</strong><br>
+                    حوض ضحل أسود، غطاء زجاجي مائل، ميزاب لتجميع الماء العذب، خزان تخزين، عزل حراري للقاعدة.<br><br>
+                    <strong>📊 الإنتاجية المتوقعة:</strong><br>
+                    3-5 لتر/متر مربع/يوم في المناطق المشمسة. يمكن ربط عدة وحدات معاً.<br><br>
+                    <strong>🌊 تطبيقات عملية:</strong><br>
+                    القرى الساحلية، الواحات الصحراوية، المخيمات الإنسانية، المدارس الريفية.<br>
+                    <div class="tips">✅ يمكن تطويره باستخدام مرايا عاكسة أو مواد نانوية لزيادة الإنتاج.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هو مبدأ التقطير الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تبخير الماء المالح بحرارة الشمس وتكثيفه للحصول على مياه عذبة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كم تبلغ إنتاجية جهاز التقطير الشمسي للمتر المربع الواحد يومياً؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 3-5 لتر/متر مربع/يوم.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما هي نسبة المياه المالحة على سطح الأرض؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 97%.</div></div>
+                    </div>
+                `
+            }]
+        }, {
+            id: 5,
+            title: "الوحدة الخامسة: المكونات الرئيسة لأنظمة الطاقة الشمسية",
+            badge: "8 دروس",
+            icon: "fas fa-microchip",
+            lessons: [{
+                number: 1,
+                title: "المكونات الرئيسة للأنظمة الكهروضوئية",
+                desc: "الألواح، العاكس، البطاريات، منظم الشحن، الكابلات.",
+                content: `
+                    <strong>⚙️ النظام الكهروضوئي الكامل يتكون من:</strong><br>
+                    1- الألواح الشمسية (PV Panels): تحول الضوء إلى تيار مستمر (DC).<br>
+                    2- منظم الشحن (Charge Controller): ينظم الجهد والتيار لحماية البطاريات.<br>
+                    3- البطاريات (Batteries): تخزن الطاقة لاستخدامها ليلاً.<br>
+                    4- العاكس (Inverter): يحول DC إلى AC للأجهزة المنزلية.<br>
+                    5- الكابلات والموصلات: تنقل الطاقة بأقل فقد.<br>
+                    6- هياكل التثبيت: تثبت الألواح بالزاوية المناسبة.<br>
+                    7- نظام التأريض والحماية: يحمي من الصواعق والتيارات الزائدة.<br>
+                    8- عدادات ومراقبة: تقيس الإنتاج والاستهلاك.<br><br>
+                    <strong>🔌 أنواع الأنظمة حسب الاتصال بالشبكة:</strong><br>
+                    - On-Grid (متصل بالشبكة): لا يحتاج بطاريات، يبيع الفائض.<br>
+                    - Off-Grid (منفصل): يعتمد على البطاريات، مناسب للمناطق النائية.<br>
+                    - Hybrid (هجين): يجمع بين الميزتين مع تخزين احتياطي.<br>
+                    <div class="tips">📌 اختيار النظام يعتمد على موقعك واحتياجاتك وميزانيتك.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> اذكر المكونات الرئيسية للنظام الكهروضوئي.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> ألواح شمسية، منظم شحن، بطاريات، عاكس، كابلات، هياكل تثبيت.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما الفرق بين النظام On-Grid و Off-Grid؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> On-Grid متصل بالشبكة ولا يحتاج بطاريات، Off-Grid منفصل ويعتمد على البطاريات.</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "الخلايا الشمسية",
+                desc: "أنواعها، آلية عملها، كفاءتها.",
+                content: `
+                    <strong>🔬 كيف تعمل الخلية الشمسية؟</strong><br>
+                    تصنع من السليكون (الرمل). لها طبقتين: N (سالبة) مشوبة بفوسفور، و P (موجبة) مشوبة ببورون. عندما يسقط الضوء، تتحرر الإلكترونات وتنتقل بين الطبقتين مكونة تياراً كهربائياً.<br><br>
+                    <strong>🏷️ أنواع الخلايا حسب المادة:</strong><br>
+                    1- أحادية البلورة (Monocrystalline): كفاءة 18-22%، لون أسود، عمر طويل، سعر مرتفع.<br>
+                    2- متعددة البلورة (Polycrystalline): كفاءة 15-18%، لون أزرق، سعر متوسط.<br>
+                    3- الأغشية الرقيقة (Thin Film): كفاءة 10-13%، مرنة، خفيفة، مناسبة للأسطح غير المنتظمة.<br><br>
+                    <strong>📈 كفاءة الخلية:</strong><br>
+                    تعبر عن النسبة المئوية للطاقة الشمسية الساقطة التي تتحول إلى كهرباء. أفضل الخلايا المعملية تصل إلى 47% (متعددة الوصلات).<br><br>
+                    <strong>🌡️ العوامل المؤثرة على الأداء:</strong><br>
+                    - شدة الإشعاع (تتناسب طردياً مع التيار).<br>
+                    - درجة الحرارة (ارتفاع الحرارة يقلل الجهد).<br>
+                    - زاوية سقوط الضوء (الأفضل عمودياً).<br>
+                    - الظل (يقلل الإنتاج بشكل كبير).<br>
+                    - الاتساخ والغبار (يفقد 10-30% من الإنتاج).<br>
+                    <div class="formula">الطاقة الخارجة = الإشعاع × المساحة × الكفاءة</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي أنواع الخلايا الشمسية حسب المادة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> أحادية البلورة، متعددة البلورة، الأغشية الرقيقة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي أعلى كفاءة للخلايا الشمسية التجارية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الخلايا أحادية البلورة تصل إلى 22%.</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "هياكل التثبيت",
+                desc: "أنظمة ثابتة ومتحركة (Single/Dual Axis).",
+                content: `
+                    <strong>🏗️ لماذا نحتاج هياكل تثبيت؟</strong><br>
+                    لتثبيت الألواح بأمان ضد الرياح والزلازل، وتوجيهها نحو الشمس بأفضل زاوية، وتبريدها من الخلف بترك مسافة للتهوية.<br><br>
+                    <strong>📌 أنواع هياكل التثبيت:</strong><br>
+                    1- هياكل ثابتة (Fixed Tilt): زاوية ميلان ثابتة (تساوي خط العرض تقريباً). أرخص وأسهل في التركيب.<br>
+                    2- متعقب بمحور واحد (Single Axis Tracker): يتحرك شرق-غرب، يزيد الإنتاج 20-30%.<br>
+                    3- متعقب بمحورين (Dual Axis Tracker): يتحرك شرق-غرب وشمال-جنوب، يزيد الإنتاج 30-40%، مناسب للمشاريع الكبيرة.<br><br>
+                    <strong>🧰 مواد التصنيع:</strong><br>
+                    الألومنيوم (خفيف لا يصدأ)، الحديد المجلفن (قوي ومنخفض التكلفة)، الفولاذ المقاوم للصدأ (للمناطق الرطبة).<br><br>
+                    <strong>🏠 أنواع التركيب حسب الموقع:</strong><br>
+                    - على الأسطح: قواعد معدنية تثبت على هيكل السطح.<br>
+                    - على الأرض: أعمدة خرسانية أو أوتاد مدقوقة.<br>
+                    - عائم على الماء (Floating Solar): يزيد الكفاءة لتبريد المياه للألواح.<br>
+                    <div class="tips">🔧 المتعقبات تزيد التكلفة الأولية لكنها تحسن العائد على المدى الطويل.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي أنواع هياكل التثبيت؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> ثابتة، متعقب بمحور واحد، متعقب بمحورين.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كم تزيد المتعقبات بمحور واحد من الإنتاج؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 20-30%.</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "العواكس Inverters",
+                desc: "تحويل DC إلى AC، أنواعها واختيارها.",
+                content: `
+                    <strong>🔄 ما هو العاكس؟</strong><br>
+                    جهاز إلكتروني يحول التيار المستمر (DC) من الألواح أو البطاريات إلى تيار متردد (AC) بجهد 110/220 فولت وتردد 50/60 هرتز.<br><br>
+                    <strong>📌 أنواع العواكس:</strong><br>
+                    1- عاكس سلسلة (String Inverter): أرخص، لكن تأثر السلسلة كلها بظل لوح واحد.<br>
+                    2- ميكرو إنفيرتر (Micro Inverter): عاكس صغير خلف كل لوح، مثالي للأسطح المعقدة.<br>
+                    3- عاكس هجين (Hybrid Inverter): يدير الألواح والبطاريات والشبكة معاً.<br>
+                    4- عاكس خارج الشبكة (Off-Grid Inverter): يعمل فقط مع البطاريات.<br><br>
+                    <strong>⚡ مواصفات مهمة عند الاختيار:</strong><br>
+                    - القدرة المقدرة (بالواط): يجب أن تزيد عن قدرة الألواح الكلية.<br>
+                    - كفاءة التحويل (95-98% في الأنواع الجيدة).<br>
+                    - نطاق جهد الدخول (DC): يجب أن يتوافق مع جهد سلسلة الألواح.<br>
+                    - شكل الموجة الخارجة: الأجهزة الحساسة تحتاج موجة نقية (Pure Sine Wave).<br>
+                    <div class="formula">قدرة العاكس ≥ 1.25 × قدرة الألواح (لهامش أمان)</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي وظيفة العاكس في النظام الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تحويل التيار المستمر (DC) إلى تيار متردد (AC).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر أنواع العواكس.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> عاكس سلسلة، ميكرو إنفيرتر، عاكس هجين، عاكس خارج الشبكة.</div></div>
+                    </div>
+                `
+            }, {
+                number: 5,
+                title: "البطاريات",
+                desc: "أنواعها (AGM، GEL، ليثيوم)، حساب السعة، العمر الافتراضي.",
+                content: `
+                    <strong>🔋 وظيفة البطاريات في النظام الشمسي:</strong><br>
+                    تخزين الطاقة الزائدة أثناء النهار لاستخدامها ليلاً، وتوفير طاقة احتياطية أثناء انقطاع الشبكة.<br><br>
+                    <strong>📊 أنواع البطاريات المستخدمة:</strong><br>
+                    - حمض رصاص مفتوح (Flooded): عمر 500-1200 دورة، DoD 50%، يحتاج صيانة (تعبئة ماء).<br>
+                    - AGM / GEL (محكمة): عمر 800-1500 دورة، DoD 60-70%، صيانة صفر.<br>
+                    - ليثيوم أيون (LiFePO4): عمر 3000-7000 دورة، DoD 80-95%، أخف وزناً وأعلى كفاءة، لكن سعرها أعلى.<br><br>
+                    <strong>🧮 حساب سعة البطاريات:</strong><br>
+                    السعة (Ah) = (الاستهلاك اليومي × أيام التخزين) ÷ (جهد النظام × DoD)<br>
+                    مثال: استهلاك 3000Wh/day، جهد 24V، يومي تخزين، DoD 70% → (3000×2)÷(24×0.7) = 357Ah.<br><br>
+                    <strong>💡 نصائح لإطالة عمر البطاريات:</strong><br>
+                    - تجنب التفريغ العميق المتكرر.<br>
+                    - استخدم منظم شحن جيد (MPTT أو PWM مناسب).<br>
+                    - حافظ على درجة حرارة البطارية بين 15-25°C.<br>
+                    - وازن بين البطاريات إذا كنت تستخدم أكثر من واحدة.<br>
+                    <div class="tips">🔋 بطاريات الليثيوم هي الأفضل حالياً رغم ارتفاع سعرها الأولي، لأنها تعيش 3 أضعاف عمر الرصاص.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> اذكر أنواع البطاريات المستخدمة في الطاقة الشمسية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> حمض رصاص، AGM/GEL، ليثيوم أيون.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي أفضل أنواع البطاريات من حيث العمر الافتراضي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> بطاريات الليثيوم أيون (LiFePO4).</div></div>
+                    </div>
+                `
+            }, {
+                number: 6,
+                title: "منظم الشحن",
+                desc: "PWM و MPPT، أيهما تختار؟",
+                content: `
+                    <strong>🎛️ وظيفة منظم الشحن:</strong><br>
+                    - حماية البطارية من الشحن الزائد (Overcharge).<br>
+                    - منع التفريغ العميق (Deep Discharge).<br>
+                    - تنظيم الجهد والتيار القادم من الألواح.<br>
+                    - (في MPPT) تحويل الجهد الزائد إلى تيار إضافي لزيادة الكفاءة.<br><br>
+                    <strong>📊 نوعان رئيسيان:</strong><br>
+                    1- PWM (Pulse Width Modulation):<br>
+                    - يعمل كمفتاح سريع يقطع التيار عند وصول الجهد لقيمة معينة.<br>
+                    - كفاءته 70-80%، مناسب للأنظمة الصغيرة (حتى 500 واط).<br>
+                    2- MPPT (Maximum Power Point Tracking):<br>
+                    - يتتبع نقطة القدرة القصوى للألواح (تتغير مع الإشعاع والحرارة).<br>
+                    - يحول الجهد الزائد إلى تيار إضافي، كفاءته 90-98%.<br>
+                    - مثالي للأنظمة المتوسطة والكبيرة، ويزيد الإنتاج 20-30% خاصة في الأيام الغائمة.<br><br>
+                    <strong>✅ كيف تختار المنظم المناسب؟</strong><br>
+                    - حدد تيار الألواح القصوى (Isc × 1.25 على الأقل للسلامة).<br>
+                    - تأكد أن أقصى جهد لدخول المنظم أعلى من جهد الألواح في أبرد يوم.<br>
+                    - للأنظمة فوق 500W، يفضل MPPT.<br>
+                    <div class="formula">تيار المنظم = قدرة الألواح ÷ جهد البطارية (مع هامش أمان 25%)</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما الفرق بين منظم الشحن PWM و MPPT؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> PWM كفاءة 70-80%، MPPT كفاءة 90-98% ويزيد الإنتاج 20-30%.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> أي منظم شحن مناسب للأنظمة فوق 500 واط؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> MPPT.</div></div>
+                    </div>
+                `
+            }, {
+                number: 7,
+                title: "الأسلاك والكابلات",
+                desc: "اختيار المقطع المناسب، فقد الجهد.",
+                content: `
+                    <strong>🔌 أهمية اختيار الكابلات الصحيحة:</strong><br>
+                    تقليل فقد الطاقة، منع ارتفاع الحرارة والحرائق، وضمان وصول الجهد المناسب للأحمال.<br><br>
+                    <strong>📏 أنواع الكابلات المستخدمة:</strong><br>
+                    - كابلات PV: معزولة بمادة مقاومة للأشعة فوق البنفسجية والحرارة والرطوبة (نحاس مجدول).<br>
+                    - كابلات البطاريات: مقطع عرضي كبير جداً (25 مم² أو أكثر) لأن التيارات عالية.<br>
+                    - كابلات التيار المتردد (AC): عادية مثل المستخدمة في المنازل.<br><br>
+                    <strong>📊 جدول إرشادي لاختيار مقطع الكابل (نحاس، مسافة حتى 20 متر):</strong><br>
+                    - تيار 10 أمبير → 4 مم²<br>
+                    - تيار 20 أمبير → 6 مم²<br>
+                    - تيار 30 أمبير → 10 مم²<br>
+                    - تيار 50 أمبير → 16 مم²<br>
+                    - تيار 100 أمبير → 35 مم²<br><br>
+                    <strong>⚡ حساب فقد الجهد:</strong><br>
+                    فقد الجهد = التيار × المقاومة × 2 (للمسافة ذهاب وإياب)<br>
+                    يجب ألا يتجاوز فقد الجهد 3% من الجهد الاسمي.<br>
+                    <div class="tips">⚠️ استخدم قواطع تيار أو فيوزات مناسبة لكل دائرة، وثبت الكابلات جيداً بعيداً عن الحواف الحادة.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> كيف تحسب مقطع الكابل المناسب؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> حسب التيار والمسافة، مع مراعاة ألا يتجاوز فقد الجهد 3%.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هو الحد الأقصى المسموح به لفقد الجهد؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 3% من الجهد الاسمي.</div></div>
+                    </div>
+                `
+            }, {
+                number: 8,
+                title: "تمارين عملية على الوحدة الخامسة",
+                desc: "حسابات تصميم الأنظمة الشمسية.",
+                content: `
+                    <strong>📝 تمرين 1: حساب نظام شمسي منفصل</strong><br>
+                    منزل يستهلك 4000 واط-ساعة يومياً، جهد النظام 24V، عدد ساعات الشمس الفعالة 5 ساعات، أيام تخزين 2، عمق تفريغ البطارية 70%. المطلوب: قدرة الألواح، سعة البطاريات، تيار منظم الشحن.<br>
+                    <strong>✅ الحل:</strong><br>
+                    قدرة الألواح = (4000 ÷ 5 ÷ 0.85) ≈ 941 واط.<br>
+                    سعة البطاريات = (4000 × 2) ÷ (24 × 0.7) ≈ 476 Ah.<br>
+                    تيار منظم الشحن = 941 ÷ 24 ≈ 39 أمبير (نختار 50 أمبير MPPT).<br><br>
+                    <strong>📝 تمرين 2: اختيار عاكس مناسب</strong><br>
+                    أجهزة: ثلاجة (250W)، إنارة (150W)، تلفاز (100W)، كمبيوتر (120W)، غسالة (500W تعمل 2 ساعة يومياً). جميع الأجهزة تعمل معاً أحياناً.<br>
+                    <strong>✅ الحل:</strong><br>
+                    القدرة القصوى المتزامنة = 250+150+100+120+500 = 1120 واط.<br>
+                    نختار عاكس بقدرة 1500-2000 واط (مراعاة تيار البدء للأجهزة الحثية مثل الثلاجة والغسالة).<br><br>
+                    <strong>📝 تمرين 3: حساب فقد الجهد</strong><br>
+                    كابل نحاسي طوله 15 متراً (ذهاب وإياب 30 متراً)، يمر به تيار 25 أمبير، مقطع 6 مم². مقاومة النحاس 0.0175 أوم/متر/مم². احسب فقد الجهد ونسبته إذا كان جهد النظام 24V.<br>
+                    <strong>✅ الحل:</strong><br>
+                    المقاومة = 0.0175 × 30 ÷ 6 = 0.0875 أوم.<br>
+                    فقد الجهد = 25 × 0.0875 = 2.1875 فولت.<br>
+                    النسبة = (2.1875 ÷ 24) × 100 = 9.1% (وهذه عالية جداً، يجب زيادة المقطع إلى 10 مم² أو 16 مم²).<br>
+                    <div class="tips">📌 استخدم MPPT إذا كانت قدرة النظام فوق 500 واط، ولا تتجاوز فقد الجهد 3%.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على التمارين</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> كيف تحسب قدرة الألواح المطلوبة لنظام شمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> (الاستهلاك اليومي ÷ ساعات الشمس الفعالة ÷ كفاءة النظام).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كيف تحسب سعة البطاريات المطلوبة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> (الاستهلاك اليومي × أيام التخزين) ÷ (جهد النظام × DoD).</div></div>
+                    </div>
+                `
+            }]
+        }, {
+            id: 6,
+            title: "الوحدة السادسة: أساسيات صيانة أنظمة الطاقة الشمسية",
+            badge: "8 دروس + تمارين",
+            icon: "fas fa-tools",
+            lessons: [{
+                number: 1,
+                title: "تعريف الصيانة",
+                desc: "مفهوم الصيانة وأهميتها في الأنظمة الشمسية.",
+                content: `
+                    <strong>🛠️ تعريف الصيانة:</strong><br>
+                    هي مجموعة الأنشطة الفنية والإدارية التي تهدف إلى الحفاظ على المعدات والأنظمة في حالة تشغيلية جيدة، أو إعادتها إلى حالتها الأصلية بعد تعطلها.<br><br>
+                    <strong>🎯 لماذا الصيانة ضرورية للأنظمة الشمسية؟</strong><br>
+                    - تتعرض الألواح للغبار والحرارة والرطوبة والعواصف.<br>
+                    - أي تدهور في الأداء يؤدي إلى خسارة في الإنتاج وبالتالي خسارة مالية.<br>
+                    - الصيانة الجيدة تزيد العمر الافتراضي للنظام من 10-15 سنة إلى 20-25 سنة.<br><br>
+                    <strong>📈 عواقب إهمال الصيانة:</strong><br>
+                    - انخفاض الإنتاج بنسبة 30-50% بعد 5 سنوات.<br>
+                    - أعطال مفاجئة وتكاليف إصلاح عالية.<br>
+                    - خطر الحرائق بسبب الكابلات المتآكلة.<br>
+                    - تلف البطاريات قبل أوانها.<br>
+                    <div class="tips">✅ الصيانة الدورية ليست تكلفة إضافية، بل استثمار يحمي عائدك.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الصيانة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الأنشطة الفنية والإدارية للحفاظ على المعدات في حالة تشغيلية جيدة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كم تزيد الصيانة الجيدة من عمر النظام الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> من 10-15 سنة إلى 20-25 سنة.</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "أهمية الصيانة",
+                desc: "فوائد الصيانة الدورية.",
+                content: `
+                    <strong>📈 فوائد الصيانة المنتظمة:</strong><br>
+                    1- زيادة الإنتاجية: تنظيف الألواح يزيد الإنتاج بنسبة 10-30% حسب المنطقة.<br>
+                    2- إطالة عمر المعدات: البطاريات تعيش ضعف العمر إذا تم شحنها وتفريغها بشكل صحيح.<br>
+                    3- تجنب الأعطال المفاجئة: الصيانة الوقائية تكتشف المشكلات المبكرة قبل أن تتسبب في توقف كامل.<br>
+                    4- تقليل تكاليف الإصلاح: إصلاح بسيط (تنظيف موصل) يكلف قليلاً، بينما تغيير عاكس أو بطاريات يكلف مئات أو آلاف الدولارات.<br>
+                    5- تحسين السلامة: كشف الكابلات المتآكلة يمنع الحرائق والصدمات الكهربائية.<br>
+                    6- ضمان العائد على الاستثمار: نظام لا تتم صيانته قد يخسر 30-50% من إنتاجه بعد 5 سنوات.<br><br>
+                    <strong>💰 مثال رقمي:</strong><br>
+                    نظام بقدرة 5 كيلوواط، تكلفته 4000 دولار.<br>
+                    - بدون صيانة: ينتج 6000 كيلوواط-ساعة سنوياً، يعمل 12 سنة → LCOE = 4000÷(6000×12)=0.056 دولار/كيلوواط-ساعة.<br>
+                    - مع صيانة: ينتج 7500 كيلوواط-ساعة سنوياً، يعمل 20 سنة، + تكاليف صيانة 800 دولار طوال العمر → LCOE = (4000+800)÷(7500×20)=0.032 دولار/كيلوواط-ساعة.<br>
+                    <strong>الصيانة خفضت التكلفة بنسبة 43%!</strong><br>
+                    <div class="tips">💡 كل دولار في الصيانة يوفر 4-5 دولارات من تكاليف الإصلاح والإنتاج المفقود.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> كم تزيد كفاءة النظام بعد تنظيف الألواح؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 10-30% حسب المنطقة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما معنى LCOE؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> التكلفة المعيارية لإنتاج الكهرباء.</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "أنواع الصيانة",
+                desc: "وقائية، تصحيحية، تنبؤية، طارئة.",
+                content: `
+                    <strong>🔧 1. الصيانة الوقائية (Preventive Maintenance):</strong><br>
+                    أنشطة مجدولة مسبقاً لمنع حدوث الأعطال. تشمل: تنظيف الألواح كل أسبوعين أو شهر (حسب الغبار)، فحص شد البراغي والموصلات كل 3-6 أشهر، اختبار جهد وتيار الألواح، فحص بطاريات الرصاص المفتوح وإضافة ماء مقطر.<br><br>
+                    <strong>⚠️ 2. الصيانة التصحيحية (Corrective Maintenance):</strong><br>
+                    تتم بعد حدوث العطل بهدف إعادة النظام إلى العمل. تشمل: استبدال لوح مكسور، تغيير عاكس احترق، إصلاح كابل مقطوع، استبدال بطارية لا تحتفظ بالشحن.<br><br>
+                    <strong>📊 3. الصيانة التنبؤية (Predictive Maintenance):</strong><br>
+                    تعتمد على مراقبة أداء النظام باستمرار وتحليل البيانات لتوقع موعد الحاجة للصيانة قبل حدوث العطل. تستخدم: أجهزة استشعار الحرارة والتيار، تحليل صور الألواح بالكاميرات الحرارية (Thermography)، منصات مراقبة عن بعد.<br><br>
+                    <strong>🚨 4. الصيانة الطارئة (Emergency Maintenance):</strong><br>
+                    تتم فور حدوث عطل خطير (مثل حريق، انقطاع كامل للتيار، تلف بسبب عاصفة). تتطلب استجابة سريعة وفريق صيانة مدرب.<br>
+                    <div class="tips">📌 أفضل نظام صيانة هو الذي يجمع بين الوقائية والتنبؤية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> اذكر أنواع الصيانة.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> وقائية، تصحيحية، تنبؤية، طارئة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي الصيانة التنبؤية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> مراقبة الأداء وتحليل البيانات لتوقع موعد الحاجة للصيانة قبل حدوث العطل.</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "الصيانة وتكلفة الإنتاج",
+                desc: "تأثير الصيانة على LCOE.",
+                content: `
+                    <strong>📉 ما هو LCOE؟</strong><br>
+                    LCOE (Levelized Cost of Energy) هو التكلفة المعيارية لإنتاج الكهرباء، وتحسب بالقانون:<br>
+                    <div class="formula">LCOE = (التكلفة الاستثمارية + تكاليف التشغيل والصيانة طوال العمر) ÷ إجمالي الطاقة المنتجة طوال العمر</div>
+                    <strong>📊 تأثير الصيانة على LCOE:</strong><br>
+                    - بدون صيانة: الإنتاج يقل، وتكاليف الإصلاح تزيد → LCOE مرتفع.<br>
+                    - مع صيانة جيدة: إنتاج أعلى وأعطال أقل → LCOE منخفض.<br><br>
+                    <strong>💰 مثال تفصيلي:</strong><br>
+                    نظام بقدرة 10 كيلوواط، تكلفة التركيب 8000 دولار، عمر افتراضي 20 سنة.<br>
+                    <strong>حالة بدون صيانة:</strong> إنتاج سنوي 12000 كيلوواط-ساعة، أعطال متكررة، عمر فعلي 12 سنة.<br>
+                    LCOE = 8000 ÷ (12000×12) = 0.0556 دولار/كيلوواط-ساعة.<br>
+                    <strong>حالة مع صيانة جيدة:</strong> إنتاج سنوي 16000 كيلوواط-ساعة، تكاليف صيانة 2000 دولار طوال العمر، عمر 20 سنة.<br>
+                    LCOE = (8000+2000) ÷ (16000×20) = 10000 ÷ 320000 = 0.03125 دولار/كيلوواط-ساعة.<br>
+                    <strong>انخفاض التكلفة بنسبة 44%!</strong><br>
+                    <div class="tips">💰 الصيانة الجيدة تقلل LCOE بنسبة تصل إلى 40-50%.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما معنى LCOE؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> التكلفة المعيارية لإنتاج الكهرباء.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كم تنخفض تكلفة الإنتاج مع الصيانة الجيدة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تصل إلى 44%.</div></div>
+                    </div>
+                `
+            }, {
+                number: 5,
+                title: "الإجراءات الأساسية لأعمال الصيانة",
+                desc: "قائمة مراجعة دورية.",
+                content: `
+                    <strong>📋 قائمة مراجعة الصيانة الدورية (Checklist)</strong><br><br>
+                    <strong>شهرياً (أو كل شهرين):</strong><br>
+                    - تنظيف الألواح بقطعة قماش ناعمة وماء (لا تستخدم مواد كاشطة).<br>
+                    - فحص عدم وجود ظلال جديدة (أشجار، مباني جديدة).<br>
+                    - مراقبة قراءات العاكس (جهد، تيار، قدرة) وتسجيلها.<br>
+                    - التأكد من عدم ارتفاع حرارة الكابلات أو الموصلات.<br><br>
+                    <strong>كل 3-6 أشهر:</strong><br>
+                    - فحص شد البراغي الهياكل المعدنية.<br>
+                    - فحص التآكل في أطراف البطاريات (تنظيف الأطراف إذا وجد كبريتات).<br>
+                    - قياس الجهد النوعي للبطاريات المفتوحة (hydrometer).<br>
+                    - اختبار نظام التأريض والمقاومة الأرضية.<br><br>
+                    <strong>سنوياً:</strong><br>
+                    - فحص العواكس ومنظمات الشحن: تنظيف المراوح والفلاتر.<br>
+                    - فحص العزل الكهربائي للكابلات (ميغا أوميتر).<br>
+                    - قياس أداء الألواح ومقارنته بقيمة التصميم (باستخدام جهاز reference cell).<br>
+                    - فحص الصواعق والموانع (SPD) واستبدال التالف منها.<br><br>
+                    <strong>كل 5 سنوات:</strong><br>
+                    - استبدال البطاريات إذا كانت سعتها أقل من 80% من الأصلية.<br>
+                    - فحص شامل للهياكل المعدنية ومعالجتها ضد الصدأ.<br><br>
+                    <strong>🛠️ أدوات الصيانة الأساسية:</strong><br>
+                    ملتيميتر (AVO meter)، كاميرا حرارية (Thermal camera)، جهاز قياس الإشعاع الشمسي، مفكات ومفاتيح ربط معزولة كهربائياً، معدات السلامة: قفازات عازلة، نظارات، حذاء أمان.<br>
+                    <div class="tips">🔧 استخدم كاميرا حرارية مرة سنوياً للكشف عن البقع الساخنة في الألواح.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الصيانة الشهرية التي يجب إجراؤها؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تنظيف الألواح وفحص قراءات العاكس وتسجيل البيانات.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي أدوات الصيانة الأساسية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> ملتيميتر، كاميرا حرارية، جهاز قياس الإشعاع، مفاتيح معزولة.</div></div>
+                    </div>
+                `
+            }, {
+                number: 6,
+                title: "مهام وواجبات فريق الصيانة",
+                desc: "الهيكل التنظيمي والمهام.",
+                content: `
+                    <strong>👥 هيكل فريق الصيانة النموذجي:</strong><br>
+                    - مهندس صيانة أول: يخطط للصيانة، يحلل البيانات، يضع الميزانية.<br>
+                    - فني كهرباء متخصص: يقوم بالفحوصات الكهربائية، استبدال العواكس والمنظمات.<br>
+                    - فني ميكانيكي: يهتم بهياكل التثبيت والمتعقبات الشمسية.<br>
+                    - فني بطاريات: متخصص في فحص وصيانة واستبدال البطاريات.<br>
+                    - منسق سلامة: يضمن تطبيق إجراءات السلامة.<br><br>
+                    <strong>📌 المهام اليومية / الأسبوعية:</strong><br>
+                    - مراقبة أداء النظام عن بعد (إن وجد نظام مراقبة).<br>
+                    - تسجيل أي انحرافات في الإنتاج.<br>
+                    - الرد على إنذارات الأعطال (مثل ارتفاع الحرارة، انخفاض الجهد).<br>
+                    - جدولة أعمال التنظيف.<br><br>
+                    <strong>📌 المهام الشهرية / ربع السنوية:</strong><br>
+                    - إجراء الفحوصات الوقائية حسب القائمة أعلاه.<br>
+                    - إعداد تقرير أداء للنظام.<br>
+                    - التنسيق مع مالك النظام حول أي ملاحظات.<br><br>
+                    <strong>📌 المهام السنوية:</strong><br>
+                    - إعادة معايرة أجهزة القياس.<br>
+                    - تقييم أداء النظام مقابل التصميم.<br>
+                    - اقتراح تحسينات (مثل إضافة ألواح، تغيير زاوية الميلان).<br>
+                    - تدريب الفنيين الجدد.<br><br>
+                    <strong>🎓 كفاءات يجب أن يتمتع بها فريق الصيانة:</strong><br>
+                    فهم دوائر التيار المستمر والمتردد، معرفة أنواع البطاريات وطرق شحنها، القدرة على قراءة مخططات (Schematics) الأنظمة الشمسية، مهارات السلامة الكهربائية والارتفاعات (للأسطح)، إلمام ببرامج المراقبة وتحليل البيانات.<br>
+                    <div class="tips">👨‍🔧 الفريق المدرب هو أغلى أصول نظامك الشمسي.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> من مكونات فريق الصيانة الأساسية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> مهندس صيانة، فني كهرباء، فني ميكانيكي، فني بطاريات، منسق سلامة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي المهام اليومية لفريق الصيانة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> مراقبة الأداء، تسجيل الانحرافات، الرد على الإنذارات، جدولة التنظيف.</div></div>
+                    </div>
+                `
+            }, {
+                number: 7,
+                title: "الفنيين الجدد في فريق الصيانة",
+                desc: "تدريب وتأهيل الكوادر الجديدة.",
+                content: `
+                    <strong>🎓 كيف تبدأ كفني صيانة أنظمة شمسية؟</strong><br><br>
+                    <strong>المؤهلات الموصى بها:</strong><br>
+                    - دبلوم أو بكالوريوس في كهرباء أو طاقة متجددة.<br>
+                    - دورات تدريبية معتمدة في تركيب وصيانة الأنظمة الشمسية (مثل NABCEP أو دورات محلية).<br>
+                    - شهادة سلامة كهربائية (مثل OSHA أو ما يعادلها).<br><br>
+                    <strong>🧰 المهارات الأساسية التي يتعلمها الفني الجديد:</strong><br>
+                    1- قراءة المخططات الكهربائية للأنظمة الشمسية.<br>
+                    2- استخدام أجهزة القياس بشكل صحيح وآمن.<br>
+                    3- فحص الألواح: البحث عن تشققات، بقع ساخنة (hot spots)، تآكل الموصلات.<br>
+                    4- فحص البطاريات: قياس الجهد، التيار، الكثافة النوعية.<br>
+                    5- تنظيف الألواح بأمان دون إتلاف السطح.<br>
+                    6- استبدال العواكس ومنظمات الشحن (مع اتباع بروتوكول العزل).<br>
+                    7- تسجيل البيانات وتحليلها لاكتشاف الانحرافات.<br><br>
+                    <strong>📅 برنامج تدريبي مقترح لفني جديد (أسبوعين):</strong><br>
+                    - اليوم 1-3: السلامة الكهربائية والتعرف على مكونات النظام.<br>
+                    - اليوم 4-6: التدريب على أجهزة القياس والفحوصات الوقائية.<br>
+                    - اليوم 7-9: تدريب عملي على تنظيف الألواح وفحص البطاريات.<br>
+                    - اليوم 10-12: التعامل مع الأعطال الشائعة (محاكاة).<br>
+                    - اليوم 13-14: مراقبة الأداء وتحليل البيانات، اختبار نهائي.<br><br>
+                    <strong>💡 نصائح للفني الجديد:</strong><br>
+                    - لا تعمل أبداً على نظام شمسي بدون قطع التيار (فصل القواطع أولاً).<br>
+                    - احرص على ارتداء القفازات والنظارات الواقية.<br>
+                    - لا تترك بطارية مفتوحة بدون تهوية (غاز الهيدروجين قابل للانفجار).<br>
+                    - سجل كل ما تفعله في دفتر الصيانة (التاريخ، الإجراء، القراءات).<br>
+                    - اسأل الفنيين الأقدم إذا لم تكن متأكداً من أي شيء.<br>
+                    <div class="tips">👨‍🎓 التدريب المستمر هو مفتاح التميز في مجال الطاقة الشمسية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي المؤهلات الموصى بها لفني صيانة أنظمة شمسية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> دبلوم أو بكالوريوس في كهرباء أو طاقة متجددة، دورات معتمدة، شهادة سلامة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي أولى قواعد السلامة للفني الجديد؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> قطع التيار وفصل القواطع قبل العمل.</div></div>
+                    </div>
+                `
+            }, {
+                number: 8,
+                title: "تمارين عملية على الوحدة السادسة",
+                desc: "حالات عملية في الصيانة.",
+                content: `
+                    <strong>📝 تمرين 1: تشخيص عطل</strong><br>
+                    نظام شمسي 5 كيلوواط، إنتاجه أقل بنسبة 40% عن المتوقع. الألواح نظيفة، السماء صافية. ما الخطوات التي تتبعها لتحديد العطل؟<br>
+                    <strong>✅ الحل:</strong><br>
+                    1- قياس جهد وتيار كل سلسلة ألواح ومقارنتها.<br>
+                    2- فحص العاكس: هل يظهر خطأ؟ هل جهد الدخول مناسب؟<br>
+                    3- فحص منظم الشحن (إن وجد).<br>
+                    4- فحص الكابلات والموصلات بحثاً عن تآكل أو ارتفاع حرارة.<br>
+                    5- استخدام كاميرا حرارية للكشف عن خلايا ساخنة.<br>
+                    6- إذا كان النظام متصلاً بشبكة، فحص عداد التصدير.<br><br>
+                    <strong>📝 تمرين 2: حساب تكلفة الصيانة على 10 سنوات</strong><br>
+                    نظام بقدرة 20 كيلوواط، تكلفة التركيب 15000 دولار. الصيانة السنوية المقدرة: تنظيف 300 دولار/سنة، فحص كهربائي 200 دولار/سنة، استبدال عاكس بعد 10 سنوات 1200 دولار، استبدال بطاريات (إن وجدت) 2000 دولار بعد 8 سنوات. المطلوب: إجمالي تكاليف الصيانة على 10 سنوات، ومتوسط التكلفة السنوية.<br>
+                    <strong>✅ الحل:</strong><br>
+                    إجمالي الصيانة = (300+200)×10 + 1200 + 2000 = 5000 + 3200 = 8200 دولار.<br>
+                    متوسط سنوي = 8200 ÷ 10 = 820 دولار/سنة.<br>
+                    وهذا يمثل حوالي 5.5% من تكلفة التركيب سنوياً (معقول لأن النظام به بطاريات).<br><br>
+                    <strong>📝 تمرين 3: جدول صيانة وقائية</strong><br>
+                    أنشئ جدولاً شهرياً لمهمات الصيانة لنظام شمسي بقدرة 10 كيلوواط في مزرعة (منطقة غبار معتدل).<br>
+                    <strong>✅ الحل المقترح:</strong><br>
+                    - الأسبوع الأول: تنظيف الألواح وفحص التوصيلات.<br>
+                    - الأسبوع الثاني: فحص البطاريات (جهد، أطراف).<br>
+                    - الأسبوع الثالث: فحص العاكس ومنظم الشحن (تنظيف المراوح، قراءة الأخطاء).<br>
+                    - الأسبوع الرابع: مراجعة بيانات الإنتاج ومقارنتها بالشهر السابق.<br>
+                    <div class="tips">📌 سجل جميع بيانات الصيانة في سجل مخصص لتتبع أداء النظام على المدى الطويل.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على التمارين</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> كيف تشخص عطلاً في النظام الشمسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> فحص الألواح، العاكس، الكابلات، واستخدام كاميرا حرارية.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كيف تحسب التكلفة السنوية للصيانة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> جمع تكاليف الصيانة السنوية وتوزيع تكاليف الاستبدال على السنوات.</div></div>
+                    </div>
+                `
+            }]
+        }];
+
+        function renderSite(filter = "") {
+            const app = document.getElementById('app');
+            let html = "";
+            for (let unit of curriculum) {
+                let lessons = unit.lessons;
+                if (filter) {
+                    lessons = lessons.filter(l => l.title.includes(filter) || l.desc.includes(filter) || l.content.includes(filter));
+                    if (lessons.length === 0) continue;
+                }
+                html += `
+                <div class="unit">
+                    <div class="unit-header" onclick="toggleUnit(${unit.id})">
+                        <div>
+                            <div class="unit-title"><i class="${unit.icon}"></i> ${unit.title}</div>
+                            <div class="unit-badge"><i class="fas fa-book-open"></i> ${unit.badge}</div>
+                        </div>
+                        <div class="toggle-icon" id="icon-${unit.id}"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="unit-content" id="unit-${unit.id}">
+                        <div class="lessons-grid">
+            `;
+                for (let i = 0; i < lessons.length; i++) {
+                    let l = lessons[i];
+                    html += `
+                    <div class="lesson-card" onclick="toggleLesson(${unit.id}, ${i})">
+                        <div class="lesson-number"><i class="fas fa-solar-panel"></i> الدرس ${l.number}</div>
+                        <div class="lesson-title">📖 ${l.title}</div>
+                        <div class="lesson-desc">${l.desc}</div>
+                        <div class="lesson-details" id="lesson-${unit.id}-${i}">
+                            ${l.content}
+                        </div>
+                    </div>
+                `;
+                }
+                html += `</div></div></div>`;
+            }
+            if (html === "") html = "<div style='text-align:center;padding:40px;'>❌ لا توجد نتائج للبحث. حاول بكلمة أخرى.</div>";
+            app.innerHTML = html;
+        }
+
+        window.toggleUnit = function(id) {
+            const content = document.getElementById(`unit-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            content.classList.toggle('active');
+            icon.innerHTML = content.classList.contains('active') ? '<i class="fas fa-chevron-up"></i>' : '<i class="fas fa-chevron-down"></i>';
+        };
+
+        window.toggleLesson = function(uid, idx) {
+            const el = document.getElementById(`lesson-${uid}-${idx}`);
+            el.classList.toggle('show');
+        };
+
+        window.toggleAnswer = function(btn) {
+            const answerDiv = btn.nextElementSibling;
+            answerDiv.classList.toggle('show');
+            btn.textContent = answerDiv.classList.contains('show') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+        };
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 70; i++) {
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                let s = Math.random() * 7 + 2;
+                p.style.width = s + "px";
+                p.style.height = s + "px";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.animationDuration = Math.random() * 15 + 8 + "s";
+                p.style.animationDelay = Math.random() * 12 + "s";
+                container.appendChild(p);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderSite(e.target.value);
+            setTimeout(() => {
+                document.querySelectorAll('.unit-content').forEach(el => el.classList.add('active'));
+                document.querySelectorAll('.toggle-icon').forEach(icon => icon.innerHTML = '<i class="fas fa-chevron-up"></i>');
+            }, 50);
+        });
+
+        window.onload = () => {
+            createParticles();
+            renderSite();
+            setTimeout(() => {
+                [4, 5, 6].forEach(id => toggleUnit(id));
+            }, 200);
+        };
+    </script>
+</body>
+
+</html>

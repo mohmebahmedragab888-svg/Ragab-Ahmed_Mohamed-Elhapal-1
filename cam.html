@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكيمياء | الروابط الكيميائية والخلايا الجلفانية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0b1120 100%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        
+        .solar-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 40%, rgba(0, 150, 255, 0.08), transparent 70%);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 50px 20px 70px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6, #1e3a8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #b9c3d4;
+            max-width: 750px;
+            margin: 15px auto 0;
+        }
+        
+        .atom-icon {
+            font-size: 4rem;
+            animation: pulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px #3b82f6);
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+        
+        .search-bar {
+            max-width: 500px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            background: rgba(20, 30, 55, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 1rem;
+            padding-right: 50px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            transition: 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px 40px;
+        }
+        
+        .unit {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: 0.3s;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px black;
+        }
+        
+        .unit:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+        }
+        
+        .unit-header {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(0, 0, 0, 0.2));
+            padding: 22px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .unit-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .unit-title i {
+            color: #3b82f6;
+        }
+        
+        .unit-badge {
+            background: #3b82f6cc;
+            color: #0a0f1e;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: inline-block;
+        }
+        
+        .toggle-icon {
+            font-size: 1.6rem;
+            transition: 0.3s;
+            color: #3b82f6;
+        }
+        
+        .unit-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        
+        .unit-content.active {
+            max-height: 8000px;
+        }
+        
+        .lessons-grid {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 22px;
+        }
+        
+        .lesson-card {
+            background: #0f172acc;
+            border-radius: 20px;
+            padding: 20px;
+            border-right: 5px solid #3b82f6;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+        
+        .lesson-card:hover {
+            background: #1e2a44cc;
+            transform: translateX(-6px);
+        }
+        
+        .lesson-number {
+            background: #3b82f622;
+            color: #60a5fa;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        
+        .lesson-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .lesson-desc {
+            font-size: 0.85rem;
+            color: #b0bedb;
+            line-height: 1.45;
+        }
+        
+        .lesson-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 12px;
+            background: #03071280;
+            border-radius: 16px;
+        }
+        
+        .lesson-details.show {
+            max-height: 3000px;
+            padding: 18px;
+        }
+        
+        .lesson-details p,
+        .lesson-details li {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #d1d9f0;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        .lesson-details strong {
+            color: #60a5fa;
+        }
+        
+        .formula {
+            background: #1e2a3e;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 1rem;
+            text-align: center;
+            margin: 15px 0;
+            direction: ltr;
+        }
+        
+        .tips {
+            background: #3b82f610;
+            border-right: 4px solid #3b82f6;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 12px;
+        }
+        
+        .quiz-section {
+            background: #0a0f1e;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid #3b82f6;
+        }
+        
+        .quiz-section h4 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-question {
+            background: #1a2740;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-question p {
+            margin-bottom: 10px;
+        }
+        
+        .show-answer {
+            background: #3b82f6;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        
+        .show-answer:hover {
+            background: #2563eb;
+        }
+        
+        .answer {
+            display: none;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 12px;
+            border-right: 3px solid #22c55e;
+        }
+        
+        .answer.show {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            font-size: 0.8rem;
+            color: #7c8db0;
+        }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .unit-title {
+                font-size: 1.2rem;
+            }
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="solar-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero">
+        <div class="atom-icon"><i class="fas fa-atom"></i></div>
+        <h1>⚛️ الكيمياء | الروابط والخلايا الجلفانية</h1>
+        <p>Ragab Ahmed_Mohamed Elhapal </p>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="🔎 ابحث عن درس... (مثل: أيونية، تساهمية، خلية زئبق)">
+        </div>
+    </div>
+
+    <div class="container" id="app"></div>
+
+    <footer>
+        <i class="fas fa-flask"></i>   Ragab Ahmed_Mohamed Elhapal
+    </footer>
+
+    <script>
+        // ==============================================
+        // البيانات الكاملة من الملفين (كيمياء - روابط - خلايا جلفانية)
+        // مع إضافة أسئلة على كل درس
+        // ==============================================
+        const curriculum = [{
+            id: 3,
+            title: "الوحدة الثالثة: أنواع الروابط الكيميائية",
+            badge: "7 دروس",
+            icon: "fas fa-link",
+            lessons: [{
+                number: 1,
+                title: "الغازات النبيلة",
+                desc: "خصائص واستخدامات الغازات الخاملة.",
+                content: `
+                    <strong>🎈 تعريف الغازات النبيلة:</strong><br>
+                    هي عناصر المجموعة 18 (8A) في الجدول الدوري، وتقع في أقصى اليمين. تشمل: الهيليوم (He)، النيون (Ne)، الأرجون (Ar)، الكريبتون (Kr)، الزينون (Xe)، والرادون (Rn).<br><br>
+                    <strong>✨ خصائصها العامة:</strong><br>
+                    - غازات عديمة اللون والرائحة.<br>
+                    - مستقرة كيميائياً (خاملة) لأن غلافها الإلكتروني الخارجي ممتلئ (8 إلكترونات ما عدا الهيليوم 2 إلكترون).<br>
+                    - لا تتفاعل بسهولة مع العناصر الأخرى.<br>
+                    - تتوهج بألوان زاهية عند تمرير تيار كهربائي فيها.<br><br>
+                    <strong>📌 استخدامات كل غاز:</strong><br>
+                    <strong>الهيليوم (He):</strong> أخف الغازات النبيلة وغير قابل للاشتعال، يستخدم في البالونات والمناطيد وتبريد الموصلات الفائقة.<br>
+                    <strong>النيون (Ne):</strong> يشتهر بضوء الأحمر البرتقالي الزاهي، يستخدم في اللافتات المضيئة.<br>
+                    <strong>الأرجون (Ar):</strong> يوفر جواً خاملاً في المصابيح الكهربائية لمنع احتراق فتيل التنجستن، ويستخدم في اللحام.<br>
+                    <div class="tips">💡 الغازات النبيلة هي نموذج للاستقرار الكيميائي، والذرات الأخرى تسعى للوصول إلى تركيبها الإلكتروني.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الغازات النبيلة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> عناصر المجموعة 18 (He, Ne, Ar, Kr, Xe, Rn).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> لماذا تُعتبر الغازات النبيلة مستقرة كيميائياً؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> لأن غلافها الإلكتروني الخارجي ممتلئ (8 إلكترونات ما عدا He لديه 2).</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> اذكر استخدامين للأرجون.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> المصابيح الكهربائية ولحام الأرجون.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما هو الغاز النبيل المستخدم في البالونات؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الهيليوم (He).</div></div>
+                        <div class="quiz-question"><p><strong>س5:</strong> ما هو الغاز النبيل الذي يعطي ضوءاً أحمر برتقالياً في اللافتات؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> النيون (Ne).</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "إلكترونات التكافؤ والاستقرار الكيميائي",
+                desc: "لماذا تتحد الذرات؟",
+                content: `
+                    <strong>🧪 الميل نحو الاستقرار:</strong><br>
+                    تسعى ذرات العناصر النشطة لتكوين روابط كيميائية للوصول إلى تركيب إلكتروني مستقر يشبه الغازات النبيلة (8 إلكترونات في المستوى الخارجي باستثناء الهيليوم 2 إلكترون). هذه القاعدة تعرف بقاعدة الثمانية (Octet rule).<br><br>
+                    <strong>🔬 إلكترونات التكافؤ:</strong><br>
+                    هي الإلكترونات الموجودة في المستوى الخارجي للذرة، وهي المسؤولة عن تكوين الروابط وتحديد الخواص الكيميائية للعنصر.<br><br>
+                    <strong>📊 كيفية تحديد عدد إلكترونات التكافؤ:</strong><br>
+                    - عناصر المجموعة 1: 1 إلكترون تكافؤ (تسعى لفقدانه).<br>
+                    - عناصر المجموعة 2: 2 إلكترون تكافؤ.<br>
+                    - عناصر المجموعة 17 (الهالوجينات): 7 إلكترونات تكافؤ (تسعى لاكتساب إلكترون).<br>
+                    - عناصر المجموعة 18 (النبيلة): 8 إلكترونات (ما عدا He: 2) → مستقرة.<br>
+                    <div class="formula">قاعدة الثمانية: الذرة تكون مستقرة عندما يمتلئ مستوى طاقتها الخارجي بـ 8 إلكترونات.</div>
+                    <div class="tips">📌 العناصر التي لا تصل للثمانية إلكترونات تتحد مع عناصر أخرى عبر الروابط الكيميائية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي قاعدة الثمانية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الذرة تكون مستقرة عندما يمتلئ مستوى طاقتها الخارجي بـ 8 إلكترونات.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> كم عدد إلكترونات التكافؤ لعناصر المجموعة 17؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 7 إلكترونات تكافؤ.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما هي إلكترونات التكافؤ؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الإلكترونات الموجودة في المستوى الخارجي للذرة، المسؤولة عن تكوين الروابط.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> كم عدد إلكترونات التكافؤ لعناصر المجموعة 1؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 1 إلكترون تكافؤ.</div></div>
+                        <div class="quiz-question"><p><strong>س5:</strong> ما هو التركيب الإلكتروني للغازات النبيلة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 8 إلكترونات في المستوى الخارجي (ما عدا He لديه 2).</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "الرابطة الأيونية",
+                desc: "تجاذب الأيونات الموجبة والسالبة.",
+                content: `
+                    <strong>🧲 تعريف الرابطة الأيونية:</strong><br>
+                    هي رابطة كيميائية تنشأ نتيجة التجاذب الكهروستاتيكي القوي بين أيون موجب (كاتيون) وأيون سالب (أنيون). تتكون بين الفلزات (التي تفقد إلكترونات) واللافلزات (التي تكتسب إلكترونات).<br><br>
+                    <strong>⚙️ آلية التكوين:</strong><br>
+                    - ذرة الفلز (مثل الصوديوم Na) تفقد إلكتروناً واحداً أو أكثر وتصبح أيوناً موجباً (Na⁺).<br>
+                    - ذرة اللافلز (مثل الكلور Cl) تكتسب ذلك الإلكترون وتصبح أيوناً سالباً (Cl⁻).<br>
+                    - تتجاذب الأيونات الموجبة والسالبة لتكوين مركب أيوني.<br><br>
+                    <strong>📋 شروط التكوين:</strong><br>
+                    فرق السالبية الكهربية (ΔEN) أكبر من 1.7. كلما زاد الفرق، زادت الصفة الأيونية للمركب.<br><br>
+                    <strong>🔍 خصائص المركبات الأيونية:</strong><br>
+                    - صلبة وهشة في درجة حرارة الغرفة.<br>
+                    - درجات انصهار وغليان مرتفعة جداً (مثل NaCl 801°C).<br>
+                    - توصل الكهرباء في حالة المصهور أو المحلول (لأن الأيونات تصبح حرة الحركة)، لكنها لا توصل في الحالة الصلبة.<br>
+                    - تترتب الأيونات في شبكة بلورية منتظمة.<br><br>
+                    <strong>📌 أمثلة:</strong><br>
+                    - كلوريد الصوديوم (NaCl): فرق السالبية 2.1، درجة انصهار 801°C.<br>
+                    - كلوريد المغنيسيوم (MgCl₂): فرق السالبية 1.8، درجة انصهار 714°C.<br>
+                    - كلوريد الألومنيوم (AlCl₃): فرق السالبية 1.5، درجة انصهار 190°C (أكثر تساهمية).<br>
+                    <div class="tips">⚡ كلما زادت شحنات الأيونات، زادت قوة الرابطة الأيونية وارتفعت درجة الانصهار.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الرابطة الأيونية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تجاذب كهروستاتيكي بين أيون موجب وأيون سالب.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هو شرط تكوين الرابطة الأيونية من حيث فرق السالبية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> فرق السالبية الكهربية أكبر من 1.7.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> لماذا توصل المركبات الأيونية الكهرباء في المصهور ولا توصل في الحالة الصلبة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> في الحالة الصلبة الأيونات مثبتة في الشبكة البلورية، وفي المصهور تتحرك بحرية.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> اذكر مثالاً لمركب أيوني.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> كلوريد الصوديوم NaCl.</div></div>
+                        <div class="quiz-question"><p><strong>س5:</strong> ما هي درجة انصهار كلوريد الصوديوم؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 801 درجة مئوية.</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "الرابطة التساهمية",
+                desc: "مشاركة الإلكترونات بين الذرات.",
+                content: `
+                    <strong>🤝 تعريف الرابطة التساهمية:</strong><br>
+                    هي رابطة كيميائية تنشأ عن مشاركة ذرتين أو أكثر لإلكترونات التكافؤ، بهدف الوصول إلى التركيب الإلكتروني المستقر للغازات النبيلة. تحدث غالباً بين ذرات اللافلزات المتقاربة في السالبية الكهربية.<br><br>
+                    <strong>📊 تصنيف الرابطة التساهمية حسب عدد الإلكترونات المشتركة:</strong><br>
+                    - <strong>أحادية (مفردة):</strong> مشاركة زوج واحد من الإلكترونات (مثال: Cl₂، H₂).<br>
+                    - <strong>ثنائية (مزدوجة):</strong> مشاركة زوجين من الإلكترونات (مثال: O₂، CO₂).<br>
+                    - <strong>ثلاثية:</strong> مشاركة ثلاثة أزواج من الإلكترونات (مثال: N₂، C₂H₂).<br><br>
+                    <strong>📊 تصنيف الرابطة التساهمية حسب قطبية:</strong><br>
+                    - <strong>تساهمية غير قطبية (Nonpolar):</strong> تحدث بين ذرتين متشابهتين أو فرق السالبية أقل من 0.4. مثال: H₂ (ΔEN=0)، CH₄ (ΔEN=0.4).<br>
+                    - <strong>تساهمية قطبية (Polar):</strong> تحدث بين ذرتين مختلفتين وفرق السالبية بين 0.4 و 1.7. مثال: HCl (ΔEN=0.9)، H₂O (ΔEN=1.4). في هذه الحالة، تنجذب الإلكترونات المشتركة أكثر نحو الذرة الأعلى سالبية.<br><br>
+                    <strong>🔬 مثال توضيحي (HCl):</strong><br>
+                    في جزيء كلوريد الهيدروجين، الكلور أعلى سالبية من الهيدروجين، فتنجذب إلكترونات الرابطة نحو الكلور، فيكتسب الكلور شحنة سالبة جزئية (δ⁻) والهيدروجين شحنة موجبة جزئية (δ⁺).<br>
+                    <div class="formula">ΔEN < 0.4 → تساهمية غير قطبية<br>0.4 ≤ ΔEN < 1.7 → تساهمية قطبية<br>ΔEN ≥ 1.7 → أيونية</div>
+                    <div class="tips">💧 الماء (H₂O) مثال ممتاز للرابطة التساهمية القطبية، وله خصائص فريدة بفضل هذه القطبية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> اذكر أنواع الرابطة التساهمية حسب عدد الإلكترونات المشتركة.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> أحادية (زوج واحد)، ثنائية (زوجان)، ثلاثية (ثلاثة أزواج).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما الفرق بين الرابطة التساهمية القطبية وغير القطبية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> القطبية: فرق سالبية بين 0.4 و1.7، غير القطبية: فرق سالبية أقل من 0.4 أو ذرات متماثلة.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> أعط مثالاً لرابطة تساهمية ثلاثية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> غاز النيتروجين N₂.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما هو شرط تكوين الرابطة التساهمية القطبية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> فرق السالبية الكهربية بين 0.4 و 1.7.</div></div>
+                    </div>
+                `
+            }, {
+                number: 5,
+                title: "الرابطة التناسقية",
+                desc: "نوع خاص من التساهمية (جهة واحدة).",
+                content: `
+                    <strong>🎁 تعريف الرابطة التناسقية (Coordinate Covalent Bond):</strong><br>
+                    هي نوع خاص من الرابطة التساهمية، حيث تتبرع إحدى الذرات (المانحة) بزوج كامل من الإلكترونات، بينما تقبلها الذرة الأخرى (المتقبلة) دون أن تقدم إلكترونات مقابلها. تسمى أيضاً رابطة أحادية الجانب.<br><br>
+                    <strong>🔍 مثال توضيحي (أيون الهيدرونيوم H₃O⁺):</strong><br>
+                    في جزيء الماء (H₂O)، تمتلك ذرة الأكسجين زوجين وحيدين من الإلكترونات. عندما يقترب أيون هيدروجين موجب (بروتون H⁺) من جزيء الماء، يتبرع الأكسجين بأحد الأزواج الوحيدة للبروتون، مكوناً رابطة تناسقية. الناتج هو أيون الهيدرونيوم (H₃O⁺).<br><br>
+                    <strong>📌 خصائص الرابطة التناسقية:</strong><br>
+                    - لا تختلف في خواصها الفيزيائية عن الرابطة التساهمية العادية.<br>
+                    - طول الرابطة وقوتها مشابهان للرابطة التساهمية.<br>
+                    - تتكون غالباً بين جزيء لديه زوج وحيد (مانح) وأيون أو جزيء لديه مدار فارغ (متقبل).<br><br>
+                    <strong>🧪 أمثلة أخرى:</strong><br>
+                    - أيون الأمونيوم (NH₄⁺): يتبرع NH₃ بزوج وحيد لـ H⁺.<br>
+                    - حمض الكبريتيك (H₂SO₄): فيه روابط تناسقية بين الكبريت والأكسجين.<br>
+                    <div class="tips">📌 الرابطة التناسقية مهمة جداً في كيمياء المعقدات (Coordination complexes).</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الرابطة التناسقية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> رابطة تساهمية يتبرع فيها طرف واحد بزوج الإلكترونات والطرف الآخر يقبله.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر مثالاً للرابطة التناسقية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> أيون الهيدرونيوم H₃O⁺، أيون الأمونيوم NH₄⁺.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما الفرق بين الرابطة التساهمية العادية والرابطة التناسقية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> التساهمية: إلكترونات من كلا الطرفين، التناسقية: إلكترونات من طرف واحد فقط.</div></div>
+                    </div>
+                `
+            }, {
+                number: 6,
+                title: "الرابطة الهيدروجينية",
+                desc: "قوة بين الجزيئات تؤثر على الخواص.",
+                content: `
+                    <strong>💧 تعريف الرابطة الهيدروجينية:</strong><br>
+                    هي قوة تجاذب بين الجزيئات القطبية، تنشأ بين ذرة هيدروجين مرتبطة بذرة عالية السالبية الكهربية (فلور، أكسجين، نيتروجين – قاعدة NOF) على جزيء، وزوج إلكترونات حر على ذرة عالية السالبية في جزيء مجاور.<br><br>
+                    <strong>🔬 شروط تكونها:</strong><br>
+                    1- وجود ذرة هيدروجين مرتبطة بذرة شديدة السالبية (F, O, N).<br>
+                    2- وجود زوج وحيد من الإلكترونات على ذرة عالية السالبية في جزيء آخر.<br><br>
+                    <strong>🌊 تأثير الرابطة الهيدروجينية على خصائص الماء:</strong><br>
+                    - <strong>ارتفاع درجة الغليان:</strong> الماء يغلي عند 100°C بينما H₂S يغلي عند -60°C، وذلك بفضل الروابط الهيدروجينية التي تربط جزيئات الماء ببعضها وتحتاج لطاقة كبيرة لكسرها.<br>
+                    - <strong>التوتر السطحي العالي:</strong> الحشرات تستطيع المشي على سطح الماء.<br>
+                    - <strong>تمدد الماء عند التجمد:</strong> عندما يتجمد الماء، تتشكل شبكة من الروابط الهيدروجينية تزيد المسافة بين الجزيئات، فتقل الكثافة ويطفو الجليد.<br>
+                    - <strong>قدرة الماء على إذابة العديد من المواد:</strong> لأنه مذيب قطبي.<br><br>
+                    <strong>🧬 أهميتها في الحياة:</strong><br>
+                    - تحافظ على التركيب الثانوي للبروتينات (الحلزون ألفا والصفيحة بيتا).<br>
+                    - تربط شريطي الـ DNA ببعضهما.<br>
+                    - مسؤولة عن خصائص الماء الفريدة التي تجعل الحياة ممكنة.<br>
+                    <div class="tips">❄️ لو لم توجد الرابطة الهيدروجينية، لكان الماء غازاً في درجة حرارة الغرفة، ولما كانت الحياة كما نعرفها.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الرابطة الهيدروجينية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> قوة تجاذب بين H مرتبط بـ N,O,F وزوج وحيد على جزيء مجاور.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما الذي يسبب ارتفاع درجة غليان الماء؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الرابطة الهيدروجينية بين جزيئات الماء.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> اذكر قاعدة NOF.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> النيتروجين والأكسجين والفلور.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما علاقة الرابطة الهيدروجينية بالحمض النووي DNA؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تربط شريطي الـ DNA ببعضهما.</div></div>
+                    </div>
+                `
+            }, {
+                number: 7,
+                title: "الرابطة الفلزية",
+                desc: "بحر الإلكترونات الحرة.",
+                content: `
+                    <strong>⚙️ تعريف الرابطة الفلزية (Metallic Bond):</strong><br>
+                    هي الرابطة التي تربط ذرات الفلزات مع بعضها البعض، وتنشأ عن تجاذب "سحابة من إلكترونات التكافؤ الحرة" مع "شبكة من أيونات الفلز الموجبة". يوصف هذا النموذج بـ "نموذج بحر الإلكترونات".<br><br>
+                    <strong>🔍 كيف تتكون؟</strong><br>
+                    تتخلى ذرات الفلز عن إلكترونات التكافؤ الخاصة بها، فتصبح أيونات موجبة، بينما تتحرك الإلكترونات بحرية في جميع أنحاء الشبكة الفلزية، وكأنها بحر من الإلكترونات يربط الأيونات الموجبة معاً.<br><br>
+                    <strong>📌 الخصائص الفيزيائية الناتجة عن الرابطة الفلزية:</strong><br>
+                    - <strong>التوصيل الكهربائي والحرارى العالي:</strong> الإلكترونات الحرة تتحرك بسهولة حاملة التيار الكهربائي أو الطاقة الحرارية.<br>
+                    - <strong>القابلية للطرق والسحب (اللدانة):</strong> طبقات الأيونات الموجبة تنزلق فوق بعضها عند الطرق دون أن تنكسر، لأن السحابة الإلكترونية تحافظ على تماسكها.<br>
+                    - <strong>البريق واللمعان المعدني:</strong> الإلكترونات الحرة تعكس فوتونات الضوء الساقطة على سطح الفلز.<br>
+                    - <strong>درجات انصهار متفاوتة:</strong> تزداد قوة الرابطة الفلزية بزيادة عدد إلكترونات التكافؤ. مثال: الصوديوم (1 إلكترون تكافؤ) ينصهر عند 98°C، بينما المغنيسيوم (2 إلكترون) ينصهر عند 650°C، والألومنيوم (3 إلكترونات) ينصهر عند 660°C.<br>
+                    <div class="tips">🔨 السبائك (مثل البرونز والنحاس الأصفر) هي خليط من فلزين أو أكثر، وتتمتع بخصائص أفضل من الفلزات النقية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الرابطة الفلزية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تجاذب بين سحابة إلكترونات حرة وأيونات فلز موجبة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما سبب توصيل الفلزات للكهرباء والحرارة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> وجود سحابة من الإلكترونات الحرة التي تتحرك بحرية.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما معنى قابلية الفلز للطرق والسحب؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> القدرة على التشكل إلى صفائح رقيقة أو أسلاك بدون كسر.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> لماذا يلمع سطح الفلز؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> لأن الإلكترونات الحرة تعكس فوتونات الضوء الساقطة.</div></div>
+                    </div>
+                `
+            }]
+        }, {
+            id: 4,
+            title: "الوحدة الرابعة: الكهروكيمياء والخلايا الجلفانية",
+            badge: "6 دروس",
+            icon: "fas fa-battery-full",
+            lessons: [{
+                number: 1,
+                title: "الخلية الجلفانية",
+                desc: "تحويل الطاقة الكيميائية إلى كهربائية.",
+                content: `
+                    <strong>🔋 تعريف الخلية الجلفانية (Galvanic Cell):</strong><br>
+                    هي جهاز يحول الطاقة الكيميائية الناتجة عن تفاعل أكسدة-اختزال تلقائي إلى طاقة كهربائية. سميت على اسم العالم الإيطالي لويجي جلفاني.<br><br>
+                    <strong>⚙️ مكونات الخلية الجلفانية:</strong><br>
+                    - <strong>نصف خلية الأكسدة (الأنود - Anode):</strong> القطب السالب (تحدث عليه عملية الأكسدة: فقدان إلكترونات).<br>
+                    - <strong>نصف خلية الاختزال (الكاثود - Cathode):</strong> القطب الموجب (تحدث عليه عملية الاختزال: اكتساب إلكترونات).<br>
+                    - <strong>الجسر الملحي (Salt Bridge):</strong> يسمح بمرور الأيونات للحفاظ على التعادل الكهربائي.<br>
+                    - <strong>محلولان إلكتروليتان:</strong> يحتويان على أيونات العناصر المستخدمة.<br><br>
+                    <strong>🔬 مثال خلية دانيال (Daniel Cell):</strong><br>
+                    - أنود: فلز الخارصين (Zn) يوضع في محلول كبريتات الخارصين (ZnSO₄).<br>
+                    - كاثود: فلز النحاس (Cu) يوضع في محلول كبريتات النحاس (CuSO₄).<br>
+                    - تحدث الأكسدة على الخارصين: Zn → Zn²⁺ + 2e⁻<br>
+                    - تحدث الاختزال على النحاس: Cu²⁺ + 2e⁻ → Cu<br>
+                    - تتدفق الإلكترونات عبر السلك الخارجي من الأنود (Zn) إلى الكاثود (Cu).<br>
+                    - الجهد القياسي للخلية: E°cell = 1.10 فولت.<br>
+                    <div class="formula">تفاعل الخلية الكلي: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</div>
+                    <div class="tips">🔌 الأنود هو القطب الذي تحدث عليه الأكسدة (يفقد إلكترونات) ويأخذ إشارة سالبة.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الخلية الجلفانية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> جهاز يحول الطاقة الكيميائية إلى طاقة كهربائية.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما الفرق بين الأنود والكاثود؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الأنود قطب سالب (تأكسد)، الكاثود قطب موجب (اختزال).</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما وظيفة الجسر الملحي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> يسمح بمرور الأيونات للحفاظ على التعادل الكهربائي.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما جهد خلية دانيال القياسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 1.10 فولت.</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "الأكسدة والاختزال",
+                desc: "مفهوم half-reactions وجهد القطب.",
+                content: `
+                    <strong>⚡ تعريف الأكسدة (Oxidation):</strong><br>
+                    هي عملية فقدان الإلكترونات، ويزداد فيها عدد الأكسدة. مثال: Zn → Zn²⁺ + 2e⁻<br><br>
+                    <strong>⚡ تعريف الاختزال (Reduction):</strong><br>
+                    هي عملية اكتساب الإلكترونات، ويقل فيها عدد الأكسدة. مثال: Cu²⁺ + 2e⁻ → Cu<br><br>
+                    <strong>🧪 متسلسلة جهود الاختزال (Electrochemical Series):</strong><br>
+                    هي ترتيب العناصر حسب ميلها للاختزال (قدرتها على اكتساب الإلكترونات). كلما زاد جهد الاختزال القياسي (E°)، زادت قدرة العنصر على الاختزال (أي أنه عامل مؤكسد قوي).<br><br>
+                    <strong>📊 أمثلة من متسلسلة جهود الاختزال:</strong><br>
+                    - Li⁺/Li: E° = -3.04 V (أقوى عامل اختزال، يتأكسد بسهولة)<br>
+                    - Zn²⁺/Zn: E° = -0.76 V<br>
+                    - Fe²⁺/Fe: E° = -0.44 V<br>
+                    - H⁺/H₂: E° = 0.00 V (النقطة المرجعية)<br>
+                    - Cu²⁺/Cu: E° = +0.34 V<br>
+                    - Ag⁺/Ag: E° = +0.80 V<br>
+                    - F₂/F⁻: E° = +2.87 V (أقوى عامل مؤكسد، يختزل بسهولة)<br><br>
+                    <strong>📌 تطبيقات متسلسلة جهود الاختزال:</strong><br>
+                    - التنبؤ بحدوث التفاعل: أي عنصر أعلى في السلسلة (جهد أقل) يمكنه اختزال أيون عنصر أسفل منه (جهد أكبر).<br>
+                    - اختيار الأقطاب المناسبة للخلايا الجلفانية.<br>
+                    - حماية المعادن من التآكل (الحماية الكاثودية).<br>
+                    <div class="formula">جهد الخلية = جهد الاختزال (الكاثود) - جهد الاختزال (الأنود)</div>
+                    <div class="tips">💡 العناصر ذات الجهد السالب جداً (مثل الليثيوم والمغنيسيوم) نشطة جداً وتستخدم في البطاريات عالية الأداء.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما الفرق بين الأكسدة والاختزال؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الأكسدة فقدان إلكترونات، الاختزال اكتساب إلكترونات.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي متسلسلة جهود الاختزال؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> ترتيب العناصر حسب ميلها للاختزال (قدرتها على اكتساب الإلكترونات).</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما هو جهد اختزال النحاس القياسي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> +0.34 فولت.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما هو أقوى عامل مؤكسد؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الفلور F₂ (جهد +2.87 فولت).</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "الخلايا الأولية والثانوية",
+                desc: "الفرق بين البطاريات الجافة والقابلة للشحن.",
+                content: `
+                    <strong>🔋 الخلايا الأولية (Primary Cells):</strong><br>
+                    هي خلايا جلفانية تجري فيها تفاعلات أكسدة-اختزال تلقائية غير انعكاسية. أي أنه بمجرد استهلاك المواد المتفاعلة، تتوقف الخلية عن العمل ولا يمكن إعادة شحنها. تعرف أيضاً بالبطاريات الجافة (Dry Batteries).<br><br>
+                    <strong>📌 خصائص الخلايا الأولية:</strong><br>
+                    - لا يمكن إعادة شحنها (غير اقتصادية إعادة شحنها).<br>
+                    - تعطي جهداً ثابتاً لفترة طويلة.<br>
+                    - تصنع في أحجام صغيرة (مناسبة للأجهزة المتنقلة).<br>
+                    - أمثلة: بطارية الزئبق، بطارية الخارصين-كربون، بطارية الليثيوم الأولية.<br><br>
+                    <strong>🔁 الخلايا الثانوية (Secondary Cells):</strong><br>
+                    هي خلايا جلفانية يمكن إعادة شحنها عدة مرات. تجري فيها تفاعلات عكوسة، حيث يمكن عكس اتجاه سير التفاعلات بتطبيق تيار كهربائي خارجي. تعرف بالبطاريات القابلة للشحن (Rechargeable Batteries).<br><br>
+                    <strong>📌 خصائص الخلايا الثانوية:</strong><br>
+                    - قابلة لإعادة الشحن مئات أو آلاف المرات.<br>
+                    - تكلفتها الأولية أعلى لكنها اقتصادية على المدى الطويل.<br>
+                    - أمثلة: بطارية الرصاص الحمضية (السيارات)، بطارية النيكل-كادميوم (NiCd)، بطارية الليثيوم أيون (Li-ion).<br><br>
+                    <strong>📊 مقارنة سريعة:</strong><br>
+                    - الأولية: غير قابلة للشحن، عمر محدود، تكلفة أولية أقل.<br>
+                    - الثانوية: قابلة للشحن، عمر طويل (300-2000 دورة)، تكلفة أولية أعلى.<br>
+                    <div class="tips">🔋 بطارية الليثيوم أيون هي أكثر البطاريات الثانوية شيوعاً اليوم في الهواتف والحواسيب المحمولة والسيارات الكهربائية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما الفرق بين الخلايا الأولية والثانوية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الأولية غير قابلة للشحن، الثانوية قابلة للشحن.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> أعط مثالاً للخلايا الأولية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> بطارية الزئبق، بطارية الخارصين-كربون.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> أعط مثالاً للخلايا الثانوية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> بطارية الرصاص الحمضية، بطارية الليثيوم أيون.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما هي البطارية الأكثر شيوعاً في الهواتف المحمولة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> بطارية الليثيوم أيون.</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "خلية الزئبق (Mercury Cell)",
+                desc: "بطارية صغيرة الحجم عالية الجهد.",
+                content: `
+                    <strong>🕰️ تعريف خلية الزئبق:</strong><br>
+                    هي خلية أولية (غير قابلة للشحن) تتميز بصغر حجمها وجهدها الثابت. كانت تستخدم بكثرة في الساعات، السماعات الطبية، والآلات الحاسبة، وأجهزة التصوير القديمة.<br><br>
+                    <strong>⚙️ مكونات خلية الزئبق:</strong><br>
+                    - <strong>القطب السالب (الأنود):</strong> فلز الخارصين (Zn).<br>
+                    - <strong>القطب الموجب (الكاثود):</strong> أكسيد الزئبق (HgO) مختلط مع الجرافيت.<br>
+                    - <strong>الإلكتروليت:</strong> هيدروكسيد البوتاسيوم (KOH) أو هيدروكسيد الصوديوم (NaOH) في صورة معجون.<br>
+                    - <strong>الفاصل (Separator):</strong> يفصل بين القطبين.<br><br>
+                    <strong>🧪 التفاعلات الكيميائية:</strong><br>
+                    - عند الأنود (الأكسدة): Zn + 2OH⁻ → ZnO + H₂O + 2e⁻<br>
+                    - عند الكاثود (الاختزال): HgO + H₂O + 2e⁻ → Hg + 2OH⁻<br>
+                    - التفاعل الكلي: Zn + HgO → ZnO + Hg<br><br>
+                    <strong>📊 مواصفاتها:</strong><br>
+                    - الجهد الاسمي: 1.35 فولت (ثابت جداً طوال عمر البطارية).<br>
+                    - كثافة طاقة عالية بالنسبة لحجمها الصغير.<br>
+                    - تعمل في درجات حرارة متفاوتة.<br><br>
+                    <strong>⚠️ عيوبها ومخاطرها:</strong><br>
+                    - تحتوي على الزئبق (Hg) وهو مادة شديدة السمية للبيئة وللإنسان.<br>
+                    - تم حظر تصنيعها في معظم دول العالم واستبدلت ببطاريات خالية من الزئبق (بطاريات الأكسيد الفضي والليثيوم).<br>
+                    - يجب التخلص منها بطرق آمنة ومتخصصة.<br>
+                    <div class="tips">⚠️ الزئبق يتراكم في البيئة والكائنات الحية، ويسبب أضراراً عصبية. لا ترمِ البطاريات المحتوية على زئبق في القمامة المنزلية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما جهد خلية الزئبق الاسمي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 1.35 فولت.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي استخدامات خلية الزئبق؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الساعات، السماعات الطبية، الآلات الحاسبة.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ما هو القطب السالب في خلية الزئبق؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الخارصين (Zn).</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> لماذا تم حظر تصنيع خلية الزئبق؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> لاحتوائها على الزئبق السام.</div></div>
+                    </div>
+                `
+            }, {
+                number: 5,
+                title: "الفرق بين الخلية الجلفانية والخلية الإلكتروليتية",
+                desc: "تلقائية vs غير تلقائية.",
+                content: `
+                    <strong>🔋 الخلية الجلفانية (Galvanic Cell):</strong><br>
+                    - تحول الطاقة الكيميائية إلى طاقة كهربائية.<br>
+                    - تحدث التفاعلات بشكل تلقائي (ΔG < 0).<br>
+                    - الأنود قطب سالب (تحدث عليه الأكسدة).<br>
+                    - الكاثود قطب موجب (تحدث عليه الاختزال).<br>
+                    - تتدفق الإلكترونات من الأنود إلى الكاثود تلقائياً.<br>
+                    - مثال: بطارية السيارة (أثناء التفريغ)، خلية دانيال.<br><br>
+                    <strong>⚡ الخلية الإلكتروليتية (Electrolytic Cell):</strong><br>
+                    - تحول الطاقة الكهربائية إلى طاقة كيميائية.<br>
+                    - تحتاج إلى مصدر تيار خارجي (بطارية خارجية) لإجبار التفاعلات على الحدوث (ΔG > 0).<br>
+                    - الأنود قطب موجب (تحدث عليه الأكسدة، ويتآكل).<br>
+                    - الكاثود قطب سالب (تحدث عليه الاختزال).<br>
+                    - تتدفق الإلكترونات من المصدر الخارجي إلى الكاثود ثم إلى الأنود.<br>
+                    - مثال: شحن بطارية السيارة، عملية الطلاء الكهربائي، تنقية النحاس، تحليل الماء كهربائياً.<br><br>
+                    <strong>📊 جدول مقارنة سريع:</strong><br>
+                    - <strong>الجلفانية:</strong> تلقائية → تنتج تياراً → الأنود (-) والكاثود (+).<br>
+                    - <strong>الإلكتروليتية:</strong> غير تلقائية → تستهلك تياراً → الأنود (+) والكاثود (-).<br>
+                    <div class="tips">🔌 بطارية السيارة مثال رائع: أثناء التشغيل تعمل كخلية جلفانية (تفريغ)، وأثناء شحنها تعمل كخلية إلكتروليتية.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما الفرق الأساسي بين الخلية الجلفانية والإلكتروليتية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الجلفانية تنتج تياراً (تلقائية)، الإلكتروليتية تستهلك تياراً (غير تلقائية).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> أعط مثالاً للخلية الجلفانية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> خلية دانيال، بطارية السيارة أثناء التشغيل.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> أعط مثالاً للخلية الإلكتروليتية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> شحن بطارية السيارة، الطلاء الكهربائي، تحليل الماء.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> أين تحدث الأكسدة في الخلية الإلكتروليتية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> عند الأنود (القطب الموجب).</div></div>
+                    </div>
+                `
+            }, {
+                number: 6,
+                title: "تطبيقات الخلايا الإلكتروليتية",
+                desc: "الطلاء الكهربائي وتنقية المعادن.",
+                content: `
+                    <strong>⚡ 1. الطلاء الكهربائي (Electroplating):</strong><br>
+                    هي عملية ترسيب طبقة رقيقة من فلز نبيل (مثل الفضة، الذهب، الكروم، النيكل) على سطح فلز آخر لحمايته من التآكل أو تحسين مظهره.<br><br>
+                    <strong>⚙️ آلية الطلاء الكهربائي:</strong><br>
+                    - المصعد (الأنود): من الفلز المراد طلاؤه (مثل الفضة).<br>
+                    - المهبط (الكاثود): الجسم المراد طلاؤه (مثل ملعقة من النحاس).<br>
+                    - الإلكتروليت: محلول يحتوي على أيونات الفلز المراد ترسيبه (مثل AgNO₃).<br>
+                    - عند تمرير التيار: تتأكسد ذرات المصعد وتدخل المحلول، ثم تختزل على سطح المهبط.<br><br>
+                    <strong>📌 تطبيقات الطلاء الكهربائي:</strong><br>
+                    - طلاء الحديد بالنيكل أو الكروم لمنع الصدأ (قطع السيارات، الأدوات المنزلية).<br>
+                    - طلاء المجوهرات بالذهب أو الفضة.<br>
+                    - طلاء أجزاء الأجهزة الإلكترونية.<br><br>
+                    <strong>⚡ 2. تنقية النحاس (Refining of Copper):</strong><br>
+                    - المصعد: نحاس غير نقي (به شوائب مثل الذهب والفضة).<br>
+                    - المهبط: نحاس نقي.<br>
+                    - الإلكتروليت: محلول كبريتات النحاس (CuSO₄).<br>
+                    - عند تمرير التيار: يذوب النحاس غير النقي من المصعد، وتترسب أيونات النحاس على المهبط كنحاس نقي جداً (99.99%).<br>
+                    - تترسب الشوائب الثمينة (الذهب، الفضة) كحمأة في قاع الخلية ويتم استخلاصها لاحقاً.<br><br>
+                    <strong>⚡ 3. تحليل الماء كهربائياً (Electrolysis of Water):</strong><br>
+                    - باستخدام خلية إلكتروليتية، يمكن تحليل الماء إلى هيدروجين وأكسجين.<br>
+                    - عند المهبط: 2H₂O + 2e⁻ → H₂ + 2OH⁻ (يتصاعد غاز الهيدروجين).<br>
+                    - عند المصعد: 2H₂O → O₂ + 4H⁺ + 4e⁻ (يتصاعد غاز الأكسجين).<br>
+                    <div class="tips">🔋 الطلاء الكهربائي يحمي المعادن من التآكل ويجعلها أكثر جمالاً ومتانة.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هو الطلاء الكهربائي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> ترسيب طبقة رقيقة من فلز على فلز آخر بالتحليل الكهربائي.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هي تطبيقات الطلاء الكهربائي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> طلاء الحديد بالكروم لمنع الصدأ، طلاء المجوهرات بالذهب.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> كيف تتم تنقية النحاس كهربائياً؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> باستخدام مصعد من نحاس غير نقي ومهبط من نحاس نقي ومحلول CuSO₄.</div></div>
+                        <div class="quiz-question"><p><strong>س4:</strong> ما الذي ينتج من تحليل الماء كهربائياً؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> غاز الهيدروجين عند المهبط وغاز الأكسجين عند المصعد.</div></div>
+                    </div>
+                `
+            }]
+        }];
+
+        function renderSite(filter = "") {
+            const app = document.getElementById('app');
+            let html = "";
+            for (let unit of curriculum) {
+                let lessons = unit.lessons;
+                if (filter) {
+                    lessons = lessons.filter(l => l.title.includes(filter) || l.desc.includes(filter) || l.content.includes(filter));
+                    if (lessons.length === 0) continue;
+                }
+                html += `
+                <div class="unit">
+                    <div class="unit-header" onclick="toggleUnit(${unit.id})">
+                        <div>
+                            <div class="unit-title"><i class="${unit.icon}"></i> ${unit.title}</div>
+                            <div class="unit-badge"><i class="fas fa-book-open"></i> ${unit.badge}</div>
+                        </div>
+                        <div class="toggle-icon" id="icon-${unit.id}"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="unit-content" id="unit-${unit.id}">
+                        <div class="lessons-grid">
+            `;
+                for (let i = 0; i < lessons.length; i++) {
+                    let l = lessons[i];
+                    html += `
+                    <div class="lesson-card" onclick="toggleLesson(${unit.id}, ${i})">
+                        <div class="lesson-number"><i class="fas fa-atom"></i> الدرس ${l.number}</div>
+                        <div class="lesson-title">📖 ${l.title}</div>
+                        <div class="lesson-desc">${l.desc}</div>
+                        <div class="lesson-details" id="lesson-${unit.id}-${i}">
+                            ${l.content}
+                        </div>
+                    </div>
+                `;
+                }
+                html += `</div></div></div>`;
+            }
+            if (html === "") html = "<div style='text-align:center;padding:40px;'>❌ لا توجد نتائج للبحث. حاول بكلمة أخرى.</div>";
+            app.innerHTML = html;
+        }
+
+        window.toggleUnit = function(id) {
+            const content = document.getElementById(`unit-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            content.classList.toggle('active');
+            icon.innerHTML = content.classList.contains('active') ? '<i class="fas fa-chevron-up"></i>' : '<i class="fas fa-chevron-down"></i>';
+        };
+
+        window.toggleLesson = function(uid, idx) {
+            const el = document.getElementById(`lesson-${uid}-${idx}`);
+            el.classList.toggle('show');
+        };
+
+        window.toggleAnswer = function(btn) {
+            const answerDiv = btn.nextElementSibling;
+            answerDiv.classList.toggle('show');
+            btn.textContent = answerDiv.classList.contains('show') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+        };
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 70; i++) {
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                let s = Math.random() * 7 + 2;
+                p.style.width = s + "px";
+                p.style.height = s + "px";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.animationDuration = Math.random() * 15 + 8 + "s";
+                p.style.animationDelay = Math.random() * 12 + "s";
+                container.appendChild(p);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderSite(e.target.value);
+            setTimeout(() => {
+                document.querySelectorAll('.unit-content').forEach(el => el.classList.add('active'));
+                document.querySelectorAll('.toggle-icon').forEach(icon => icon.innerHTML = '<i class="fas fa-chevron-up"></i>');
+            }, 50);
+        });
+
+        window.onload = () => {
+            createParticles();
+            renderSite();
+            setTimeout(() => {
+                [3, 4].forEach(id => toggleUnit(id));
+            }, 200);
+        };
+    </script>
+</body>
+
+</html>

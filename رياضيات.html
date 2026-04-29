@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>الرياضيات | الفصل الدراسي الثاني - جميع الدروس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0b1120 100%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .bg-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.08), transparent 70%);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1));
+            border-bottom: 1px solid #3b82f6;
+        }
+        
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6, #1e3a8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            color: #b0bedb;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px 40px;
+        }
+        
+        .unit {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            overflow: hidden;
+        }
+        
+        .unit-header {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(0, 0, 0, 0.2));
+            padding: 18px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .unit-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .unit-title i {
+            color: #3b82f6;
+        }
+        
+        .unit-badge {
+            background: #3b82f6cc;
+            color: #0a0f1e;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .unit-lessons {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+        
+        .unit-lessons.show {
+            max-height: 8000px;
+        }
+        
+        .lessons-grid {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        
+        .lesson-card {
+            background: #0f172acc;
+            border-radius: 20px;
+            padding: 16px;
+            border-right: 4px solid #3b82f6;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        
+        .lesson-card:hover {
+            background: #1e2a44cc;
+            transform: translateX(-5px);
+        }
+        
+        .lesson-number {
+            background: #3b82f622;
+            color: #60a5fa;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .lesson-desc {
+            font-size: 0.75rem;
+            color: #b0bedb;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.97);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #1a1628, #0f0c1c);
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 40px;
+            border: 1px solid #3b82f6;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            background: #2a2442;
+            padding: 18px 25px;
+            border-bottom: 1px solid #3b82f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 40px 40px 0 0;
+            position: sticky;
+            top: 0;
+        }
+        
+        .modal-header h2 {
+            color: #60a5fa;
+            font-size: 1.2rem;
+        }
+        
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #60a5fa;
+        }
+        
+        .modal-body {
+            padding: 30px;
+            line-height: 1.9;
+        }
+        
+        .modal-body p {
+            margin-bottom: 15px;
+            text-align: justify;
+            font-size: 1rem;
+        }
+        
+        .modal-body h3 {
+            color: #60a5fa;
+            margin: 25px 0 12px;
+            font-size: 1.2rem;
+        }
+        
+        .modal-body h4 {
+            color: #ffb347;
+            margin: 20px 0 10px;
+        }
+        
+        .modal-body ul,
+        .modal-body ol {
+            margin-right: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-body li {
+            margin: 8px 0;
+        }
+        
+        .info-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-right: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .formula {
+            background: #1e2a3e;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 15px 0;
+            direction: ltr;
+            font-size: 1.1rem;
+            font-family: monospace;
+        }
+        
+        .quiz-box {
+            background: #0a0f1e;
+            border-radius: 25px;
+            padding: 25px;
+            margin-top: 35px;
+            border: 1px solid #3b82f6;
+        }
+        
+        .q {
+            background: #1a2740;
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .show-ans {
+            background: #3b82f6;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .ans {
+            display: none;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 15px;
+            margin-top: 10px;
+            border-right: 3px solid #22c55e;
+            font-size: 0.95rem;
+        }
+        
+        .ans.show {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            font-size: 0.8rem;
+            color: #7c8db0;
+        }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.3rem;
+            }
+            .unit-title {
+                font-size: 1rem;
+            }
+            .modal-body {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-effect"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero">
+        <h1>📐 الرياضيات | الفصل الدراسي الثاني (جميع الدروس)</h1>
+        <p>الجبر - الهندسة - المثلثات - المصفوفات - البرمجة الخطية</p>
+    </div>
+
+    <div class="container" id="mathContainer"></div>
+
+    <footer>جميع دروس الرياضيات - إعداد: الأستاذ / عادل محمد أحمد عيارة</footer>
+
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-book"></i> عنوان الدرس</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // جميع دروس الرياضيات (الفصل الدراسي الثاني)
+        // ============================================================
+        const mathData = [
+            // ==================== الوحدة الأولى: المصفوفات ====================
+            {
+                unit: "الوحدة الأولى: المصفوفات",
+                badge: "درس واحد",
+                icon: "fa-table",
+                lessons: [{
+                    number: 1,
+                    title: "المصفوفات",
+                    desc: "تعريف المصفوفة - أنواعها - جمع وطرح المصفوفات - ضرب المصفوفات - محدد المصفوفة - معكوس المصفوفة",
+                    content: `
+                    <h3>📌 تعريف المصفوفة</h3>
+                    <p>المصفوفة هي ترتيب مستطيل من الأعداد أو الرموز، مرتبة في صفوف وأعمدة. يُرمز للمصفوفة عادةً بحرف كبير مثل أ، ب، جـ.</p>
+                    <div class="info-box">📌 مثال: مصفوفة من الرتبة ٢ × ٣ (صفان و٣ أعمدة):<br>
+                    <div class="formula">[ ا   ب   جـ ]<br>[ د   هـ   و ]</div></div>
+                    
+                    <h3>📌 أنواع المصفوفات</h3>
+                    <ul>
+                        <li><strong>المصفوفة المربعة:</strong> عدد صفوفها = عدد أعمدةها (مثل مصفوفة ٢×٢، ٣×٣).</li>
+                        <li><strong>المصفوفة القطرية:</strong> عناصرها صفر باستثناء قطرها الرئيسي.</li>
+                        <li><strong>مصفوفة الوحدة:</strong> مصفوفة قطرية جميع عناصر قطرها الرئيسي = ١، ويُرمز لها بالرمز (و).</li>
+                        <li><strong>المصفوفة الصفرية:</strong> جميع عناصرها أصفار.</li>
+                        <li><strong>المصفوفة المتماثلة:</strong> أ = (أ)ᵀ (أي أنها تساوي منقولها).</li>
+                        <li><strong>المصفوفة شبه المتماثلة:</strong> أ = -(أ)ᵀ.</li>
+                    </ul>
+                    
+                    <h3>📌 عمليات على المصفوفات</h3>
+                    <p><strong>جمع وطرح المصفوفات:</strong> يُجمع أو يُطرح المصفوفات من نفس الرتبة عن طريق جمع أو طرح العناصر المتناظرة.</p>
+                    <div class="formula">[ أ ] + [ ب ] = [ أ + ب ]</div>
+                    <p><strong>ضرب المصفوفات:</strong> يمكن ضرب مصفوفتين أ (م×ن) ، ب (ن×ل) إذا كان عدد أعمدة أ = عدد صفوف ب، ويكون الناتج مصفوفة رتبتها (م×ل).</p>
+                    <div class="formula">(أ ب)ᵀ = بᵀ أᵀ</div>
+                    
+                    <h3>📌 محدد المصفوفة</h3>
+                    <p><strong>محدد مصفوفة ٢×٢:</strong> إذا كانت أ = [أ ب، جـ د]، فإن محدد أ = أ د - ب جـ.</p>
+                    <div class="formula">| أ | = أ د - ب جـ</div>
+                    <p><strong>محدد مصفوفة ٣×٣:</strong> يمكن حسابه باستخدام قاعدة ساروس أو النشر على عناصر صف أو عمود.</p>
+                    
+                    <h3>📌 معكوس المصفوفة</h3>
+                    <p>المعكوس الضربي للمصفوفة أ هو مصفوفة أ⁻¹ تحقق: أ × أ⁻¹ = أ⁻¹ × أ = و (مصفوفة الوحدة).</p>
+                    <p>إذا كانت أ = [أ ب، جـ د] فإن أ⁻¹ = (١/محدد أ) × [د -ب، -جـ أ]، بشرط أن يكون محدد أ ≠ ٠.</p>
+                    <div class="formula">إذا كان |أ| = ٥، فإن أ⁻¹ = (١/٥) × [د -ب، -جـ أ]</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> ما شرط ضرب مصفوفتين؟</p><button class="show-ans" data-ans="إذا كان عدد أعمدة الأولى = عدد صفوف الثانية.">إظهار الإجابة</button><div class="ans"></div></div>
+                        <div class="q"><p><strong>س٢:</strong> ما هو محدد مصفوفة ٢×٢ = [٣ ٤، ٢ ١]؟</p><button class="show-ans" data-ans="(٣×١) - (٤×٢) = ٣ - ٨ = -٥.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }]
+            },
+            // ==================== الوحدة الثانية: المتباينات والبرمجة الخطية ====================
+            {
+                unit: "الوحدة الثانية: المتباينات والبرمجة الخطية",
+                badge: "٤ دروس",
+                icon: "fa-chart-line",
+                lessons: [{
+                    number: 2,
+                    title: "حل المتباينات الخطية بيانياً",
+                    desc: "تمثيل المتباينات الخطية على المستوى الإحداثي",
+                    content: `
+                    <h3>📌 تعريف المتباينة الخطية</h3>
+                    <p>المتباينة الخطية هي علاقة من الشكل: أ س + ب ص &lt; جـ أو أ س + ب ص &gt; جـ أو أ س + ب ص ≤ جـ أو أ س + ب ص ≥ جـ.</p>
+                    
+                    <h3>📌 خطوات حل المتباينة بيانياً</h3>
+                    <ul>
+                        <li>نرسم المستقيم الذي يعبر عن المعادلة أ س + ب ص = جـ.</li>
+                        <li>إذا كانت المتباينة تحتوي على (=) نرسم المستقيم كاملاً، وإذا كانت لا تحتوي على (=) نرسمه متقطعاً.</li>
+                        <li>نختبر نقطة (مثل الأصل) لتحديد أي من نصفي المستوى يحقق المتباينة.</li>
+                        <li>نظلل نصف المستوى الذي يحقق المتباينة.</li>
+                    </ul>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>مثال: حل المتباينة س - ٢ ≤ ٣ بيانياً.</p>
+                    <div class="info-box">نرسم المستقيم س = ٥ (خط متصل لأن المتباينة تحتوي على =)، ثم نختبر نقطة (٠،٠): ٠ ≤ ٥ (صحيحة)، إذاً نظلل الجزء الذي يحتوي على الأصل.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> متى نرسم المستقيم متقطعاً؟</p><button class="show-ans" data-ans="عندما تكون المتباينة &lt; أو &gt; (بدون يساوي).">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 3,
+                    title: "البرمجة الخطية",
+                    desc: "إيجاد القيمة العظمى والصغرى لدالة الهدف",
+                    content: `
+                    <h3>📌 تعريف البرمجة الخطية</h3>
+                    <p>البرمجة الخطية هي أسلوب رياضي يستخدم لإيجاد القيمة العظمى أو الصغرى لدالة خطية (دالة الهدف) تحت مجموعة من القيود الخطية (المتباينات).</p>
+                    
+                    <h3>📌 خطوات حل مسائل البرمجة الخطية</h3>
+                    <ul>
+                        <li>نحدد دالة الهدف (تكون على الصورة: د = أ س + ب ص).</li>
+                        <li>نحدد القيود (المتباينات).</li>
+                        <li>نمثل القيود بيانياً ونحدد منطقة الحل الممكن (مساحة التقاطع).</li>
+                        <li>نوجد رؤوس منطقة الحل الممكن.</li>
+                        <li>نعوض رؤوس منطقة الحل في دالة الهدف ونحدد القيمة العظمى أو الصغرى.</li>
+                    </ul>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>مثال: أوجد القيمة العظمى لدالة الهدف د = ٣س + ٢ص تحت القيود: س ≥ ٠ ، ص ≥ ٠ ، س + ص ≤ ٤ ، س ≤ ٣.</p>
+                    <div class="info-box">الحل: رؤوس منطقة الحل هي (٠،٠) ← د=٠، (٣،٠) ← د=٩، (٣،١) ← د=١١، (٠،٤) ← د=٨. إذاً القيمة العظمى = ١١ عند (٣،١).</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> ما هي خطوات حل مسائل البرمجة الخطية؟</p><button class="show-ans" data-ans="تحديد دالة الهدف، تحديد القيود، تمثيل القيود بيانياً، إيجاد رؤوس منطقة الحل، التعويض في دالة الهدف.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 4,
+                    title: "أنظمة المتباينات الخطية",
+                    desc: "حل أكثر من متباينة معاً بيانياً",
+                    content: `
+                    <h3>📌 تعريف نظام المتباينات الخطية</h3>
+                    <p>نظام المتباينات الخطية هو مجموعة من متباينتين خطيتين أو أكثر، والمطلوب إيجاد المنطقة المشتركة التي تحقق جميع المتباينات معاً.</p>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>حل النظام بيانياً: س ≥ ٠ ، ص ≥ ٠ ، س + ص ≤ ٤ ، ٢س + ص ≤ ٦.</p>
+                    <div class="info-box">نمثل المستقيمات ونجد المنطقة المشتركة (المضلعة المحدبة)، ثم نجد رؤوسها وهي (٠،٠)، (٣،٠)، (٢،٢)، (٠،٤).</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> ما المقصود بمنطقة الحل الممكن؟</p><button class="show-ans" data-ans="المنطقة التي تحقق جميع قيود النظام في وقت واحد.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }]
+            },
+            // ==================== الوحدة الثالثة: الهندسة والمثلثات ====================
+            {
+                unit: "الوحدة الثالثة: الهندسة والمثلثات",
+                badge: "٧ دروس",
+                icon: "fa-shapes",
+                lessons: [{
+                    number: 5,
+                    title: "حل المثلث القائم الزاوية",
+                    desc: "إيجاد أضلاع وزوايا المثلث القائم",
+                    content: `
+                    <h3>📌 أنواع المثلثات</h3>
+                    <ul>
+                        <li><strong>من حيث الأضلاع:</strong> متساوي الأضلاع، متساوي الساقين، مختلف الأضلاع.</li>
+                        <li><strong>من حيث الزوايا:</strong> قائم الزاوية (زاوية ٩٠°)، حاد الزوايا، منفرج الزاوية.</li>
+                    </ul>
+                    
+                    <h3>📌 نظرية فيثاغورس</h3>
+                    <p>في المثلث القائم الزاوية، مربع طول الوتر = مجموع مربعي طولي الضلعين الآخرين.</p>
+                    <div class="formula">(الوتر)² = (الضلع الأول)² + (الضلع الثاني)²</div>
+                    
+                    <h3>📌 النسب المثلثية في المثلث القائم</h3>
+                    <ul>
+                        <li>جا θ = المقابل / الوتر</li>
+                        <li>جتا θ = المجاور / الوتر</li>
+                        <li>ظا θ = المقابل / المجاور</li>
+                    </ul>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>حل المثلث القائم الزاوية في ب إذا كان أ ب = ٦ سم، ب جـ = ٨ سم.</p>
+                    <div class="info-box">الحل: أ جـ = √(٦² + ٨²) = √(٣٦ + ٦٤) = √١٠٠ = ١٠ سم. ثم جا أ = ٨/١٠ = ٠.٨ → أ = ٥٣.١٣°، جـ = ٣٦.٨٧°.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> اكتب نص نظرية فيثاغورس.</p><button class="show-ans" data-ans="مربع الوتر = مجموع مربعي الضلعين الآخرين.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 6,
+                    title: "زوايا الارتفاع والانخفاض",
+                    desc: "تطبيقات على النسب المثلثية",
+                    content: `
+                    <h3>📌 زاوية الارتفاع</h3>
+                    <p>هي الزاوية المحصورة بين خط الأفق والخط الواصل من عين الراصد إلى الجسم عندما يكون الجسم أعلى من الراصد.</p>
+                    
+                    <h3>📌 زاوية الانخفاض</h3>
+                    <p>هي الزاوية المحصورة بين خط الأفق والخط الواصل من عين الراصد إلى الجسم عندما يكون الجسم أسفل من الراصد.</p>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>من قمة برج ارتفاعه ٦٠ متر، وجد أن قياس زاوية انخفاض سيارة في الشارع تساوي ٢٨°. أوجد بعد السيارة عن قاعدة البرج.</p>
+                    <div class="info-box">الحل: ظا ٢٨° = ٦٠ / البعد → البعد = ٦٠ / ظا ٢٨° = ٦٠ / ٠.٥٣١٧ ≈ ١١٢.٨ متر.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> ما الفرق بين زاوية الارتفاع وزاوية الانخفاض؟</p><button class="show-ans" data-ans="زاوية الارتفاع: الجسم أعلى من الراصد، زاوية الانخفاض: الجسم أسفل من الراصد.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 7,
+                    title: "قانون الجيب",
+                    desc: "إيجاد أضلاع وزوايا المثلث باستخدام قانون الجيب",
+                    content: `
+                    <h3>📌 نص قانون الجيب</h3>
+                    <p>في أي مثلث أ ب جـ، حيث أ، ب، جـ هي أطوال أضلاعه المقابلة للزوايا أ، ب، جـ على الترتيب، فإن:</p>
+                    <div class="formula">أ/جا أ = ب/جا ب = جـ/جا جـ</div>
+                    
+                    <h3>📌 استخدامات قانون الجيب</h3>
+                    <ul>
+                        <li>إذا عُلم ضلعان وزاوية مقابلة لأحدهما.</li>
+                        <li>إذا عُلم ضلع وزاويتان.</li>
+                    </ul>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>في المثلث أ ب جـ، إذا كان قياس ∠أ = ٣٠°، قياس ∠ب = ٥٠°، وطول الضلع أ جـ = ١٠ سم، أوجد طول الضلع ب جـ.</p>
+                    <div class="info-box">الحل: ∠جـ = ١٨٠ - (٣٠ + ٥٠) = ١٠٠°. من قانون الجيب: ب جـ/جا أ = أ جـ/جا ب → ب جـ = (١٠ × جا ٣٠°)/جا ٥٠° = (١٠ × ٠.٥)/٠.٧٦٦ ≈ ٦.٥٣ سم.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> اكتب نص قانون الجيب.</p><button class="show-ans" data-ans="أ/جا أ = ب/جا ب = جـ/جا جـ.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 8,
+                    title: "قانون جيب التمام",
+                    desc: "إيجاد أضلاع وزوايا المثلث باستخدام قانون جيب التمام",
+                    content: `
+                    <h3>📌 نص قانون جيب التمام</h3>
+                    <p>في أي مثلث أ ب جـ، حيث أ، ب، جـ هي أطوال أضلاعه المقابلة للزوايا أ، ب، جـ على الترتيب، فإن:</p>
+                    <div class="formula">أ² = ب² + جـ² - ٢ ب جـ جتا أ<br>ب² = أ² + جـ² - ٢ أ جـ جتا ب<br>جـ² = أ² + ب² - ٢ أ ب جتا جـ</div>
+                    
+                    <h3>📌 استخدامات قانون جيب التمام</h3>
+                    <ul>
+                        <li>إذا عُلمت الأضلاع الثلاثة.</li>
+                        <li>إذا عُلم ضلعان والزاوية المحصورة بينهما.</li>
+                    </ul>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>في المثلث أ ب جـ، إذا كان أ ب = ٧ سم، ب جـ = ٥ سم، قياس ∠ب = ٦٠°， أوجد طول أ جـ.</p>
+                    <div class="info-box">الحل: أ جـ² = ٧² + ٥² - ٢ × ٧ × ٥ × جتا ٦٠° = ٤٩ + ٢٥ - ٧٠ × ٠.٥ = ٧٤ - ٣٥ = ٣٩ → أ جـ = √٣٩ ≈ ٦.٢٤ سم.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> متى نستخدم قانون جيب التمام بدلاً من قانون الجيب؟</p><button class="show-ans" data-ans="عند معرفة ضلعين والزاوية المحصورة بينهما، أو معرفة الأضلاع الثلاثة.">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 9,
+                    title: "الدوال المثلثية لضعف الزاوية",
+                    desc: "قوانين ضعف الزاوية",
+                    content: `
+                    <h3>📌 قوانين ضعف الزاوية</h3>
+                    <p>جا ٢θ = ٢ جا θ جتا θ</p>
+                    <div class="formula">جا ٢θ = ٢ جا θ جتا θ</div>
+                    <p>جتا ٢θ = جتا² θ - جا² θ = ٢ جتا² θ - ١ = ١ - ٢ جا² θ</p>
+                    <div class="formula">جتا ٢θ = ١ - ٢ جا² θ</div>
+                    <p>ظا ٢θ = ٢ ظا θ / (١ - ظا² θ)</p>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>إذا كان جا θ = ٣/٥، حيث θ زاوية حادة، أوجد جا ٢θ.</p>
+                    <div class="info-box">الحل: جتا θ = ٤/٥ (من فيثاغورس). إذاً جا ٢θ = ٢ × (٣/٥) × (٤/٥) = ٢٤/٢٥.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> اكتب قانون جا ٢θ.</p><button class="show-ans" data-ans="٢ جا θ جتا θ">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 10,
+                    title: "الدوال المثلثية لمجموع وطرح زاويتين",
+                    desc: "قوانين مجموع وطرح الزوايا",
+                    content: `
+                    <h3>📌 قوانين مجموع زاويتين</h3>
+                    <div class="formula">جا (أ + ب) = جا أ جتا ب + جتا أ جا ب<br>جتا (أ + ب) = جتا أ جتا ب - جا أ جا ب<br>ظا (أ + ب) = (ظا أ + ظا ب)/(١ - ظا أ ظا ب)</div>
+                    
+                    <h3>📌 قوانين طرح زاويتين</h3>
+                    <div class="formula">جا (أ - ب) = جا أ جتا ب - جتا أ جا ب<br>جتا (أ - ب) = جتا أ جتا ب + جا أ جا ب<br>ظا (أ - ب) = (ظا أ - ظا ب)/(١ + ظا أ ظا ب)</div>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>أوجد قيمة جا ٧٥° باستخدام قوانين المجموع.</p>
+                    <div class="info-box">الحل: جا ٧٥° = جا (٤٥° + ٣٠°) = جا ٤٥° جتا ٣٠° + جتا ٤٥° جا ٣٠° = (√٢/٢)(√٣/٢) + (√٢/٢)(١/٢) = √٦/٤ + √٢/٤ = (√٦ + √٢)/٤.</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> اكتب قانون جتا (أ - ب).</p><button class="show-ans" data-ans="جتا أ جتا ب + جا أ جا ب">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 11,
+                    title: "القطاع الدائري",
+                    desc: "مساحة القطاع الدائري وطول القوس",
+                    content: `
+                    <h3>📌 تعريف القطاع الدائري</h3>
+                    <p>القطاع الدائري هو جزء من الدائرة يحده نصفا قطرين وقوس.</p>
+                    
+                    <h3>📌 طول قوس الدائرة</h3>
+                    <div class="formula">ل = θ/٣٦٠ × ٢π نق   (إذا كانت θ بالدرجات)<br>ل = نق θ   (إذا كانت θ بالتقدير الدائري)</div>
+                    
+                    <h3>📌 مساحة القطاع الدائري</h3>
+                    <div class="formula">مساحة القطاع = θ/٣٦٠ × π نق²   (إذا كانت θ بالدرجات)<br>مساحة القطاع = ½ نق² θ   (إذا كانت θ بالتقدير الدائري)</div>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>قطاع دائري نصف قطره ١٠ سم وقياس زاويته ٧٢°. أوجد مساحة القطاع.</p>
+                    <div class="info-box">الحل: مساحة القطاع = ٧٢/٣٦٠ × π × ١٠² = ⅕ × ١٠٠π = ٢٠π سم² ≈ ٦٢.٨ سم².</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> ما قانون مساحة القطاع الدائري إذا كانت الزاوية بالدرجات؟</p><button class="show-ans" data-ans="(θ/٣٦٠) × π نق²">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }, {
+                    number: 12,
+                    title: "القطعة الدائرية",
+                    desc: "مساحة القطعة الدائرية",
+                    content: `
+                    <h3>📌 تعريف القطعة الدائرية</h3>
+                    <p>القطعة الدائرية هي المنطقة المحصورة بين وتر وقوس من الدائرة.</p>
+                    
+                    <h3>📌 مساحة القطعة الدائرية</h3>
+                    <p>مساحة القطعة الدائرية = مساحة القطاع الدائري - مساحة المثلث (إذا كانت القطعة صغرى).</p>
+                    <div class="formula">مساحة القطعة = ½ نق² (θ بالتقدير الدائري) - ½ نق² جا θ</div>
+                    <div class="formula">مساحة القطعة = ½ نق² (θ - جا θ)</div>
+                    
+                    <h3>📌 مثال</h3>
+                    <p>أوجد مساحة قطعة دائرية طول وترها ١٢ سم، ونصف قطر دائرتها ١٠ سم.</p>
+                    <div class="info-box">الحل: نصف الوتر = ٦ سم، جا (θ/٢) = ٦/١٠ = ٠.٦ → θ/٢ = ٣٦.٨٧° → θ = ٧٣.٧٤° = ١.٢٨٧ راديان. مساحة القطعة = ½ × ١٠² × (١.٢٨٧ - جا ٧٣.٧٤°) = ٥٠ × (١.٢٨٧ - ٠.٩٦) = ٥٠ × ٠.٣٢٧ = ١٦.٣٥ سم².</div>
+                    
+                    <div class="quiz-box"><h4>📝 أسئلة الدرس</h4>
+                        <div class="q"><p><strong>س١:</strong> كيف نحسب مساحة القطعة الدائرية الصغرى؟</p><button class="show-ans" data-ans="مساحة القطاع - مساحة المثلث">إظهار الإجابة</button><div class="ans"></div></div>
+                    </div>
+                `
+                }]
+            }
+        ];
+
+        function renderSubject(containerId, data) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let html = '';
+            data.forEach(unit => {
+                html += `
+                <div class="unit">
+                    <div class="unit-header" onclick="toggleUnit(this)">
+                        <div class="unit-title"><i class="fas ${unit.icon}"></i> ${unit.unit}</div>
+                        <div class="unit-badge">${unit.badge}</div>
+                    </div>
+                    <div class="unit-lessons">
+                        <div class="lessons-grid">
+            `;
+                unit.lessons.forEach(lesson => {
+                    html += `
+                    <div class="lesson-card" data-lesson='${JSON.stringify(lesson)}'>
+                        <div class="lesson-number">الدرس ${lesson.number}</div>
+                        <div class="lesson-title">📖 ${lesson.title}</div>
+                        <div class="lesson-desc">${lesson.desc}</div>
+                    </div>
+                `;
+                });
+                html += `</div></div></div>`;
+            });
+            container.innerHTML = html;
+
+            document.querySelectorAll(`#${containerId} .lesson-card`).forEach(card => {
+                card.addEventListener('click', () => {
+                    const lesson = JSON.parse(card.getAttribute('data-lesson'));
+                    openModal(lesson);
+                });
+            });
+        }
+
+        function toggleUnit(header) {
+            const lessons = header.nextElementSibling;
+            lessons.classList.toggle('show');
+        }
+
+        function openModal(lesson) {
+            modalTitle.innerHTML = `<i class="fas fa-book"></i> ${lesson.title}`;
+            modalBody.innerHTML = lesson.content;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            const answerBtns = modalBody.querySelectorAll('.show-ans');
+            answerBtns.forEach(btn => {
+                btn.onclick = function() {
+                    const answerDiv = this.nextElementSibling;
+                    answerDiv.classList.toggle('show');
+                    const ansText = this.getAttribute('data-ans');
+                    if (ansText) answerDiv.innerHTML = ansText;
+                    this.textContent = answerDiv.classList.contains('show') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+                };
+            });
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.width = (Math.random() * 6 + 2) + 'px';
+                p.style.height = p.style.width;
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = Math.random() * 15 + 8 + 's';
+                p.style.animationDelay = Math.random() * 12 + 's';
+                container.appendChild(p);
+            }
+        }
+
+        const modal = document.getElementById('lessonModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const closeModalBtn = document.getElementById('closeModal');
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        renderSubject('mathContainer', mathData);
+        createParticles();
+
+        setTimeout(() => {
+            document.querySelectorAll('.unit-lessons').forEach(el => el.classList.add('show'));
+        }, 300);
+    </script>
+</body>
+
+</html>

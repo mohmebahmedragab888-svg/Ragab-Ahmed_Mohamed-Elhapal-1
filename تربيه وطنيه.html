@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التربية الوطنية | الشباب والتنمية المجتمعية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0b1120 100%);
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        
+        .national-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 40%, rgba(206, 17, 38, 0.1), transparent 70%);
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ce1126, #c09300);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 50px 20px 70px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2));
+            border-bottom: 1px solid rgba(206, 17, 38, 0.4);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ce1126, #c09300, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(206, 17, 38, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #b9c3d4;
+            max-width: 750px;
+            margin: 15px auto 0;
+        }
+        
+        .egypt-icon {
+            font-size: 4rem;
+            animation: pulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px #ce1126);
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+        
+        .search-bar {
+            max-width: 500px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            background: rgba(20, 30, 55, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 1rem;
+            padding-right: 50px;
+            border: 1px solid rgba(206, 17, 38, 0.4);
+            transition: 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: #ce1126;
+            box-shadow: 0 0 12px rgba(206, 17, 38, 0.3);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            color: #ce1126;
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px 40px;
+        }
+        
+        .unit {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(206, 17, 38, 0.3);
+            transition: 0.3s;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px black;
+        }
+        
+        .unit:hover {
+            border-color: #ce1126;
+            transform: translateY(-4px);
+        }
+        
+        .unit-header {
+            background: linear-gradient(135deg, rgba(206, 17, 38, 0.12), rgba(0, 0, 0, 0.2));
+            padding: 22px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(206, 17, 38, 0.2);
+        }
+        
+        .unit-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .unit-title i {
+            color: #ce1126;
+        }
+        
+        .unit-badge {
+            background: #ce1126cc;
+            color: #0a0f1e;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: inline-block;
+        }
+        
+        .toggle-icon {
+            font-size: 1.6rem;
+            transition: 0.3s;
+            color: #ce1126;
+        }
+        
+        .unit-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        
+        .unit-content.active {
+            max-height: 6000px;
+        }
+        
+        .lessons-grid {
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 22px;
+        }
+        
+        .lesson-card {
+            background: #0f172acc;
+            border-radius: 20px;
+            padding: 20px;
+            border-right: 5px solid #ce1126;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+        
+        .lesson-card:hover {
+            background: #1e2a44cc;
+            transform: translateX(-6px);
+        }
+        
+        .lesson-number {
+            background: #ce112622;
+            color: #ff6b6b;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        
+        .lesson-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .lesson-desc {
+            font-size: 0.85rem;
+            color: #b0bedb;
+            line-height: 1.45;
+        }
+        
+        .lesson-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 12px;
+            background: #03071280;
+            border-radius: 16px;
+        }
+        
+        .lesson-details.show {
+            max-height: 3000px;
+            padding: 18px;
+        }
+        
+        .lesson-details p,
+        .lesson-details li {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #d1d9f0;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        .lesson-details strong {
+            color: #ff6b6b;
+        }
+        
+        .quiz-section {
+            background: #0a0f1e;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px solid #ce1126;
+        }
+        
+        .quiz-section h4 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-question {
+            background: #1a2740;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-question p {
+            margin-bottom: 10px;
+        }
+        
+        .show-answer {
+            background: #ce1126;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        
+        .show-answer:hover {
+            background: #a00d1c;
+        }
+        
+        .answer {
+            display: none;
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 12px;
+            border-right: 3px solid #22c55e;
+        }
+        
+        .answer.show {
+            display: block;
+        }
+        
+        .info-box {
+            background: #ce112610;
+            border-right: 4px solid #ce1126;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 12px;
+        }
+        
+        .values-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .value-tag {
+            background: #ce112622;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #ff6b6b;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(206, 17, 38, 0.2);
+            font-size: 0.8rem;
+            color: #7c8db0;
+        }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .unit-title {
+                font-size: 1.2rem;
+            }
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="national-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero">
+        <div class="egypt-icon"><i class="fas fa-flag-checkered"></i></div>
+        <h1>🇪🇬 التربية الوطنية | الشباب والتنمية المجتمعية</h1>
+        <p>الوحدة الأولى: الشباب والتنمية المجتمعية | الوحدة الثانية: رؤية مصر 2030 والمشاركة المجتمعية</p>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="🔎 ابحث عن درس... (مثل: شباب، تنمية مستدامة، رؤية مصر)">
+        </div>
+    </div>
+
+    <div class="container" id="app"></div>
+
+    <footer>
+        <i class="fas fa-landmark"></i> منصة التربية الوطنية | شرح مفصل لجميع الدروس مع أسئلة وإجابات
+    </footer>
+
+    <script>
+        // ==============================================
+        // بيانات التربية الوطنية كاملة (8 دروس) مع أسئلة
+        // ==============================================
+        const curriculum = [{
+            id: 1,
+            title: "الوحدة الأولى: الشباب والتنمية المجتمعية",
+            badge: "4 دروس",
+            icon: "fas fa-users",
+            lessons: [{
+                number: 1,
+                title: "مفهوم الشباب وأهميته",
+                desc: "تعريف الشباب ودورهم في المجتمع",
+                content: `
+                    <strong>🧑‍🎓 تعريف الشباب:</strong><br>
+                    يقصد بمفهوم الشباب عامة: «تلك المرحلة من عمر الفرد التي تتسم بالحيوية والنمو الذهنى، والنفسى، والاجتماعى المتزايد، وفيها يبدأ الفرد يمارس أدواره ومكانته الاجتماعية داخل المجتمع والتي تبدأ من (15 حتى 25 عاماً ) وفقا لما أقرته منظمة الأمم المتحدة.»<br><br>
+                    <strong>⭐ أهمية الشباب في المجتمع:</strong><br>
+                    يُعد الشباب فى كل أمة عمودها الفقرى، وقلبها النابض، ويدها القوية التى تبنى وتحمي، ومخزون طاقتها المتدفق الذى يملؤها حيوية ونشاط، فهم همزة الوصل التى تربط بين الحاضر والمستقبل، ووقود كل حركات التغيير الاجتماعية، بما يتمتعون به من حماس، وذكاء، وقوة، وتطلع دائم إلى كل ما هو جديد، والثورة على التبعية والجمود. زيادة نسبة الشباب فى مجتمع ما تدل على حيوية هذا المجتمع وقدرته على العمل والتنمية.<br><br>
+                    <strong>📊 إحصائية مهمة:</strong><br>
+                    تشكل الفئة العمرية من 15-25 عاماً في مصر نسبة كبيرة من إجمالي السكان، مما يجعل الاستثمار في الشباب أولوية وطنية.<br>
+                    <div class="info-box">💡 الشباب هم ثروة الأمم الحقيقية، والاستثمار في تعليمهم وتدريبهم هو استثمار في مستقبل البلاد.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هو تعريف الشباب وفقاً لمنظمة الأمم المتحدة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> المرحلة العمرية من 15 إلى 25 عاماً.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> لماذا يعتبر الشباب مهمين للمجتمع؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> لأنهم عمود الأمة الفقري، وقلبها النابض، ويدها القوية التي تبني وتحمي.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> ماذا تدل زيادة نسبة الشباب في المجتمع؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تدل على حيوية المجتمع وقدرته على العمل والتنمية.</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "خصائص الشباب",
+                desc: "أهم الصفات التي تميز مرحلة الشباب",
+                content: `
+                    <strong>🔍 خصائص الشباب المميزة:</strong><br><br>
+                    <strong>1. الحيوية والنشاط البدني:</strong> يتمتع الشباب بطاقة بدنية عالية وقدرة على التحمل والعمل لساعات طويلة.<br><br>
+                    <strong>2. الفضول وحب الاستطلاع:</strong> يميل الشباب إلى اكتشاف الجديد والمعرفة، مما يجعلهم أكثر تقبلاً للتغيير والابتكار.<br><br>
+                    <strong>3. الطموح والتطلع للمستقبل:</strong> لدى الشباب أحلام كبيرة وخطط للمستقبل، ويسعون دائماً لتحقيق أهدافهم.<br><br>
+                    <strong>4. القوة والحماس:</strong> يتميز الشباب بالقوة البدنية والحماس العاطفي، مما يدفعهم للمشاركة في الأنشطة المختلفة.<br><br>
+                    <strong>5. حب المغامرة والتحدي:</strong> يميل الشباب إلى خوض التجارب الجديدة وتحدي الصعاب، مما يجعلهم رواداً في مجالات الابتكار وريادة الأعمال.<br><br>
+                    <strong>6. سرعة التعلم والتكيف:</strong> يتمتع الشباب بقدرة عالية على اكتساب المهارات الجديدة والتكيف مع التغيرات التكنولوجية والاجتماعية.<br><br>
+                    <strong>7. الثورة على الجمود والتبعية:</strong> الشباب يرفضون الروتين والتقاليد البالية، ويسعون دائماً إلى التغيير والتطوير.<br>
+                    <div class="info-box">📌 هذه الخصائص تجعل الشباب المحرك الأساسي لعملية التنمية والتغيير في أي مجتمع.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> اذكر ثلاثاً من خصائص الشباب.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الحيوية، الطموح، سرعة التعلم والتكيف، حب المغامرة، الفضول (أي ثلاثة).</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> لماذا يعتبر الشباب أكثر تقبلاً للتغيير؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> لأن لديهم فضول وحب استطلاع، ويسعون دائماً إلى الجديد والابتكار.</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "التنمية المستدامة",
+                desc: "مفهوم التنمية المستدامة وأبعادها",
+                content: `
+                    <strong>🌱 تعريف التنمية المستدامة:</strong><br>
+                    هي التنمية التي تلبي احتياجات الحاضر دون المساس بقدرة الأجيال القادمة على تلبية احتياجاتها الخاصة. وهي مفهوم شامل يدمج بين الأبعاد الاقتصادية والاجتماعية والبيئية.<br><br>
+                    <strong>📊 أبعاد التنمية المستدامة الثلاثة:</strong><br><br>
+                    <strong>1. البعد الاقتصادي:</strong> تحقيق نمو اقتصادي مستدام، توفير فرص عمل لائقة، القضاء على الفقر، تعزيز الابتكار وريادة الأعمال.<br><br>
+                    <strong>2. البعد الاجتماعي:</strong> تحقيق العدالة الاجتماعية، توفير التعليم والرعاية الصحية للجميع، تمكين المرأة والشباب، تحقيق المساواة.<br><br>
+                    <strong>3. البعد البيئي:</strong> حماية الموارد الطبيعية، مواجهة التغير المناخي، الاستخدام المستدام للطاقة والمياه، الحفاظ على التنوع البيولوجي.<br><br>
+                    <strong>🎯 أهداف التنمية المستدامة (SDGs):</strong><br>
+                    أقرت الأمم المتحدة 17 هدفاً للتنمية المستدامة تشمل: القضاء على الفقر، القضاء على الجوع، الصحة الجيدة، التعليم الجيد، المساواة بين الجنسين، المياه النظيفة، الطاقة النظيفة، العمل اللائق، الابتكار والبنية التحتية، الحد من أوجه عدم المساواة، المدن المستدامة، الاستهلاك المسؤول، العمل المناخي، الحياة تحت الماء، الحياة على الأرض، السلام والعدل، الشراكات لتحقيق الأهداف.<br>
+                    <div class="info-box">🌍 التنمية المستدامة ليست رفاهية، بل ضرورة لبقاء البشرية واستمرار الحياة على كوكب الأرض.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي التنمية المستدامة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> التنمية التي تلبي احتياجات الحاضر دون المساس بقدرة الأجيال القادمة.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر أبعاد التنمية المستدامة الثلاثة.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> البعد الاقتصادي، البعد الاجتماعي، البعد البيئي.</div></div>
+                        <div class="quiz-question"><p><strong>س3:</strong> كم عدد أهداف التنمية المستدامة التي أقرتها الأمم المتحدة؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> 17 هدفاً.</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "العمل التطوعي",
+                desc: "أهمية العمل التطوعي في تنمية المجتمع",
+                content: `
+                    <strong>🤝 تعريف العمل التطوعي:</strong><br>
+                    هو تقديم الجهد والوقت والمال والخبرات بشكل مجاني لخدمة المجتمع وتحقيق الخير العام، دون انتظار مقابل مادي. يعكس العمل التطوعي روح المبادرة والمواطنة الإيجابية.<br><br>
+                    <strong>⭐ أهمية العمل التطوعي:</strong><br>
+                    - يعزز روح الانتماء والمواطنة لدى الشباب.<br>
+                    - يساهم في حل المشكلات المجتمعية.<br>
+                    - ينمي المهارات الشخصية والقيادية.<br>
+                    - يخلق روابط اجتماعية قوية.<br>
+                    - يساعد في تحقيق أهداف التنمية المستدامة.<br><br>
+                    <strong>📋 مجالات العمل التطوعي:</strong><br>
+                    - المجال البيئي (زراعة الأشجار، تنظيف الشواطئ).<br>
+                    - المجال التعليمي (محو الأمية، تدريس الأطفال).<br>
+                    - المجال الصحي (التبرع بالدم، التوعية الصحية).<br>
+                    - المجال الاجتماعي (مساعدة الأسر المحتاجة، رعاية المسنين).<br>
+                    - المجال الثقافي (تنظيم الفعاليات، إدارة المكتبات).<br><br>
+                    <strong>🇪🇬 مبادرات تطوعية مصرية:</strong><br>
+                    - "حياة كريمة" لتطوير الريف المصري.<br>
+                    - "شباب يدير شباب" لتمكين الشباب.<br>
+                    - "مبادرة زراعة مليون شجرة".<br>
+                    - "تطوع من أجل مصر".<br>
+                    <div class="info-box">💪 العمل التطوعي هو مدرسة لبناء القادة وصقل الشخصية، وهو واجب وطني وإنساني قبل أن يكون خياراً.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هو العمل التطوعي؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> تقديم الجهد والوقت والمال لخدمة المجتمع دون مقابل مادي.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر ثلاثاً من مبادرات العمل التطوعي في مصر.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> حياة كريمة، شباب يدير شباب، زراعة مليون شجرة، تطوع من أجل مصر.</div></div>
+                    </div>
+                `
+            }]
+        }, {
+            id: 2,
+            title: "الوحدة الثانية: رؤية مصر 2030 والتنمية المجتمعية",
+            badge: "4 دروس",
+            icon: "fas fa-chart-line",
+            lessons: [{
+                number: 1,
+                title: "رؤية مصر 2030",
+                desc: "أهداف ومحاور الرؤية الوطنية",
+                content: `
+                    <strong>🇪🇬 تعريف رؤية مصر 2030:</strong><br>
+                    هي رؤية شاملة ومتسقة تتبناها الدولة المصرية لتحقيق التنمية المستدامة بكافة أبعادها (الاقتصادية، الاجتماعية، البيئية). تهدف إلى الارتقاء بجودة حياة المواطن المصري وتحسين مستوى معيشته في مختلف نواحي الحياة مع مراعاة الاستدامة.<br><br>
+                    <strong>🎯 أهداف رؤية مصر 2030:</strong><br>
+                    - تحقيق نمو اقتصادي مرتفع ومستدام.<br>
+                    - تحقيق العدالة الاجتماعية والشمول المالي.<br>
+                    - الحفاظ على الموارد الطبيعية وحماية البيئة.<br>
+                    - ترسيخ قيم المواطنة والانتماء.<br>
+                    - تعزيز دور مصر إقليمياً ودولياً.<br>
+                    - حوكمة مؤسسات الدولة والمجتمع.<br><br>
+                    <strong>📊 المحاور الرئيسية لتحقيق رؤية مصر 2030:</strong><br>
+                    - <strong>المحور الاقتصادي:</strong> زيادة الاستثمارات، تطوير الصناعة، تعزيز الصادرات، دعم ريادة الأعمال.<br>
+                    - <strong>المحور الاجتماعي:</strong> تحسين جودة التعليم والرعاية الصحية، تمكين المرأة والشباب، توفير السكن اللائق.<br>
+                    - <strong>المحور البيئي:</strong> الاستخدام المستدام للموارد، التحول للطاقة النظيفة، مواجهة التغير المناخي.<br>
+                    - <strong>المحور السياسي:</strong> تعزيز الديمقراطية، حماية حقوق الإنسان، مكافحة الفساد.<br>
+                    <div class="info-box">🏗️ رؤية مصر 2030 هي خريطة الطريق لمصر المستقبل، والشباب هم قاطرة تحقيقها.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي رؤية مصر 2030؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> رؤية شاملة لتحقيق التنمية المستدامة والارتقاء بجودة حياة المواطن المصري.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر المحاور الرئيسية لرؤية مصر 2030.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> المحور الاقتصادي، المحور الاجتماعي، المحور البيئي، المحور السياسي.</div></div>
+                    </div>
+                `
+            }, {
+                number: 2,
+                title: "المشاركة المجتمعية",
+                desc: "أهمية مشاركة المواطنين في التنمية",
+                content: `
+                    <strong>👥 تعريف المشاركة المجتمعية:</strong><br>
+                    هي إشراك المواطنين في عملية صنع القرار والتخطيط والتنفيذ والمتابعة للمشروعات التنموية التي تهم المجتمع. تهدف إلى تعزيز الشفافية والمساءلة ورفع رضا المواطن.<br><br>
+                    <strong>⭐ أهمية المشاركة المجتمعية:</strong><br>
+                    - تعزز الشعور بالملكية والانتماء للمشروعات التنموية.<br>
+                    - تضمن تلبية المشروعات للاحتياجات الحقيقية للمجتمع.<br>
+                    - تقلل الفساد وتحسن كفاءة استخدام الموارد.<br>
+                    - تزيد من قبول المواطنين للسياسات والقرارات.<br>
+                    - تبني الثقة بين الحكومة والمواطنين.<br><br>
+                    <strong>📋 أشكال المشاركة المجتمعية:</strong><br>
+                    - المشاركة في الانتخابات والاستفتاءات.<br>
+                    - المشاركة في الندوات والحوارات المجتمعية.<br>
+                    - تقديم المقترحات والشكاوى للجهات المعنية.<br>
+                    - المشاركة في تنفيذ المشروعات التطوعية.<br>
+                    - العضوية في الجمعيات الأهلية ومجالس الأمناء.<br>
+                    <div class="info-box">🗳️ المواطن الشريك الحقيقي في عملية التنمية، وصوته مسموع ومؤثر.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي المشاركة المجتمعية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> إشراك المواطنين في صنع القرار والتخطيط والتنفيذ للمشروعات التنموية.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر ثلاثاً من أشكال المشاركة المجتمعية.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> الانتخابات، الندوات والحوارات، تقديم المقترحات، التطوع، العضوية في الجمعيات الأهلية.</div></div>
+                    </div>
+                `
+            }, {
+                number: 3,
+                title: "الموازنة التشاركية",
+                desc: "مشاركة المواطنين في إعداد الموازنة",
+                content: `
+                    <strong>💰 تعريف الموازنة التشاركية:</strong><br>
+                    هي آلية ديمقراطية تسمح للمواطنين بالمشاركة المباشرة في تحديد أولويات الإنفاق الحكومي على المستوى المحلي. يقدم المواطنون مقترحاتهم لمشروعات تنموية، ثم يتم التصويت عليها، وتنفذ المشروعات الفائزة.<br><br>
+                    <strong>⭐ أهداف الموازنة التشاركية:</strong><br>
+                    - أن يصبح المواطن شريكاً أصيلاً في عملية التنمية المستدامة.<br>
+                    - تعزيز الشفافية والمساءلة.<br>
+                    - رفع رضا المواطن عن الخدمات العامة.<br>
+                    - تحسين جودة الحياة اليومية للمواطن.<br><br>
+                    <strong>🇪🇬 الموازنة التشاركية في مصر:</strong><br>
+                    بدأ التطبيق التدريجي للمبادرة في محافظتي القاهرة والإسكندرية، ثم تم توسيعها. تم عقد ندوات لطلاب الجامعات (جامعة القاهرة، الجامعة الأمريكية، جامعة الإسكندرية) لنشر الوعي بالموازنة التشاركية.<br><br>
+                    <strong>📋 شروط المشاركة في المبادرة:</strong><br>
+                    - أن يكون المواطن مصري الجنسية.<br>
+                    - ألا يقل عمره عن 18 سنة.<br>
+                    - من أبناء المحافظة.<br>
+                    - المؤهل (متوسط – عالي – دراسات عليا).<br>
+                    - خبرة سنة أو أكثر بالعمل الاجتماعي الميداني.<br>
+                    <div class="info-box">📱 أطلقت وزارة التخطيط تطبيق "شارك 2030" كأول منصة إلكترونية تفاعلية بين المواطن والحكومة.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي الموازنة التشاركية؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> آلية ديمقراطية تسمح للمواطنين بالمشاركة في تحديد أولويات الإنفاق الحكومي.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> ما هو تطبيق "شارك 2030"؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> منصة إلكترونية تفاعلية بين المواطن والحكومة أطلقتها وزارة التخطيط.</div></div>
+                    </div>
+                `
+            }, {
+                number: 4,
+                title: "المفاهيم الأساسية",
+                desc: "القيم والسلوكيات الإيجابية والمهارات",
+                content: `
+                    <strong>📖 المفاهيم المتضمنة بالدرس:</strong><br>
+                    - <strong>الشباب:</strong> مرحلة العمر من 15-25 عاماً، وهي مرحلة الحيوية والنمو والنضج.<br>
+                    - <strong>التنمية المستدامة:</strong> تلبية احتياجات الحاضر دون المساس بقدرة الأجيال القادمة.<br>
+                    - <strong>العمل التطوعي:</strong> تقديم الجهد والوقت لخدمة المجتمع دون مقابل.<br><br>
+                    <strong>💎 القضايا المتضمنة بالدرس:</strong><br>
+                    - العمل التطوعي ودوره في بناء المجتمع.<br>
+                    - المشاركة المجتمعية وأهميتها في التنمية.<br><br>
+                    <strong>❤️ قيم وسلوكيات إيجابية:</strong><br>
+                    <div class="values-box">
+                        <span class="value-tag">🤝 التطوع</span>
+                        <span class="value-tag">🗳️ المشاركة</span>
+                        <span class="value-tag">🇪🇬 الانتماء</span>
+                        <span class="value-tag">🔍 الشفافية</span>
+                        <span class="value-tag">⚖️ المساءلة</span>
+                        <span class="value-tag">🌍 المواطنة</span>
+                        <span class="value-tag">💪 المسؤولية</span>
+                        <span class="value-tag">🤲 التعاون</span>
+                    </div><br>
+                    <strong>🧠 المهارات المستهدفة:</strong><br>
+                    - <strong>التفكير الناقد:</strong> تحليل القضايا والمشكلات بموضوعية.<br>
+                    - <strong>اتخاذ القرار:</strong> اختيار البدائل المناسبة لحل المشكلات.<br>
+                    - <strong>العمل الجماعي:</strong> التعاون مع الآخرين لتحقيق الأهداف المشتركة.<br>
+                    - <strong>التواصل الفعال:</strong> التعبير عن الآراء والأفكار بوضوح.<br>
+                    - <strong>حل المشكلات:</strong> إيجاد حلول إبداعية للتحديات المجتمعية.<br>
+                    <div class="info-box">📌 تنمية هذه المهارات لدى الشباب هي الأساس لبناء مجتمع واعٍ ومشارك وقادر على مواجهة التحديات.</div>
+                    <div class="quiz-section">
+                        <h4>📝 أسئلة على الدرس</h4>
+                        <div class="quiz-question"><p><strong>س1:</strong> ما هي القيم والسلوكيات الإيجابية التي يجب أن يتحلى بها المواطن؟</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> التطوع، المشاركة، الانتماء، الشفافية، المساءلة، المواطنة، المسؤولية، التعاون.</div></div>
+                        <div class="quiz-question"><p><strong>س2:</strong> اذكر ثلاثاً من المهارات المستهدفة.</p><button class="show-answer" onclick="toggleAnswer(this)">إظهار الإجابة</button><div class="answer"><strong>✅ الإجابة:</strong> التفكير الناقد، اتخاذ القرار، العمل الجماعي، التواصل الفعال، حل المشكلات.</div></div>
+                    </div>
+                `
+            }]
+        }];
+
+        function renderSite(filter = "") {
+            const app = document.getElementById('app');
+            let html = "";
+            for (let unit of curriculum) {
+                let lessons = unit.lessons;
+                if (filter) {
+                    lessons = lessons.filter(l => l.title.includes(filter) || l.desc.includes(filter) || l.content.includes(filter));
+                    if (lessons.length === 0) continue;
+                }
+                html += `
+                <div class="unit">
+                    <div class="unit-header" onclick="toggleUnit(${unit.id})">
+                        <div>
+                            <div class="unit-title"><i class="${unit.icon}"></i> ${unit.title}</div>
+                            <div class="unit-badge"><i class="fas fa-book-open"></i> ${unit.badge}</div>
+                        </div>
+                        <div class="toggle-icon" id="icon-${unit.id}"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="unit-content" id="unit-${unit.id}">
+                        <div class="lessons-grid">
+            `;
+                for (let i = 0; i < lessons.length; i++) {
+                    let l = lessons[i];
+                    html += `
+                    <div class="lesson-card" onclick="toggleLesson(${unit.id}, ${i})">
+                        <div class="lesson-number"><i class="fas fa-landmark"></i> الدرس ${l.number}</div>
+                        <div class="lesson-title">📖 ${l.title}</div>
+                        <div class="lesson-desc">${l.desc}</div>
+                        <div class="lesson-details" id="lesson-${unit.id}-${i}">
+                            ${l.content}
+                        </div>
+                    </div>
+                `;
+                }
+                html += `</div></div></div>`;
+            }
+            if (html === "") html = "<div style='text-align:center;padding:40px;'>❌ لا توجد نتائج للبحث. حاول بكلمة أخرى.</div>";
+            app.innerHTML = html;
+        }
+
+        window.toggleUnit = function(id) {
+            const content = document.getElementById(`unit-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            content.classList.toggle('active');
+            icon.innerHTML = content.classList.contains('active') ? '<i class="fas fa-chevron-up"></i>' : '<i class="fas fa-chevron-down"></i>';
+        };
+
+        window.toggleLesson = function(uid, idx) {
+            const el = document.getElementById(`lesson-${uid}-${idx}`);
+            el.classList.toggle('show');
+        };
+
+        window.toggleAnswer = function(btn) {
+            const answerDiv = btn.nextElementSibling;
+            answerDiv.classList.toggle('show');
+            btn.textContent = answerDiv.classList.contains('show') ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+        };
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 70; i++) {
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                let s = Math.random() * 7 + 2;
+                p.style.width = s + "px";
+                p.style.height = s + "px";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.animationDuration = Math.random() * 15 + 8 + "s";
+                p.style.animationDelay = Math.random() * 12 + "s";
+                container.appendChild(p);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderSite(e.target.value);
+            setTimeout(() => {
+                document.querySelectorAll('.unit-content').forEach(el => el.classList.add('active'));
+                document.querySelectorAll('.toggle-icon').forEach(icon => icon.innerHTML = '<i class="fas fa-chevron-up"></i>');
+            }, 50);
+        });
+
+        window.onload = () => {
+            createParticles();
+            renderSite();
+            setTimeout(() => {
+                [1, 2].forEach(id => toggleUnit(id));
+            }, 200);
+        };
+    </script>
+</body>
+
+</html>

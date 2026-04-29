@@ -1,0 +1,683 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ragoob&Elhapal | منصة الدراسة الذكية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root{--bg:#060b18;--card:rgba(255,255,255,.035);--card-h:rgba(255,255,255,.07);--bdr:rgba(255,255,255,.07);--acc:#00ffaa;--acc-d:rgba(0,255,170,.12);--fg:#e8ecf0;--mut:#5e6d82}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden}
+        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:4px}
+        #pCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+        .grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;z-index:0}
+        .blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.1;pointer-events:none;z-index:0}
+        .b1{width:500px;height:500px;background:#00ffaa;top:-120px;right:-100px;animation:bf 12s ease-in-out infinite}
+        .b2{width:400px;height:400px;background:#ff6b6b;bottom:-100px;left:-80px;animation:bf 15s ease-in-out infinite reverse}
+        .b3{width:300px;height:300px;background:#ffd43b;top:50%;left:50%;animation:bf 10s ease-in-out infinite 2s}
+        @keyframes bf{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.1)}66%{transform:translate(-20px,30px) scale(.9)}}
+        .page{display:none;min-height:100vh;position:relative;z-index:1}
+        .page.active{display:flex;flex-direction:column;animation:pi .55s cubic-bezier(.22,1,.36,1)}
+        @keyframes pi{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+        .glow{background:linear-gradient(135deg,#00ffaa,#00ddff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .auth-input{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 18px;color:var(--fg);font-family:'Cairo',sans-serif;font-size:15px;width:100%;transition:.3s;outline:none}
+        .auth-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-d)}
+        .auth-input::placeholder{color:var(--mut)}
+        .btn-main{background:linear-gradient(135deg,#00ffaa,#00cc88);color:#060b18;font-weight:800;font-size:16px;padding:15px 0;border:none;border-radius:14px;cursor:pointer;transition:.3s;font-family:'Cairo',sans-serif;width:100%}
+        .btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(0,255,170,.3)}
+        .btn-main:active{transform:translateY(0)}
+        .top-bar{background:rgba(6,11,24,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:100}
+        .subj-card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:22px;padding:30px 16px 24px;text-align:center;cursor:pointer;transition:.45s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:hidden}
+        .subj-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--c),transparent 70%);opacity:0;transition:.4s;pointer-events:none}
+        .subj-card:hover::after{opacity:.1}
+        .subj-card:hover{transform:translateY(-10px) scale(1.03);border-color:color-mix(in srgb,var(--c) 50%,transparent);box-shadow:0 24px 48px rgba(0,0,0,.3),0 0 40px color-mix(in srgb,var(--c) 15%,transparent)}
+        .subj-card .emoji{font-size:52px;display:block;margin-bottom:14px;transition:.5s;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));animation:ef 4s ease-in-out infinite}
+        .subj-card:hover .emoji{transform:scale(1.25) rotate(-8deg)!important}
+        @keyframes ef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+        .subj-card .s-name{font-size:15px;font-weight:800;margin-bottom:6px;position:relative;z-index:1}
+        .subj-card .s-meta{font-size:11px;color:var(--mut);position:relative;z-index:1}
+        .stagger{opacity:0;transform:translateY(28px)}.stagger.show{animation:su .5s ease forwards}
+        @keyframes su{to{opacity:1;transform:translateY(0)}}
+        .tab-btn{padding:11px 28px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:.3s;border:1px solid transparent;background:transparent;color:var(--mut);font-family:'Cairo',sans-serif}
+        .tab-btn.on{background:var(--acc-d);color:var(--acc);border-color:rgba(0,255,170,.25)}
+        .tab-btn:hover:not(.on){background:rgba(255,255,255,.04);color:var(--fg)}
+        .tab-pane{display:none}.tab-pane.on{display:block;animation:pi .3s ease}
+        .item-card{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:20px 22px;margin-bottom:12px;transition:.3s;cursor:pointer;display:flex;align-items:center;gap:16px}
+        .item-card:hover{border-color:rgba(0,255,170,.25);background:var(--card-h);transform:translateX(-5px)}
+        .item-card .ic-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+        .toast-box{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-120px);background:rgba(10,16,30,.95);backdrop-filter:blur(20px);border-radius:14px;padding:14px 28px;font-family:'Cairo',sans-serif;font-weight:700;z-index:9999;transition:.45s cubic-bezier(.175,.885,.32,1.275);font-size:14px}
+        .toast-box.vis{transform:translateX(-50%) translateY(0)}
+        .toast-box.err{border:1px solid rgba(255,100,100,.3);color:#ff6b6b}
+        .toast-box.ok{border:1px solid rgba(0,255,170,.3);color:var(--acc)}
+        .back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;cursor:pointer;transition:.3s;font-family:'Cairo',sans-serif;background:none;border:none;font-weight:600}
+        .back-btn:hover{color:var(--acc)}
+        .contact-card{background:var(--card);border:1px solid var(--bdr);border-radius:22px;padding:28px;transition:.3s}
+        .contact-card:hover{border-color:var(--acc);box-shadow:0 0 40px rgba(0,255,170,.08)}
+        .class-card{position:relative;width:220px;height:280px;perspective:1000px;cursor:pointer}
+        .class-card-inner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.175,.885,.32,1.275);transform-style:preserve-3d}
+        .class-card:hover .class-card-inner{transform:rotateY(180deg)}
+        .class-front,.class-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--bdr)}
+        .class-front{background:linear-gradient(145deg,rgba(12,20,38,.95),rgba(6,11,24,.98));backdrop-filter:blur(20px)}
+        .class-back{background:linear-gradient(145deg,rgba(0,255,170,.08),rgba(0,204,136,.04));backdrop-filter:blur(20px);transform:rotateY(180deg);border-color:rgba(0,255,170,.2)}
+        .class-label{font-size:56px;font-weight:900;letter-spacing:2px;line-height:1}
+        .class-card::before{content:'';position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from 0deg,transparent,var(--acc),transparent,transparent);opacity:0;transition:.5s;z-index:-1;animation:spin 4s linear infinite}
+        .class-card:hover::before{opacity:.6}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .class-card .ring{position:absolute;inset:8px;border-radius:20px;border:1px solid rgba(0,255,170,.06);pointer-events:none}
+        .loading-screen{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+        .loader-ring{width:80px;height:80px;border-radius:50%;border:3px solid var(--bdr);border-top-color:var(--acc);animation:lr .8s linear infinite}
+        @keyframes lr{to{transform:rotate(360deg)}}
+        .loader-bar{width:200px;height:4px;background:var(--bdr);border-radius:4px;overflow:hidden}
+        .loader-bar-inner{height:100%;width:0;background:linear-gradient(90deg,#00ffaa,#00ddff);border-radius:4px;transition:width 1.8s ease-in-out}
+        @keyframes lp{0%,100%{box-shadow:0 0 20px rgba(0,255,170,.2)}50%{box-shadow:0 0 40px rgba(0,255,170,.45)}}
+        .user-name-badge {
+            background: rgba(0,255,170,0.12);
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--acc);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(0,255,170,0.2);
+            backdrop-filter: blur(4px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 250px;
+        }
+        .user-name-badge i {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .exam-btn-header {
+            background: linear-gradient(135deg, #ffd700, #e6a800);
+            border: none;
+            border-radius: 12px;
+            padding: 8px 18px;
+            color: #0f0f1c;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+        }
+        .exam-btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #ffe066, #f0b800);
+        }
+        /* Modal Styles */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+ backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-bg.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-card {
+            background: #0b1120;
+            border: 1px solid rgba(0,255,170,0.2);
+            border-radius: 32px;
+            width: 90%;
+            max-width: 500px;
+            padding: 28px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            transform: scale(0.95);
+            transition: 0.2s;
+        }
+        .modal-bg.active .modal-card {
+            transform: scale(1);
+        }
+        .profile-info p {
+            background: rgba(0,255,170,0.05);
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            border-right: 3px solid var(--acc);
+        }
+        .activity-log {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        .activity-log div {
+            padding: 8px;
+            border-bottom: 1px solid var(--bdr);
+            color: var(--mut);
+        }
+        @media(max-width:640px){.user-name-badge{max-width:140px;font-size:11px;padding:4px 12px}}
+        @media(max-width:540px){.user-name-badge{display:none}}
+        @media(max-width:640px){.subj-card .emoji{font-size:38px}.subj-card{padding:22px 10px 18px;border-radius:16px}.subj-card .s-name{font-size:13px}.class-card{width:160px;height:210px}.class-label{font-size:40px}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+        iframe.embedded-external {
+            width: 100%;
+            height: 80vh;
+            border: none;
+            border-radius: 24px;
+            background: var(--card);
+            margin-top: 20px;
+        }
+        .back-to-dash {
+            background: rgba(0,255,170,0.1);
+            border: 1px solid rgba(0,255,170,0.3);
+            border-radius: 40px;
+            padding: 8px 24px;
+            font-weight: 700;
+            color: var(--acc);
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-to-dash:hover {
+            background: var(--acc-d);
+            transform: translateX(-5px);
+        }
+        .global-header {
+            background: rgba(6,11,24,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,255,170,0.15);
+            padding: 10px 24px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            font-family: 'Cairo', sans-serif;
+        }
+        .global-header p {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 14px;
+            color: #93a5c2;
+        }
+        .global-header span {
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffaa, #00ddff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0 4px;
+        }
+        .dhikr-bar {
+            background: rgba(0, 255, 170, 0.04);
+            border-bottom: 1px solid rgba(0,255,170,0.1);
+            padding: 8px 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--acc);
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: 0.3px;
+            position: sticky;
+            top: 45px;
+            z-index: 199;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s;
+        }
+        @media(max-width:640px){
+            .global-header p{font-size: 11px;}
+            .dhikr-bar{font-size: 12px; top: 40px;}
+            .exam-btn-header { padding: 5px 12px; font-size: 11px;}
+        }
+        .profile-btn {
+            background: rgba(0,255,170,0.15);
+            border: 1px solid rgba(0,255,170,0.4);
+            border-radius: 10px;
+            padding: 8px 14px;
+            color: var(--acc);
+            font-family: 'Cairo';
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+        .profile-btn:hover {
+            background: var(--acc-d);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="pCanvas"></canvas>
+<div class="grid-bg"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div id="toast" class="toast-box err"></div>
+
+<div class="global-header">
+    <p><i class="fas fa-code-branch" style="margin-left: 6px; opacity:0.7;"></i> <span>Ragoob&amp;Elhapal</span> <i class="fas fa-rocket" style="margin-right: 6px; opacity:0.7;"></i></p>
+</div>
+
+<div id="dhikrBar" class="dhikr-bar">
+    <i class="fas fa-praying-hands" style="margin-left: 8px;"></i>
+    <span id="dhikrText">اللهم صلِّ على سيدنا محمد</span>
+</div>
+
+<!-- صفحة اختيار الفصل -->
+<div id="classPage" class="page active" style="align-items:center;justify-content:center;padding:20px">
+    <div style="text-align:center;margin-bottom:48px">
+        <div style="width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#00ffaa,#00cc88);display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px;animation:lp 3s ease-in-out infinite">
+            <i class="fas fa-graduation-cap" style="color:#060b18"></i>
+        </div>
+        <h1 style="font-size:36px;font-weight:900;margin-bottom:6px">Ragoob<span class="glow">&amp;Elhapal</span></h1>
+        <p style="color:var(--mut);font-size:16px;margin-bottom:4px">منصة الدراسة الذكية</p>
+        <p style="color:var(--mut);font-size:14px">اختر فصلك للبدء</p>
+    </div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center">
+        <div class="class-card" onclick="selectClass('1A')"><div class="ring"></div><div class="class-card-inner"><div class="class-front"><span style="font-size:40px;margin-bottom:12px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))">📚</span><span class="class-label glow">1A</span><span style="font-size:12px;color:var(--mut);margin-top:8px;font-weight:600">الشعبة الأولى</span></div><div class="class-back"><i class="fas fa-arrow-left" style="font-size:24px;color:var(--acc);margin-bottom:12px"></i><span style="font-size:15px;font-weight:800;color:var(--acc)">اضغط للدخول</span><span style="font-size:11px;color:var(--mut);margin-top:4px">فصل 1A</span></div></div></div>
+        <div class="class-card" onclick="selectClass('1B')"><div class="ring"></div><div class="class-card-inner"><div class="class-front"><span style="font-size:40px;margin-bottom:12px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))">📖</span><span class="class-label glow">1B</span><span style="font-size:12px;color:var(--mut);margin-top:8px;font-weight:600">الشعبة الثانية</span></div><div class="class-back"><i class="fas fa-arrow-left" style="font-size:24px;color:var(--acc);margin-bottom:12px"></i><span style="font-size:15px;font-weight:800;color:var(--acc)">اضغط للدخول</span><span style="font-size:11px;color:var(--mut);margin-top:4px">فصل 1B</span></div></div></div>
+        <div class="class-card" onclick="selectClass('1C')"><div class="ring"></div><div class="class-card-inner"><div class="class-front"><span style="font-size:40px;margin-bottom:12px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))">📝</span><span class="class-label glow">1C</span><span style="font-size:12px;color:var(--mut);margin-top:8px;font-weight:600">الشعبة الثالثة</span></div><div class="class-back"><i class="fas fa-arrow-left" style="font-size:24px;color:var(--acc);margin-bottom:12px"></i><span style="font-size:15px;font-weight:800;color:var(--acc)">اضغط للدخول</span><span style="font-size:11px;color:var(--mut);margin-top:4px">فصل 1C</span></div></div></div>
+    </div>
+    <div style="margin-top:60px;text-align:center">
+        <p style="font-size:11px;color:var(--mut);margin-bottom:4px">أعداد</p>
+        <p style="font-size:14px;font-weight:800;letter-spacing:.5px"><span class="glow">Ragab Ahmed</span><span style="color:var(--mut);margin:0 6px">_</span><span class="glow">Mohamed Elhapal</span></p>
+    </div>
+</div>
+
+<!-- صفحة تسجيل الدخول -->
+<div id="authPage" class="page" style="align-items:center;justify-content:center;padding:20px">
+    <div style="background:rgba(10,16,30,.88);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(0,255,170,.12);border-radius:28px;box-shadow:0 0 80px rgba(0,255,170,.04),0 30px 60px rgba(0,0,0,.5);max-width:440px;width:92%;padding:36px 32px 28px">
+        <div style="text-align:center;margin-bottom:8px">
+            <div style="width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#00ffaa,#00cc88);display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:10px;animation:lp 3s ease-in-out infinite"><i class="fas fa-graduation-cap" style="color:#060b18"></i></div>
+            <h1 style="font-size:26px;font-weight:900;margin-bottom:2px">تسجيل <span class="glow">الدخول</span></h1>
+            <p style="color:var(--mut);font-size:13px;margin-bottom:4px">فصل <span id="authClassName" class="glow" style="font-weight:900"></span></p>
+            <p style="color:var(--mut);font-size:12px">أدخل اسمك بالكامل وكلمة المرور</p>
+        </div>
+        <div style="margin-bottom:16px;margin-top:24px">
+            <label style="font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px">الاسم بالكامل</label>
+            <input id="loginName" class="auth-input" type="text" placeholder="أدخل اسمك بالكامل كما هو مسجل" autocomplete="off">
+        </div>
+        <div style="margin-bottom:24px">
+            <label style="font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px">كلمة المرور (CVV)</label>
+            <input id="loginPass" class="auth-input" type="password" placeholder="أدخل كلمة المرور">
+        </div>
+        <button class="btn-main" onclick="handleLogin()">دخول <i class="fas fa-arrow-left" style="margin-right:6px;font-size:13px"></i></button>
+        <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--bdr);text-align:center">
+            <p style="font-size:11px;color:var(--mut);margin-bottom:4px">أعداد</p>
+            <p style="font-size:14px;font-weight:800;letter-spacing:.5px"><span class="glow">Ragab Ahmed</span><span style="color:var(--mut);margin:0 6px">_</span><span class="glow">Mohamed Elhapal</span></p>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة المواد (داشبورد) -->
+<div id="dashPage" class="page">
+    <div class="top-bar">
+        <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#00ffaa,#00cc88);display:flex;align-items:center;justify-content:center"><i class="fas fa-graduation-cap" style="color:#060b18;font-size:17px"></i></div>
+                <div><h2 style="font-size:18px;font-weight:900;line-height:1.2">Ragoob<span class="glow">&amp;Elhapal</span></h2><p style="font-size:10px;color:var(--mut)">فصل <span id="dashClass" style="color:var(--acc);font-weight:800"></span> · مرحباً <span id="dashUser" style="color:var(--acc)"></span></p></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+                <button onclick="openExamsBank()" class="exam-btn-header"><i class="fas fa-dumbbell"></i> التدريبات الذهبية</button>
+                <div id="userNameDisplay" class="user-name-badge"><i class="fas fa-user-astronaut"></i><span id="headerUserName"></span></div>
+                <button onclick="showProfileModal()" class="profile-btn"><i class="fas fa-id-card"></i> حسابي</button>
+                <button onclick="handleLogout()" style="background:rgba(255,100,100,.08);border:1px solid rgba(255,100,100,.15);border-radius:10px;padding:8px 14px;color:#ff6b6b;font-family:'Cairo';font-size:12px;font-weight:600;cursor:pointer;transition:.3s" onmouseover="this.style.background='rgba(255,100,100,.15)'" onmouseout="this.style.background='rgba(255,100,100,.08)'"><i class="fas fa-sign-out-alt" style="margin-left:4px"></i>خروج</button>
+            </div>
+        </div>
+    </div>
+    <main style="flex:1;max-width:1200px;margin:0 auto;width:100%;padding:32px 24px 60px">
+        <div style="text-align:center;margin-bottom:40px">
+            <h2 style="font-size:32px;font-weight:900;margin-bottom:8px">اختر <span class="glow">المادة</span> الدراسية</h2>
+            <p style="color:var(--mut);font-size:15px">دروس متلخصة وتدريبات شاملة لمساعدتك في المذاكرة</p>
+        </div>
+        <div id="subjectsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px"></div>
+    </main>
+    <footer style="text-align:center;padding:24px;border-top:1px solid var(--bdr);background:rgba(6,11,24,.6)">
+        <p style="font-size:13px;font-weight:800;margin-bottom:2px"><span class="glow">Ragab Ahmed</span> <span style="color:var(--mut)">_</span> <span class="glow">Mohamed ELhapal</span></p>
+        <p style="font-size:11px;color:var(--mut)">Ragoob&Elhapal &copy; 2025</p>
+    </footer>
+</div>
+
+<!-- صفحة تفاصيل المادة + iframe للملفات الخارجية -->
+<div id="subjectPage" class="page">
+    <div class="top-bar">
+        <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:16px">
+                <button class="back-btn" onclick="goBackFromSubject()"><i class="fas fa-arrow-right"></i> رجوع</button>
+                <div style="display:flex;align-items:center;gap:10px"><span id="subjEmoji" style="font-size:26px"></span><h2 id="subjTitle" style="font-size:20px;font-weight:900"></h2></div>
+            </div>
+            <div id="subjectUserNameDisplay" class="user-name-badge" style="padding:4px 14px">
+                <i class="fas fa-user-astronaut"></i>
+                <span id="subjectHeaderUserName"></span>
+            </div>
+        </div>
+    </div>
+    <main style="flex:1;max-width:1000px;margin:0 auto;width:100%;padding:32px 24px 60px">
+        <div id="subjectDynamicContent"></div>
+    </main>
+    <footer style="text-align:center;padding:20px;border-top:1px solid var(--bdr);background:rgba(6,11,24,.6)">
+        <p style="font-size:13px;font-weight:800"><span class="glow">Ragab Ahmed</span> <span style="color:var(--mut)">_</span> <span class="glow">Mohamed ELhapal</span></p>
+    </footer>
+</div>
+
+<!-- صفحة التواصل -->
+<div id="contactPage" class="page">
+    <div class="top-bar">
+        <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:16px">
+                <button class="back-btn" onclick="showPage('dashPage')"><i class="fas fa-arrow-right"></i> رجوع</button>
+                <h2 style="font-size:20px;font-weight:900">تواصل <span class="glow">معنا</span></h2>
+            </div>
+            <div class="user-name-badge" style="padding:4px 14px">
+                <i class="fas fa-user-astronaut"></i>
+                <span id="contactHeaderUserName"></span>
+            </div>
+        </div>
+    </div>
+    <main style="flex:1;max-width:600px;margin:0 auto;width:100%;padding:40px 24px 60px">
+        <div style="text-align:center;margin-bottom:36px">
+            <p style="color:var(--mut);font-size:15px;margin-bottom:4px">لو محتاج مساعدة أو عندك استفسار</p>
+            <p style="font-size:13px;color:var(--mut)">تواصل معانا مباشرة وهنرد عليك في أسرع وقت</p>
+        </div>
+        <div class="contact-card" style="margin-bottom:18px">
+            <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#00ffaa,#00cc88);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-user" style="color:#060b18"></i></div>
+                <div><h3 style="font-size:18px;font-weight:900;margin-bottom:2px">Ragab Ahmed</h3><p style="color:var(--mut);font-size:13px">مؤسس المنصة</p></div>
+            </div>
+            <div style="margin-top:16px;display:flex;align-items:center;gap:12px;background:rgba(0,255,170,.06);border:1px solid rgba(0,255,170,.12);border-radius:12px;padding:14px 18px">
+                <i class="fas fa-phone" style="color:var(--acc);font-size:18px"></i>
+                <div><p style="font-size:12px;color:var(--mut)">رقم الهاتف</p><p style="font-size:18px;font-weight:800;letter-spacing:1px;direction:ltr">01018060641</p></div>
+            </div>
+            <a href="https://wa.me/201018060641" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:14px;padding:12px;border-radius:12px;text-decoration:none;transition:.3s;font-family:'Cairo'" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 25px rgba(37,211,102,.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><i class="fab fa-whatsapp" style="font-size:20px"></i> تواصل واتساب</a>
+        </div>
+        <div class="contact-card">
+            <div style="display:flex;align-items:center;gap:16px">
+                <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#ff6b6b,#ee5a24);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0"><i class="fas fa-user" style="color:#fff"></i></div>
+                <div><h3 style="font-size:18px;font-weight:900;margin-bottom:2px">Mohamed ELhapal</h3><p style="color:var(--mut);font-size:13px">مؤسس المنصة</p></div>
+            </div>
+            <div style="margin-top:16px;display:flex;align-items:center;gap:12px;background:rgba(255,107,107,.06);border:1px solid rgba(255,107,107,.12);border-radius:12px;padding:14px 18px">
+                <i class="fas fa-phone" style="color:#ff6b6b;font-size:18px"></i>
+                <div><p style="font-size:12px;color:var(--mut)">رقم الهاتف</p><p style="font-size:18px;font-weight:800;letter-spacing:1px;direction:ltr">01275781989</p></div>
+            </div>
+            <a href="https://wa.me/201275781989" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-weight:800;font-size:14px;padding:12px;border-radius:12px;text-decoration:none;transition:.3s;font-family:'Cairo'" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 25px rgba(37,211,102,.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''"><i class="fab fa-whatsapp" style="font-size:20px"></i> تواصل واتساب</a>
+        </div>
+    </main>
+    <footer style="text-align:center;padding:20px;border-top:1px solid var(--bdr);background:rgba(6,11,24,.6)">
+        <p style="font-size:13px;font-weight:800"><span class="glow">Ragab Ahmed</span> <span style="color:var(--mut)">_</span> <span class="glow">Mohamed ELhapal</span></p>
+    </footer>
+</div>
+
+<!-- صفحة بنك الأسئلة (المحتوى المدمج من Ex.html) -->
+<div id="examsBankPage" class="page" style="background: linear-gradient(145deg, #0b0b1a 0%, #101624 100%);">
+    <div style="position:sticky; top:0; z-index:110; background: rgba(6,11,24,0.95); backdrop-filter:blur(16px); padding:12px 24px; border-bottom:1px solid rgba(230,177,62,0.3); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <button class="back-btn" onclick="closeExamsBank()" style="color:#e6b13e;"><i class="fas fa-arrow-right"></i> العودة إلى المواد</button>
+        <div style="font-weight:800; background:linear-gradient(135deg,#f3c26b,#ffdd99); -webkit-background-clip:text; background-clip:text; color:transparent;"><i class="fas fa-database"></i> بنك الأسئلة الذهبي (600+ سؤال)</div>
+        <div class="user-name-badge" style="padding:4px 14px;"><i class="fas fa-user-astronaut"></i><span id="examHeaderUserName"></span></div>
+    </div>
+    <div id="examsBankContent" style="padding:20px; min-height:90vh;"></div>
+</div>
+
+<!-- Modal الحساب الشخصي -->
+<div id="profileModal" class="modal-bg" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3 style="font-size:22px; font-weight:800;"><i class="fas fa-user-circle glow"></i> حسابي الشخصي</h3>
+            <button onclick="closeProfileModal()" style="background:none; border:none; color:var(--mut); font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <div class="profile-info">
+            <p><span>👤 الاسم بالكامل:</span> <strong id="profileName"></strong></p>
+            <p><span>🔑 كلمة المرور (CVV):</span> <strong id="profilePass"></strong></p>
+            <p><span>🕒 الساعة الآن:</span> <strong id="profileTime"></strong></p>
+            <div style="margin-top:16px;">
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;"><i class="fas fa-history glow"></i> <span style="font-weight:700;">سجل النشاطات (آخر 5 حركات)</span></div>
+                <div id="activityLogs" class="activity-log"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// قاعدة البيانات 62 طالب
+const cvvUsers = [
+    { name: "ابراهيم بسام احمد محمد الوكيل", pass: "94827", cls: "1A" }, { name: "احمد اسماعیل احمد محمد اسماعیل حسب الله زيد", pass: "10536", cls: "1A" }, { name: "احمد جلال رشاد خليل بدوى", pass: "72194", cls: "1A" }, { name: "احمد حماده مصطفى عبد اللطيف مصطفى", pass: "72195", cls: "1A" }, { name: "احمد عبدالقادر عبدالعزيز عبدالبديع البرشلي", pass: "94432", cls: "1A" }, { name: "احمد محمد احمد بيومى ابويمن", pass: "72194", cls: "1A" }, { name: "احمد محمد احمد عيسى سليمان", pass: "65930", cls: "1A" }, { name: "احمد محمد احمد مصطفى عبد العال", pass: "29187", cls: "1A" }, { name: "احمد محمد عبد الوارث محمد ابوالمحاسن الشورة", pass: "39163", cls: "1A" }, { name: "احمد هانی محمد ابوالمعارف ابوالعمايم", pass: "20833", cls: "1A" }, { name: "بدر فكرى عبدالحميد عبدالغنى الضبع", pass: "68404", cls: "1A" }, { name: "حازم كمال كمال عبد المعطى زغلول", pass: "72195", cls: "1A" }, { name: "حسن رضا حسن حسن فياض", pass: "33610", cls: "1A" }, { name: "حسن محمد احمد فتحى عطا", pass: "75136", cls: "1A" }, { name: "خالد همام عطيه حسن محمد القيعي", pass: "36797", cls: "1A" }, { name: "Admin1", pass: "132010", cls: "1A" }, { name: "رجب رمضان مصطفى رمضان شاهين", pass: "10536", cls: "1A" }, { name: "رضا احمد السيد ابراهيم الفارة", pass: "70538", cls: "1A" }, { name: "سيف محمد عبدالفتاح محمد المزين", pass: "72194", cls: "1A" }, { name: "صلاح عاصم صلاح عبدالعاطي عطا", pass: "61392", cls: "1A" }, { name: "احمد حسن السيد حنوره", pass: "94827", cls: "1A" },
+    { name: "ضياء محمود محمد عوض موسى", pass: "45781", cls: "1B" }, { name: "عبدالرؤوف السيد سيداحمد احمد النماس", pass: "12345", cls: "1B" }, { name: "عبدالسلام محمود على عبدالمجيد فياض", pass: "68902", cls: "1B" }, { name: "عبدالفتاح زغلول احمد عبدالعظيم فياض", pass: "31415", cls: "1B" }, { name: "عبدالمنعم احمد عبدالمنعم احمد فياض", pass: "98765", cls: "1B" }, { name: "على ابراهيم على محمد فياض", pass: "24680", cls: "1B" }, { name: "على امير على زين الدين البرلسى", pass: "13579", cls: "1B" }, { name: "على شريف عبدالعزيز خليل ابوطاحون", pass: "75319", cls: "1B" }, { name: "عمر شعبان على البدرى قنديل", pass: "86420", cls: "1B" }, { name: "عمر سامح محمد حامد عماره", pass: "02947", cls: "1B" }, { name: "كمال امير جمال عبد العال فياض", pass: "51038", cls: "1B" }, { name: "مازن محمد عطيه محمد عبدالعزيز شعبان", pass: "40723", cls: "1B" }, { name: "محمد احمد السيد محمد عبدالعال", pass: "92106", cls: "1B" }, { name: "محمد احمد على محمد فراره", pass: "63518", cls: "1B" }, { name: "محمد ايمن اسماعيل ابراهيم عرب", pass: "19827", cls: "1B" }, { name: "محمد رضا فتحى محمد بدر الدين اندحو", pass: "37409", cls: "1B" }, { name: "محمد سامى طريف عبدالحميد طريف", pass: "80293", cls: "1B" }, { name: "محمد سعيد المعطى شبل قنديل", pass: "56140", cls: "1B" }, { name: "Admin2", pass: "1512009", cls: "1B" },
+    { name: "محمد صفوت إبراهيم حسن الديهى", pass: "98274", cls: "1C" }, { name: "محمد طلعت عبدالفتاح محمود الخلوانی", pass: "15367", cls: "1C" }, { name: "محمد عادل عبدالستار محمد مدكور", pass: "98332", cls: "1C" }, { name: "محمد عبدالرحمن محمد شمخ محمد حسن", pass: "15429", cls: "1C" }, { name: "محمد عبدالعزیز احمد عبدالعزیز العشری", pass: "72464", cls: "1C" }, { name: "محمد علاء احمد الصاوى محمد عامر", pass: "81679", cls: "1C" }, { name: "محمد فريد شوقى محروس السعدنى", pass: "34336", cls: "1C" }, { name: "محمد محمود طريف عبدالحميد طريف", pass: "16896", cls: "1C" }, { name: "محمد مصطفى محمد عبدربه نوفل", pass: "11664", cls: "1C" }, { name: "محمد يوسف على عبدالباسط النجار", pass: "85259", cls: "1C" }, { name: "محمود اسامه سليمان احمد النماس", pass: "88067", cls: "1C" }, { name: "محمود جمال على عبدالمجيد فياض", pass: "32964", cls: "1C" }, { name: "محمود علاء محمد احمد جادو السقا", pass: "95843", cls: "1C" }, { name: "مختار إبراهيم مختار عبدالعزيز الديهى", pass: "96377", cls: "1C" }, { name: "مصطفى احمد محمد محمد عامر", pass: "60091", cls: "1C" }, { name: "معاذ سعيد السيد حسن احمد نمله", pass: "32664", cls: "1C" }, { name: "هانی جورج فرنسيس جرجس عبدالمسيح", pass: "87923", cls: "1C" }, { name: "ياسين احمد سعيد إبراهيم عنبر", pass: "61306", cls: "1C" }, { name: "يوسف عبدالعزيز عبدالمنعم سليمان محمد خطاب", pass: "99676", cls: "1C" }, { name: "يوسف محمد عبدالعزيز عبدالعزيز محمد حسن", pass: "44498", cls: "1C" }, { name: "يوسف محمد يمنى حسين ابراهيم يمنى", pass: "86642", cls: "1C" }, { name: "اشرف سعيد حسن السيد مشعل", pass: "80121", cls: "1C" }
+];
+
+let selectedClass = '';
+let currentUser = '';
+let currentExternalSubject = null;
+
+// سجل النشاطات
+let userActivityLog = []; // مقيد بـ 5
+
+function addActivity(action) {
+    if(!currentUser) return;
+    const timestamp = new Date().toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' ' + new Date().toLocaleDateString();
+    userActivityLog.unshift(`${timestamp} - ${action}`);
+    if(userActivityLog.length > 5) userActivityLog.pop();
+    localStorage.setItem(`activity_${currentUser}`, JSON.stringify(userActivityLog));
+}
+function loadActivity() {
+    if(!currentUser) return;
+    const saved = localStorage.getItem(`activity_${currentUser}`);
+    if(saved) userActivityLog = JSON.parse(saved);
+    else userActivityLog = [];
+}
+function saveSession() { localStorage.setItem('ragoob_user', currentUser); localStorage.setItem('ragoob_class', selectedClass); addActivity("✅ تسجيل الدخول"); }
+function loadSession() {
+    const savedUser = localStorage.getItem('ragoob_user');
+    const savedClass = localStorage.getItem('ragoob_class');
+    if (savedUser && savedClass && cvvUsers.some(u => u.name === savedUser && u.cls === savedClass)) {
+        currentUser = savedUser; selectedClass = savedClass;
+        loadActivity();
+        document.getElementById('dashUser').textContent = currentUser;
+        document.getElementById('dashClass').textContent = selectedClass;
+        updateAllUserNames();
+        showPage('dashPage');
+        return true;
+    }
+    return false;
+}
+function updateAllUserNames() {
+    if (!currentUser) return;
+    let displayName = currentUser.length > 18 ? currentUser.substring(0,16)+'...' : currentUser;
+    ['headerUserName','subjectHeaderUserName','contactHeaderUserName','examHeaderUserName'].forEach(id => { let el = document.getElementById(id); if(el) el.textContent = displayName; });
+}
+function selectClass(cls) { selectedClass = cls; showLoading(() => { document.getElementById('authClassName').textContent = cls; document.getElementById('loginName').value = ''; document.getElementById('loginPass').value = ''; showPage('authPage'); setTimeout(() => document.getElementById('loginName').focus(), 300); }); }
+function showLoading(cb) { const s = document.createElement('div'); s.className = 'loading-screen'; s.innerHTML = '<div class="loader-ring"></div><p style="font-size:18px;font-weight:800">جاري تحميل فصل ' + selectedClass + ' ...</p><div class="loader-bar"><div class="loader-bar-inner" id="lbar"></div></div>'; document.body.appendChild(s); requestAnimationFrame(() => requestAnimationFrame(() => { document.getElementById('lbar').style.width = '100%'; })); setTimeout(() => { s.style.opacity = '0'; s.style.transition = 'opacity .4s'; setTimeout(() => { s.remove(); cb(); }, 400); }, 2000); }
+function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); if (id === 'dashPage') { setTimeout(animateCards, 100); updateAllUserNames(); } else if(id === 'subjectPage' && currentExternalSubject) { renderExternalSubject(currentExternalSubject); } updateAllUserNames(); }
+function handleLogin() { const name = document.getElementById('loginName').value.trim(); const pass = document.getElementById('loginPass').value.trim(); if (!name || !pass) return showToast('يرجى ملء جميع الحقول', 'err'); const found = cvvUsers.find(u => u.name === name && u.pass === pass && u.cls === selectedClass); if (found) { currentUser = name; loadActivity(); addActivity("🔐 تسجيل الدخول بنجاح عبر بوابة الفصل"); document.getElementById('dashUser').textContent = name; document.getElementById('dashClass').textContent = selectedClass; updateAllUserNames(); saveSession(); showToast('تم تسجيل الدخول بنجاح - مرحباً ' + name.split(' ')[0], 'ok'); setTimeout(() => showPage('dashPage'), 500); } else { showToast('الاسم أو كلمة المرور غير صحيحة', 'err'); } }
+function handleLogout() { if(currentUser) addActivity("🚪 تسجيل الخروج"); currentUser = ''; selectedClass = ''; currentExternalSubject = null; localStorage.removeItem('ragoob_user'); localStorage.removeItem('ragoob_class'); showPage('classPage'); }
+function showToast(msg, type) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast-box ' + type; setTimeout(() => t.classList.add('vis'), 10); setTimeout(() => t.classList.remove('vis'), 2800); }
+
+// Modal الشخصي
+function showProfileModal() {
+    if(!currentUser) { showToast("يجب تسجيل الدخول أولاً",'err'); return; }
+    const userData = cvvUsers.find(u => u.name === currentUser);
+    if(!userData) return;
+    document.getElementById('profileName').innerText = userData.name;
+    document.getElementById('profilePass').innerText = userData.pass;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('ar-EG') + " - " + now.toLocaleDateString('ar-EG');
+    document.getElementById('profileTime').innerText = timeStr;
+    const logsDiv = document.getElementById('activityLogs');
+    if(userActivityLog.length === 0) logsDiv.innerHTML = "<div style='color:#5e6d82;'>لا توجد حركات مسجلة حتى الآن</div>";
+    else {
+        logsDiv.innerHTML = userActivityLog.map(log => `<div><i class="fas fa-clock" style="font-size:10px; margin-left:6px;"></i> ${log}</div>`).join('');
+    }
+    document.getElementById('profileModal').classList.add('active');
+}
+function closeProfileModal() {
+    document.getElementById('profileModal').classList.remove('active');
+}
+
+// المواد
+const subjects = [
+   { id:"arabic",name:"اللغه العربيه",emoji:"👑",color:"#fcc419", externalLink: "عربي.html", lessons:[], exercises:[] },
+   { id:"arabic",name:" التربيه الدينيه",emoji:"🕌",color:"#fcc419", externalLink: "دين.html.", lessons:[], exercises:[] },
+    { id:"national",name:"التربية الوطنية",emoji:"🧧",color:"#fcc419", externalLink: "تربيه وطنيه.html", lessons:[], exercises:[] },
+    { id:"chemistry",name:"الكيمياء",emoji:"🥼",color:"#fcc419", externalLink: "cam.html", lessons:[], exercises:[] },
+    { id:"chemistry",name:"الرياضيات",emoji:"📐",color:"#fcc419", externalLink: "رياضيات.html", lessons:[], exercises:[] },
+   { id:"english",name:"English",emoji:"🧿",color:"#fcc419", externalLink: "English.html", lessons:[], exercises:[] },
+    { id:"renewable",name:"الطاقة المتجددة",emoji:"⚡",color:"#fcc419", externalLink: "PV.html", lessons:[], exercises:[] },
+    { id:"gas",name:"الغاز الطبيعي",emoji:"🔥",color:"#ff8787", externalLink: "gas.html", lessons:[], exercises:[] },
+    { id:"safety",name:"صحه وسلامه مهنيه ",emoji:"🛡️",color:"#ff8787", externalLink: "سلامه .html ", lessons:[], exercises:[] },
+   
+];
+function buildSubjectsGrid(){ const g=document.getElementById('subjectsGrid');g.innerHTML=''; subjects.forEach((s,i)=>{ const c=document.createElement('div');c.className='subj-card stagger';c.style.setProperty('--c',s.color);c.style.animationDelay=i*.06+'s'; let metaText = s.externalLink ? '📄 عرض المحتوى المتكامل' : (s.lessons.length + ' دروس · ' + s.exercises.length + ' تدريب'); c.innerHTML='<span class="emoji" style="animation-delay:'+i*.3+'s">'+s.emoji+'</span><p class="s-name">'+s.name+'</p><p class="s-meta">'+metaText+'</p>'; c.onclick=function(){ openSubject(s); addActivity(`📖 فتح مادة: ${s.name}`); }; g.appendChild(c); }); }
+function renderExternalSubject(subj) { const container = document.getElementById('subjectDynamicContent'); container.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;"><div><span style="font-size:48px; margin-left:12px;">${subj.emoji}</span><span style="font-size:28px; font-weight:900; background: linear-gradient(135deg,${subj.color},#fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">${subj.name}</span></div><button class="back-to-dash" onclick="goBackFromSubject()"><i class="fas fa-arrow-right"></i> العودة إلى المواد</button></div><div style="background:var(--card); border-radius:28px; padding:12px; border:1px solid var(--bdr);"><iframe src="${subj.externalLink}" class="embedded-external" title="${subj.name}" style="width:100%; height:75vh; border-radius:20px;" allowfullscreen></iframe></div>`; document.getElementById('subjEmoji').textContent = subj.emoji; document.getElementById('subjTitle').textContent = subj.name; document.getElementById('subjTitle').style.color = subj.color; }
+function openSubject(s){ if (s.externalLink) { currentExternalSubject = s; renderExternalSubject(s); showPage('subjectPage'); } else { currentExternalSubject = null; document.getElementById('subjEmoji').textContent=s.emoji; document.getElementById('subjTitle').textContent=s.name; document.getElementById('subjTitle').style.color=s.color; const container = document.getElementById('subjectDynamicContent'); container.innerHTML = `<div style="display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap;"><button class="tab-btn on" onclick="switchTab('lessons',this)"><i class="fas fa-book-open" style="margin-left:6px"></i>دروس متلخصة</button><button class="tab-btn" onclick="switchTab('exercises',this)"><i class="fas fa-pen-to-square" style="margin-left:6px"></i>تدريبات</button></div><div id="lessonsPane" class="tab-pane on"></div><div id="exercisesPane" class="tab-pane"></div>`; let lp=document.getElementById('lessonsPane'); lp.innerHTML='<h3 style="font-size:18px;font-weight:800;margin-bottom:16px;color:'+s.color+'"><i class="fas fa-book-open" style="margin-left:8px"></i>الدروس المتلخصة</h3>'; s.lessons.forEach((l,i)=>{lp.innerHTML+='<div class="item-card stagger" style="animation-delay:'+i*.08+'s"><div class="ic-icon" style="background:'+s.color+'15;color:'+s.color+'"><i class="fas '+l.icon+'"></i></div><div style="flex:1"><p style="font-weight:700;font-size:15px;margin-bottom:2px">'+l.title+'</p><p style="color:var(--mut);font-size:12px">'+l.desc+'</p></div><i class="fas fa-chevron-left" style="color:var(--mut);font-size:12px"></i></div>';}); let ep=document.getElementById('exercisesPane'); ep.innerHTML='<h3 style="font-size:18px;font-weight:800;margin-bottom:16px;color:'+s.color+'"><i class="fas fa-pen-to-square" style="margin-left:8px"></i>التدريبات</h3>'; s.exercises.forEach((e,i)=>{ep.innerHTML+='<div class="item-card stagger" style="animation-delay:'+i*.08+'s"><div class="ic-icon" style="background:'+s.color+'15;color:'+s.color+'"><i class="fas '+e.icon+'"></i></div><div style="flex:1"><p style="font-weight:700;font-size:15px;margin-bottom:2px">'+e.title+'</p><p style="color:var(--mut);font-size:12px">'+e.q+'</p></div><span style="background:'+s.color+'18;color:'+s.color+';padding:4px 12px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap">ابدأ</span></div>';}); document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on')); let btns = document.querySelectorAll('#subjectDynamicContent .tab-btn'); if(btns[0]) btns[0].classList.add('on'); showPage('subjectPage'); setTimeout(()=>{document.querySelectorAll('#subjectDynamicContent .stagger').forEach((e,i)=>{setTimeout(()=>e.classList.add('show'),i*80);});},100); } }
+function switchTab(tab,btn){ document.querySelectorAll('#subjectDynamicContent .tab-btn').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); let lpane=document.getElementById('lessonsPane'), epane=document.getElementById('exercisesPane'); if(lpane && epane){ lpane.classList.toggle('on',tab==='lessons'); epane.classList.toggle('on',tab==='exercises'); let p = tab==='lessons'?lpane:epane; p.querySelectorAll('.stagger').forEach(e=>e.classList.remove('show')); setTimeout(()=>{p.querySelectorAll('.stagger').forEach((e,i)=>{setTimeout(()=>e.classList.add('show'),i*80);});},50); } }
+function goBackFromSubject() { if(currentExternalSubject) { currentExternalSubject = null; } showPage('dashPage'); }
+function animateCards(){document.querySelectorAll('#subjectsGrid .stagger').forEach((e,i)=>{setTimeout(()=>e.classList.add('show'),i*60);});}
+buildSubjectsGrid();
+
+// دالة فتح بنك الأسئلة المدمج من Ex.html
+function openExamsBank() {
+    if(!currentUser) { showToast('يجب تسجيل الدخول أولاً', 'err'); return; }
+    addActivity("🏋️ فتح التدريبات الذهبية (بنك الأسئلة)");
+    const bankContainer = document.getElementById('examsBankContent');
+    bankContainer.innerHTML = `
+        <style>
+            .exam-subjects-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; margin-bottom:45px; }
+            .exam-subject-card { background:rgba(20,27,45,0.85); backdrop-filter:blur(10px); border-radius:2rem; padding:1rem 2rem; display:flex; align-items:center; gap:14px; cursor:pointer; transition:0.2s; border:1px solid rgba(230,177,62,0.3); box-shadow:0 10px 20px -8px rgba(0,0,0,0.3); }
+            .exam-subject-card i { font-size:2rem; }
+            .exam-subject-card span { font-weight:700; font-size:1.2rem; }
+            .exam-subject-card.active { background:linear-gradient(135deg,#e6b13e,#c48f2c); color:#0f0f1c; border-color:#ffdfa5; }
+            .exam-subject-card:hover { transform:translateY(-5px); background:rgba(40,50,80,0.9); border-color:#e6b13e; }
+            .exam-questions-panel { background:rgba(10,14,23,0.7); backdrop-filter:blur(8px); border-radius:2rem; padding:1.8rem; border:1px solid rgba(230,177,62,0.25); }
+            .exam-stats-badge { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:2rem; border-bottom:1px solid rgba(230,177,62,0.3); padding-bottom:12px; }
+            .exam-counter { background:#1e2a3e; padding:6px 18px; border-radius:40px; font-size:0.85rem; font-weight:600; }
+            .exam-search-box { position:relative; width:280px; }
+            .exam-search-box input { width:100%; padding:8px 16px 8px 38px; border-radius:60px; border:none; background:#1a1f2e; color:white; border:1px solid #e6b13e60; }
+            .exam-search-box i { position:absolute; right:12px; top:10px; color:#e6b13e; }
+            .exam-questions-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:28px; }
+            .exam-question-card { background:#0f1627e6; border-radius:28px; border:1px solid #e6b13e40; transition:0.2s; overflow:hidden; }
+            .exam-question-card:hover { transform:translateY(-4px); border-color:#e6b13e; }
+            .exam-card-header { background:#0a0f1cd9; padding:14px 22px; display:flex; align-items:center; gap:12px; border-bottom:1px solid #e6b13e30; }
+            .exam-card-header i { font-size:1.6rem; color:#e6b13e; }
+            .exam-card-header h4 { font-weight:700; color:#ffde9e; }
+            .exam-question-body { padding:20px; }
+            .exam-question-text { background:#00000030; padding:12px 14px; border-radius:20px; border-right:4px solid #e6b13e; margin-bottom:16px; font-weight:500; }
+            .exam-options-area { background:#1a212fb3; padding:12px; border-radius:18px; font-size:0.85rem; margin:12px 0; }
+            .exam-btn-answer { width:100%; background:#e6b13e; border:none; padding:9px; border-radius:50px; font-weight:700; cursor:pointer; margin-top:12px; color:#131a2c; transition:0.2s; }
+            .exam-btn-answer:hover { background:#f3c769; transform:scale(0.98); }
+            .exam-answer-area { background:#0e1422; margin-top:14px; padding:12px; border-radius:20px; display:none; border-right:3px solid #4caf50; font-size:0.9rem; }
+            .exam-answer-area.show { display:block; animation:fade 0.2s; }
+            @keyframes fade { from { opacity:0; transform:translateY(-6px);} to { opacity:1; transform:translateY(0);} }
+        </style>
+        <div class="exam-subjects-grid" id="examSubjectsGrid"></div>
+        <div class="exam-questions-panel">
+            <div class="exam-stats-badge">
+                <div class="exam-counter" id="examQuestionCounter"><i class="fas fa-list-ul"></i> إجمالي: 0 سؤال</div>
+                <div class="exam-search-box"><i class="fas fa-search"></i><input type="text" id="examGlobalSearch" placeholder="🔎 بحث في المادة الحالية..."></div>
+            </div>
+            <div id="examQuestionsContainer" class="exam-questions-grid"></div>
+        </div>
+    `;
+    window.examSubjectData = buildExamData();
+    window.examCurrentSubject = "chemistry";
+    window.examSearchTerm = "";
+    function buildExamData() {
+        let chemistry=[], solar=[], national=[], arabic=[], english=[];
+        function addChem(t,q,o,a){ chemistry.push({type:t,q:q,options:o,answer:a}); }
+        addChem("🔘 اختيار","ما هي عناصر المجموعة 18 في الجدول الدوري؟",["الفلزات القلوية","الغازات النبيلة","الهالوجينات","الفلزات الانتقالية"],"الغازات النبيلة");
+        addChem("🔘 اختيار","لماذا تعتبر الغازات النبيلة مستقرة كيميائياً؟",["لأنها خفيفة الوزن","لأن غلافها الخارجي ممتلئ بالإلكترونات","لأنها لا تتفاعل مع الأكسجين","لأنها غازات"],"لأن غلافها الخارجي ممتلئ بالإلكترونات");
+        addChem("📝 مقالي","اذكر استخدامات غاز الهيليوم.",null,"البالونات، المناطيد، تبريد الموصلات الفائقة، وكغاز وقائي في اللحام.");
+        addChem("✅ صح/خطأ","غاز النيون يستخدم في اللافتات المضيئة.",["صح","خطأ"],"صح");
+        addChem("🔘 اختيار","ما هي الخلية الجلفانية؟",["تحول كهرباء إلى كيميائية","تحول كيميائية إلى كهربائية","تخزين","قياس"],"تحول كيميائية إلى كهربائية");
+        for(let i=1;i<=150;i++){ if(i%3===0) addChem("🔘 اختيار",`سؤال ${i}: ما نوع الرابطة في CH₄؟`,["أيونية","تساهمية غير قطبية","تساهمية قطبية","فلزية"],"تساهمية غير قطبية"); else if(i%3===1) addChem("📝 مقالي",`سؤال ${i}: عوامل سرعة التفاعل؟`,null,"طبيعة المواد، درجة الحرارة، التركيز."); else addChem("✅ صح/خطأ",`سؤال ${i}: التفاعلات الطاردة للحرارة تطلق حرارة.`,["صح","خطأ"],"صح"); }
+        function addSolar(t,q,o,a){ solar.push({type:t,q:q,options:o,answer:a}); }
+        addSolar("🔘 اختيار","ما درجة حرارة نواة الشمس؟",["5 ملايين","15 مليون","50 مليون","100 مليون"],"15 مليون درجة مئوية");
+        addSolar("📝 مقالي","اشرح مبدأ التقطير الشمسي.",null,"تبخير الماء المالح بحرارة الشمس ثم تكثيفه.");
+        for(let i=1;i<=150;i++){ if(i%2===0) addSolar("🔘 اختيار",`سؤال طاقة ${i}: تطبيق للطاقة الشمسية؟`,["تحلية المياه","تكرير البترول","صناعة البلاستيك","تعدين الفحم"],"تحلية المياه"); else addSolar("📝 مقالي",`سؤال ${i}: فائدة الصيانة الوقائية؟`,null,"تزيد العمر الافتراضي وتحافظ على الكفاءة."); }
+        function addNat(t,q,o,a){ national.push({type:t,q:q,options:o,answer:a}); }
+        addNat("🔘 اختيار","كم عدد أهداف التنمية المستدامة؟",["10","15","17","20"],"17 هدفاً");
+        addNat("✅ صح/خطأ","مبادرة 'حياة كريمة' مصرية.",["صح","خطأ"],"صح");
+        for(let i=1;i<=140;i++){ addNat("🔘 اختيار",`سؤال وطنى ${i}: من حقوق المواطن؟`,["التعليم","الجهل","التهميش","الحرمان"],"التعليم"); }
+        function addAr(t,q,o,a){ arabic.push({type:t,q:q,options:o,answer:a}); }
+        addAr("📝 مقالي","اشرح كيف تؤدي الأخلاق الفاضلة للنجاح.",null,"الصدق يبني الثقة والإخلاص يزيد الإتقان.");
+        addAr("🔘 نحو","أي الجمل اشتملت على نائب فاعل؟",["يُشرَفُ المتفوقون","أُكرمَ المجتهدُ","سُرِقَتِ الحقيبةُ","كل ما سبق"],"كل ما سبق");
+        for(let i=1;i<=50;i++){ addAr("🔘 اختيار",`سؤال ادبى ${i}: مرادف (مصدقًا)؟`,["مكذبًا","مؤمناً","مجادلاً","محارباً"],"مؤمناً"); }
+        function addEng(t,q,o,a){ english.push({type:t,q:q,options:o,answer:a}); }
+        addEng("🔘 اختيار","What does PPE stand for?",["Primary protection","Personal protective equipment","Physical prevention","Professional protective gear"],"Personal protective equipment");
+        addEng("🔘 نحو","Past simple: correct?",["She is playing","She played yesterday","She will play","She has played"],"She played yesterday");
+        for(let i=1;i<=80;i++){ addEng("🔘 اختيار",`Grammar ${i}: She _____ already left.`,["has","had","was","is"],"had"); }
+        return { chemistry:{name:"الكيمياء",icon:"fa-flask",questions:chemistry}, solar:{name:"الطاقة الشمسية",icon:"fa-solar-panel",questions:solar}, national:{name:"التربية الوطنية",icon:"fa-flag-checkered",questions:national}, arabic:{name:"اللغة العربية",icon:"fa-book-quran",questions:arabic}, english:{name:"English",icon:"fa-language",questions:english} };
+    }
+    function renderExamQuestions() {
+        const sub = window.examSubjectData[window.examCurrentSubject];
+        let filtered = sub.questions.filter(q => q.q.includes(window.examSearchTerm) || q.type.includes(window.examSearchTerm));
+        if(window.examSearchTerm!=="" && filtered.length===0) filtered = sub.questions.slice(0,20);
+        document.getElementById("examQuestionCounter").innerHTML = `<i class="fas fa-list-ul"></i> إجمالي: ${filtered.length} سؤال من ${sub.questions.length}`;
+        const container = document.getElementById("examQuestionsContainer");
+        if(filtered.length===0){ container.innerHTML=`<div style="grid-column:1/-1; text-align:center; padding:3rem;">✨ لا توجد نتائج ✨</div>`; return; }
+        let html="";
+        filtered.forEach((q,idx)=>{
+            let optHtml = q.options ? `<div class="exam-options-area"><i class="fas fa-list-ul"></i> الخيارات: ${q.options.join(" | ")}</div>` : "";
+            let ansId = `examAns_${Date.now()}_${idx}_${Math.random()}`;
+            html+=`<div class="exam-question-card"><div class="exam-card-header"><i class="fas ${q.type.includes("اختيار")?"fa-check-circle":"fa-pen-fancy"}"></i><h4>${q.type}</h4></div><div class="exam-question-body"><div class="exam-question-text">📚 ${q.q}</div>${optHtml}<button class="exam-btn-answer" data-target="${ansId}"><i class="fas fa-eye"></i> 🔑 إظهار الإجابة</button><div id="${ansId}" class="exam-answer-area"><strong>✅ الإجابة النموذجية:</strong> ${q.answer || "راجع الدرس"}</div></div></div>`;
+        });
+        container.innerHTML = html;
+        document.querySelectorAll('.exam-btn-answer').forEach(btn=>{ btn.addEventListener('click',function(){ let t=this.getAttribute('data-target'); let d=document.getElementById(t); if(d){ d.classList.toggle('show'); this.innerHTML = d.classList.contains('show') ? '<i class="fas fa-eye-slash"></i> إخفاء الإجابة' : '<i class="fas fa-eye"></i> 🔑 إظهار الإجابة'; } }); });
+    }
+    function setExamSubject(subId){
+        window.examCurrentSubject = subId;
+        window.examSearchTerm = "";
+        let searchInp = document.getElementById("examGlobalSearch");
+        if(searchInp) searchInp.value = "";
+        document.querySelectorAll('.exam-subject-card').forEach(c=>{ if(c.getAttribute('data-exam-sub')===subId) c.classList.add('active'); else c.classList.remove('active'); });
+        renderExamQuestions();
+    }
+    function renderExamSubjects(){
+        let grid = document.getElementById("examSubjectsGrid");
+        let subs = window.examSubjectData;
+        grid.innerHTML = "";
+        for(let key in subs){
+            let s = subs[key];
+            let card = document.createElement('div'); card.className='exam-subject-card'; card.setAttribute('data-exam-sub',key);
+            card.innerHTML = `<i class="fas ${s.icon}"></i><span>${s.name} (${s.questions.length}+ سؤال)</span>`;
+            card.onclick = (function(k){ return function(){ setExamSubject(k); }; })(key);
+            grid.appendChild(card);
+        }
+        setExamSubject("chemistry");
+    }
+    renderExamSubjects();
+    document.getElementById("examGlobalSearch").addEventListener("input",(e)=>{ window.examSearchTerm = e.target.value; renderExamQuestions(); });
+    showPage('examsBankPage');
+    updateAllUserNames();
+}
+function closeExamsBank() { showPage('dashPage'); }
+
+const dhikrList = ["ﷺ اللهم صلِّ على سيدنا محمد وعلى آله وصحبه وسلم","سبحان الله وبحمده عدد خلقه","لا إله إلا الله وحده لا شريك له","حسبي الله لا إله إلا هو عليه توكلت","اللهم اجعل عملي صالحاً","أستغفر الله العظيم","اللهم إني أسألك علماً نافعاً","رضيت بالله رباً","اللهم أعنا على ذكرك","لا حول ولا قوة إلا بالله"];
+let dhikrIndex = 0;
+function updateDhikr() { const ds=document.getElementById('dhikrText'); if(ds) { dhikrIndex = (dhikrIndex+1)%dhikrList.length; ds.textContent = dhikrList[dhikrIndex]; } }
+setInterval(updateDhikr, 30000);
+// جسيمات
+(function(){ var c=document.getElementById('pCanvas'),ctx=c.getContext('2d'),W,H,P=[]; function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}resize();addEventListener('resize',resize); for(var i=0;i<55;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,a:Math.random()*.35+.1}); var mx=-999,my=-999;document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;}); function draw(){ ctx.clearRect(0,0,W,H); P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.3,p.r),0,Math.PI*2);ctx.fillStyle='rgba(0,255,170,'+p.a+')';ctx.fill();}); for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(P[j].x,P[j].y);ctx.strokeStyle='rgba(0,255,170,'+(0.05*(1-d/110))+')';ctx.lineWidth=.5;ctx.stroke();}} P.forEach(function(p){var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<140){var f=(140-d)/140;p.vx+=(dx/d)*f*.07;p.vy+=(dy/d)*f*.07;}p.vx*=.996;p.vy*=.996;}); requestAnimationFrame(draw); }draw(); })();
+
+if(!loadSession()){}
+document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')handleLogin();});
+document.getElementById('loginName').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginPass').focus();});
+</script>
+</body>
+</html>
+```
